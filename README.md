@@ -1,71 +1,151 @@
-# Yash Sharma — AI/ML Engineer Portfolio
+<div align="center">
 
-> **I build AI systems people can trust.**
+# Yash Sharma — Systems & AI/ML Engineer
+### Deterministic Systems. Relentless Momentum.
 
-[![Live portfolio](https://img.shields.io/badge/Portfolio-yashsharma01.vercel.app-c9ff5a?style=for-the-badge&logo=vercel&logoColor=black)](https://yashsharma01.vercel.app)
-[![GitHub](https://img.shields.io/badge/GitHub-Yashsh101-101218?style=for-the-badge&logo=github)](https://github.com/Yashsh101)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-101218?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/yash-sharma-ai/)
+[![Live Portfolio](https://img.shields.io/badge/Production%20Portfolio-yashsharma01.vercel.app-c9ff5a?style=for-the-badge&logo=vercel&logoColor=black)](https://yashsharma01.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-yashh--stack-101218?style=for-the-badge&logo=github)](https://github.com/yashh-stack)
+[![PyPI](https://img.shields.io/badge/PyPI-video--mcp-blue?style=for-the-badge&logo=pypi&logoColor=white)](https://pypi.org/project/video-mcp/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/yash-sharma-ai/)
 
-Personal portfolio for **Yash Sharma**, an AI/ML Engineer and freelance builder based in Jaipur, India. Current positioning: architecting RAG and agentic AI for support operations. The site is designed around verifiable proof: applied NLP, hybrid retrieval, RAG, evaluation, GenAI products, public code, and verified demos.
+<p align="center">
+  <b>Architecting deterministic runtimes for autonomous AI systems, incident intelligence, and hybrid retrieval pipelines.</b><br>
+  Engineered from strict operational constraints backwards · Shipped with measurable failure modes and empirical verification.
+</p>
 
-## Latest proof of work
+</div>
 
-- **RedRob Ranker:** Solo Finalist for India Runs 2026 Track 1, with BM25, dense retrieval, deterministic ranking, and explainable ranking signals. Official score/runtime benchmarks are pending verification.
-- **TraceRAG:** Citation-gated RAG platform with hybrid retrieval, ACL filtering, ingestion jobs, full query traces, no-answer behavior, and golden-QA evaluation gates. Public demo status is verified but marked noindex.
-- **Customer Inquiry Classifier:** Deployed Vercel app with calibrated confidence, queue routing, human-review fallback, and batch prediction across seven classes.
-- **DocuMind AI Copilot:** FastAPI document copilot with PyPDF2 ingestion, sentence-transformers embeddings, FAISS persistence, OpenRouter generation, and SSE streaming.
-- **AI Trip Planner:** Gemini-powered product with RAG-grounded activities, async jobs, retries, caching, circuit breakers, REST APIs, and explicit streaming UI states.
-- **AeroBaori OS:** Google Fund My Crazy 2.0 Top 50 climate-tech concept pairing Rajasthani baori thermodynamics with Gemini monitoring, edge telemetry, automated thermodynamic validation, kinetic canopies, passive cooling, and rainwater harvesting.
+---
 
-## Featured projects
+## ⚡ Verified Systems Telemetry
 
-| Project | Proof | Links |
+| Metric / Boundary | Target System | Engineering Verification |
 |---|---|---|
-| RedRob Ranker | India Runs 2026 solo finalist; deterministic offline ranking | [Code](https://github.com/Yashsh101/redrob-ranker) |
-| TraceRAG | Citation-gated answers, ACL, traces, eval gates | [Demo](https://trace-rag-system-yashsh101s-projects.vercel.app) · [Code](https://github.com/Yashsh101/trace-rag-system) |
-| Customer Inquiry Classifier | Calibrated routing, deployed API, human review path | [Demo](https://customer-inquiry-classifier.vercel.app/) · [Code](https://github.com/Yashsh101/customer-inquiry-classifier) |
-| DocuMind AI Copilot | Hybrid retrieval, reranking, citations, SSE | [Code](https://github.com/Yashsh101/documind-ai-copilot) |
-| AI Trip Planner | Gemini, RAG, async backend, streaming UI | [Backend](https://github.com/Yashsh101/ai-trip-planner-backend) · [Frontend](https://github.com/Yashsh101/ai-trip-planner-frontend) |
-| AeroBaori OS | Interactive simulator and CAD/audit codebase | [Simulator](https://huggingface.co/spaces/Yashsh101/baori-parasol) · [GitLab](https://gitlab.com/Yashsh101/baori-parasol) |
+| **`< 15ms` Triage Latency** | **TraceOps SRE Engine** | Deterministic non-autoregressive Jev Telemetry Guard on Cloud Run |
+| **`-74%` LLM Token Burn** | **TraceOps SRE Engine** | Span suppression filter eliminates downstream foundation model context waste |
+| **`100%` Citation Gating** | **TraceRAG Platform** | Grounded chunk validation with strict `no_answer` fallbacks against hallucination |
+| **`Solo Finalist`** | **RedRob Ranker** | India Runs 2026 (Redrob AI × Hack2Skill Track 1 Data & AI Challenge) |
+| **`Stage 2 National Proto`** | **AeroBaori OS** | DTU SEVA First Innovation Challenge 2026 (`REG-004-OP`) & Google Fund My Crazy 2.0 Top 50 |
+| **`Published PyPI Engine`** | **Video MCP** | Native Model Context Protocol server orchestrating Kling AI, ElevenLabs, Hailuo, Veo |
 
-## Additional builds
+---
 
-- [Document Clustering & Topic Modeling](https://document-clustering-topic-modeling-fckmphgfctfun5zxdxuor3.streamlit.app/) — TF-IDF, KMeans, LDA, silhouette/Davies-Bouldin evaluation, Streamlit explorer.
-- Creator RAG — LangGraph state, Chroma, hybrid retrieval, balanced reranking, and citation streaming for video analytics.
-- Fraud Detection Model — reproducible early-stage imbalanced-classification scaffold with a model card, threshold-aware evaluation, FastAPI inference, and tests.
+## 🏗️ Architecture Topology
 
-## Experience
-- **AI Training & Evaluation Contributor — Handshake AI (Freelance, Sep 2026–Present):** contributing to benchmark and task design for frontier AI lab partners, focusing on LLM evaluation, agentic system behavior, software-engineering tasks, and reliable training signals.
-- **Independent AI/ML Engineer & Product Builder — Freelance:** building public proof across ranking, retrieval, RAG, evaluation, NLP classification, and GenAI product experiences.
-- **Data Science Intern — Celebal Technologies:** worked across NLP classification and topic-modeling pipelines, from data preparation and evaluation to FastAPI delivery and Streamlit observability.
-- **Customer Experience Operations — TaskUs, Concentrix & Urban Company:** managed tier-1 escalations and high-volume customer inquiries, maintaining 95%+ CSAT and exceeding baseline first-contact-resolution SLA targets.
+```mermaid
+flowchart TD
+    subgraph SRE["Autonomous SRE & Telemetry"]
+        O[OpenTelemetry Span Waterfall] --> J[Tier-1 Jev Telemetry Guard]
+        J -- "Suppressed (Healthy <15ms)" --> S[HTTP 200 / Suppressed 74% Token Burn]
+        J -- "Anomaly Breached" --> G[Tier-2 Gemini 1.5 Pro Multimodal RCA]
+        G --> F[(Cloud Firestore + Vector Index)]
+    end
 
-## Stack
+    subgraph RAG["Citation-Gated Retrieval"]
+        Q[User Query / PDF Ingest] --> H[BM25 + pgvector Hybrid Search]
+        H --> RRF[Reciprocal Rank Fusion]
+        RRF --> RK[Cross-Encoder Reranker]
+        RK --> CG{Citation Gate & ACL Filter}
+        CG -- "Valid Evidence" --> ANS[Cited Answer [S1] [S2]]
+        CG -- "Uncertain / No Evidence" --> NO[Explicit no_answer State]
+    end
 
-`Python` · `FastAPI` · `MLOps` · `PostgreSQL` · `Docker` · `scikit-learn` · `XGBoost` · `Pandas` · `NumPy` · `RAG` · `LangChain` · `LangGraph` · `LlamaIndex` · `FAISS` · `BM25` · `ChromaDB` · `Gemini` · `OpenAI` · `React` · `TypeScript` · `Next.js` · `GitHub Actions` · `Vercel` · `Railway` · `Supabase`
-
-## Profile-derived updates
-
-The public site reflects the latest profile export. It includes the Google Fund My Crazy 2.0 Top 50 recognition, the India Runs benchmark context, MLOps/PostgreSQL/Docker positioning, the Celebal/TaskUs/Concentrix/Urban Company timeline, MCA and BCA education, the listed GenAI/Claude learning credentials, and the Handshake AI freelance contribution beginning in September 2026. The hero includes a lightweight CSS 3D retrieval cube with reduced-motion support; no WebGL dependency or heavy asset is required.
-
-## Run locally
-
-The portfolio is a zero-build static site with semantic HTML, a separate CSS system, and a small progressive-enhancement JavaScript layer:
-
-```bash
-python3 -m http.server 8000
+    subgraph AGENT["Agentic MCP & Media"]
+        AG[Claude / Gemini Agent] --> MCP[FastMCP Video Protocol]
+        MCP --> CH[Checkpoint Cache & Pipeline Guard]
+        CH --> ENG[Kling AI · ElevenLabs · Hailuo · Google Veo]
+        ENG --> OUT[Autonomous Vertical Video Reel]
+    end
 ```
 
-Open `http://localhost:8000`. It works without JavaScript, respects `prefers-reduced-motion`, and is deployable to Vercel or GitHub Pages.
+---
 
-## Files
+## 🚀 Flagship Systems & Live Builds
+
+### 1. [TraceOps SRE Engine](https://github.com/yashh-stack/traceops-sre-engine) — Autonomous Incident Intelligence
+* **Competition:** Official submission for **Google Cloud AI Builder Cup 2026** (Enterprise Productivity & Future of Work).
+* **Architecture:** Dual-engine autonomous reliability platform. A deterministic sub-15ms Tier-1 Jev Telemetry Guard intercepts high-throughput OpenTelemetry spans and suppresses 74% of healthy traces, preventing LLM context saturation. Anomalies escalate to Tier-2 Gemini 1.5 Pro for multimodal root-cause analysis, vector runbook correlation, and executable remediation.
+* **Stack:** `FastAPI` · `Gemini 1.5 Pro` · `OpenTelemetry Cloud Trace` · `Cloud Firestore` · `FastMCP` · `Google Cloud Run`
+
+### 2. [RedRob Ranker](https://github.com/Yashsh101/redrob-ranker) — Deterministic Candidate Discovery
+* **Honor:** **Solo Finalist for India Runs 2026 Track 1** (Redrob AI × Hack2Skill).
+* **Architecture:** Offline deterministic ranking pipeline combining structured attribute extraction, sparse BM25 indexing, dense vector similarity, cross-encoder neural reranking, prompt-injection trap guards, and explainable feature breakdowns.
+* **Stack:** `Python` · `BM25` · `Sentence-Transformers` · `Cross-Encoder` · `FastAPI`
+
+### 3. [Video MCP](https://github.com/Yashsh101/video-mcp) — Production-Grade AI Video Generation Server
+* **Distribution:** Published on **[PyPI (`video-mcp`)](https://pypi.org/project/video-mcp/)**.
+* **Architecture:** Native Model Context Protocol (MCP) server enabling Claude Desktop and Gemini CLI agents to create, voice, caption, and composite complete short-form reels in a single prompt. Implements durable checkpoint caching, rate-limit backoffs, and multi-provider failover.
+* **Stack:** `Python` · `FastMCP` · `PyPI` · `Kling AI` · `ElevenLabs` · `Hailuo` · `Google Veo`
+
+### 4. [TraceRAG Platform](https://trace-rag-system-yashsh101s-projects.vercel.app) — Citation-Gated RAG
+* **Live Deployment:** [trace-rag-system.vercel.app](https://trace-rag-system-yashsh101s-projects.vercel.app) · [Codebase](https://github.com/Yashsh101/trace-rag-system)
+* **Architecture:** Production enterprise RAG platform with reciprocal rank fusion (BM25 + pgvector), document-level ACL access control, durable background ingestion pipelines, golden-QA eval gates, and inspection consoles.
+* **Stack:** `FastAPI` · `Next.js App Router` · `PostgreSQL / pgvector` · `BM25` · `Evaluation Harness`
+
+### 5. [AeroBaori OS](https://huggingface.co/spaces/Yashsh101/baori-parasol) — Urban Microclimate Controller
+* **Recognition:** **DTU SEVA First 2026 Stage 2 National Prototype** (`REG-004-OP`) & **Google Fund My Crazy 2.0 Top 50**.
+* **Architecture:** Autonomous zero-drill evaporative microclimate canopy engineered for street vendors in North Indian heritage bazaars. Pairs Rajasthani stepwell (*baori*) passive thermodynamics with intermittent solar-buffered actuation ($\le 9.0\text{W}$ effective draw), yielding $\Delta T_{\text{sensible}} = 4.5^\circ\text{C}$ and full capital payback in 11 days.
+* **Stack:** `Gemini Vision` · `Gradio ZeroGPU` · `FreeCAD / IS 875 Bylaws` · `IoT / Edge Telemetry`
+
+### 6. [Customer Inquiry Classifier](https://customer-inquiry-classifier.vercel.app/) — Calibrated Support NLP
+* **Live Deployment:** [customer-inquiry-classifier.vercel.app](https://customer-inquiry-classifier.vercel.app/) · [Codebase](https://github.com/Yashsh101/customer-inquiry-classifier)
+* **Architecture:** Deployed classification service using calibrated support vector machines with probability thresholds, automated queue routing, batch prediction, and human-in-the-loop review routing for ambiguous tickets.
+* **Stack:** `scikit-learn` · `CalibratedClassifierCV` · `FastAPI` · `Vercel Serverless`
+
+---
+
+## 🔬 Additional Systems & Experiments
+
+| Project | Summary | Stack |
+|---|---|---|
+| **[DocuMind AI Copilot](https://github.com/Yashsh101/documind-ai-copilot)** | Document Q&A with PyPDF2 parsing, FAISS vector persistence, OpenRouter inference, and SSE streaming. | `FastAPI` · `FAISS` · `SSE` |
+| **[AI Trip Planner](https://github.com/Yashsh101/ai-trip-planner-backend)** | GenAI travel orchestration with Gemini, RAG-grounded itinerary synthesis, and async worker queues. | `Gemini` · `TypeScript` · `React` · `Docker` |
+| **[Document Clustering & Topic Modeling](https://document-clustering-topic-modeling-fckmphgfctfun5zxdxuor3.streamlit.app/)** | Unsupervised NLP pipeline with TF-IDF, KMeans, LDA, and silhouette/Davies-Bouldin evaluation. | `scikit-learn` · `Streamlit` · `NLTK` |
+| **Creator RAG** | Multi-platform video analytics chatbot comparing YouTube/Instagram content with LangGraph state machines. | `LangGraph` · `FastAPI` · `ChromaDB` |
+| **Fraud Detection Model** | Imbalanced classification scaffold with synthetic generation, threshold-aware PR-AUC evaluation, and tests. | `scikit-learn` · `FastAPI` · `Pytest` |
+
+---
+
+## 🏆 Competitions & Verified Milestones
+
+* **Google Cloud AI Builder Cup 2026:** Official Submission for TraceOps Multimodal SRE Engine (Enterprise Productivity Track).
+* **India Runs 2026:** Solo Finalist · Redrob AI × Hack2Skill Track 1 Data & AI Challenge.
+* **DTU SEVA First Innovation Challenge 2026:** Stage 2 National Prototype (`REG-004-OP`) for AeroBaori OS.
+* **Google Fund My Crazy 2.0:** Top 50 National Recognition for AeroBaori OS climate-tech concept.
+* **PyPI Package Author:** Published production package `video-mcp` for agentic video workflows.
+* **Handshake AI Contributor (Sep 2026–Present):** Benchmark and evaluation task designer for frontier lab partners.
+* **Academic Foundation:** Master of Computer Applications (MCA 2024–26, Poddar Management & Technical Campus) · Bachelor of Computer Applications (BCA 2020–23, Singhania University).
+
+---
+
+## 🛠️ Production Stack
 
 ```text
-index.html       # Semantic portfolio content and SEO metadata
-styles.css       # Responsive visual system, CSS 3D scene, diagrams, and animations
-script.js        # Filtering, reveal animations, mobile menu, active nav
-Yash-Sharma.pdf  # Current downloadable resume
-og-cover.svg     # Social sharing preview
+Languages & Frameworks : Python · TypeScript · JavaScript (ES6+) · FastAPI · Next.js · React
+Systems & Reliability   : OpenTelemetry · Google Cloud Run · Docker · Cloud Firestore · PostgreSQL / pgvector
+AI & Retrieval          : Gemini 1.5 Pro · FastMCP · Sentence-Transformers · BM25 · FAISS · Chroma · LangGraph
+Classical ML & Ops      : scikit-learn · XGBoost · Pandas · NumPy · Pytest · GitHub Actions · Vercel
 ```
 
-© 2026 Yash Sharma
+---
+
+## 💻 Local Replication & Development
+
+The portfolio is built as a zero-dependency static engine adhering to W3C standards with semantic HTML, a scoped CSS system, hardware-accelerated transforms, and progressive enhancement:
+
+```bash
+# Clone the repository
+git clone https://github.com/yashh-stack/portfolio.git
+cd portfolio
+
+# Spin up local development server
+python -m http.server 8000
+```
+
+Navigate to `http://localhost:8000`. Fully compatible with `prefers-reduced-motion` and deployable to Vercel, GitHub Pages, or Cloudflare Pages with zero build configuration.
+
+---
+
+<div align="center">
+  <sub>© 2026 Yash Sharma · Deterministic Systems. Relentless Momentum.</sub>
+</div>

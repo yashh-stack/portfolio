@@ -1,0 +1,22 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor & IDE Directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / Web artifacts
+node_modules/
+dist/
+build/
+.cache/
+
+# Python / Local server logs
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
