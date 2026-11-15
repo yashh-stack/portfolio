@@ -34,27 +34,27 @@
 
 ```mermaid
 flowchart TD
-    subgraph SRE["Autonomous SRE & Telemetry"]
-        O[OpenTelemetry Span Waterfall] --> J[Tier-1 Jev Telemetry Guard]
-        J -- "Suppressed (Healthy <15ms)" --> S[HTTP 200 / Suppressed 74% Token Burn]
-        J -- "Anomaly Breached" --> G[Tier-2 Gemini 1.5 Pro Multimodal RCA]
-        G --> F[(Cloud Firestore + Vector Index)]
+    subgraph SRE["Autonomous SRE and Telemetry"]
+        O["OpenTelemetry Span Waterfall"] --> J["Tier-1 Jev Telemetry Guard"]
+        J -->|"Suppressed (Healthy Sub-15ms)"| S["HTTP 200 / Suppressed 74% Token Burn"]
+        J -->|"Anomaly Breached"| G["Tier-2 Gemini 1.5 Pro Multimodal RCA"]
+        G --> F[("Cloud Firestore and Vector Index")]
     end
 
     subgraph RAG["Citation-Gated Retrieval"]
-        Q[User Query / PDF Ingest] --> H[BM25 + pgvector Hybrid Search]
-        H --> RRF[Reciprocal Rank Fusion]
-        RRF --> RK[Cross-Encoder Reranker]
-        RK --> CG{Citation Gate & ACL Filter}
-        CG -- "Valid Evidence" --> ANS[Cited Answer [S1] [S2]]
-        CG -- "Uncertain / No Evidence" --> NO[Explicit no_answer State]
+        Q["User Query / PDF Ingest"] --> H["BM25 + pgvector Hybrid Search"]
+        H --> RRF["Reciprocal Rank Fusion"]
+        RRF --> RK["Cross-Encoder Reranker"]
+        RK --> CG{"Citation Gate and ACL Filter"}
+        CG -->|"Valid Evidence"| ANS["Cited Answer (Grounded S1, S2)"]
+        CG -->|"Uncertain / No Evidence"| NO["Explicit no_answer State"]
     end
 
-    subgraph AGENT["Agentic MCP & Media"]
-        AG[Claude / Gemini Agent] --> MCP[FastMCP Video Protocol]
-        MCP --> CH[Checkpoint Cache & Pipeline Guard]
-        CH --> ENG[Kling AI · ElevenLabs · Hailuo · Google Veo]
-        ENG --> OUT[Autonomous Vertical Video Reel]
+    subgraph AGENT["Agentic MCP and Media"]
+        AG["Claude / Gemini Agent"] --> MCP["FastMCP Video Protocol"]
+        MCP --> CH["Checkpoint Cache and Pipeline Guard"]
+        CH --> ENG["Kling AI / ElevenLabs / Hailuo / Veo"]
+        ENG --> OUT["Autonomous Vertical Video Reel"]
     end
 ```
 
