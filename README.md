@@ -67,28 +67,29 @@ flowchart TD
 * **Architecture:** Dual-engine autonomous reliability platform. A deterministic sub-15ms Tier-1 Jev Telemetry Guard intercepts high-throughput OpenTelemetry spans and suppresses 74% of healthy traces, preventing LLM context saturation. Anomalies escalate to Tier-2 Gemini 1.5 Pro for multimodal root-cause analysis, vector runbook correlation, and executable remediation.
 * **Stack:** `FastAPI` · `Gemini 1.5 Pro` · `OpenTelemetry Cloud Trace` · `Cloud Firestore` · `FastMCP` · `Google Cloud Run`
 
-### 2. [RedRob Ranker](https://github.com/Yashsh101/redrob-ranker) — Deterministic Candidate Discovery
+### 2. [RedRob Ranker](https://github.com/yashh-stack/redrob-ranker) — Deterministic Candidate Discovery
 * **Honor:** **Solo Finalist for India Runs 2026 Track 1** (Redrob AI × Hack2Skill).
 * **Architecture:** Offline deterministic ranking pipeline combining structured attribute extraction, sparse BM25 indexing, dense vector similarity, cross-encoder neural reranking, prompt-injection trap guards, and explainable feature breakdowns.
 * **Stack:** `Python` · `BM25` · `Sentence-Transformers` · `Cross-Encoder` · `FastAPI`
 
-### 3. [Video MCP](https://github.com/Yashsh101/video-mcp) — Production-Grade AI Video Generation Server
+### 3. [Video MCP](https://github.com/yashh-stack/video-mcp) — Production-Grade AI Video Generation Server
 * **Distribution:** Published on **[PyPI (`video-mcp`)](https://pypi.org/project/video-mcp/)**.
 * **Architecture:** Native Model Context Protocol (MCP) server enabling Claude Desktop and Gemini CLI agents to create, voice, caption, and composite complete short-form reels in a single prompt. Implements durable checkpoint caching, rate-limit backoffs, and multi-provider failover.
 * **Stack:** `Python` · `FastMCP` · `PyPI` · `Kling AI` · `ElevenLabs` · `Hailuo` · `Google Veo`
 
 ### 4. [TraceRAG Platform](https://trace-rag-system-yashsh101s-projects.vercel.app) — Citation-Gated RAG
-* **Live Deployment:** [trace-rag-system.vercel.app](https://trace-rag-system-yashsh101s-projects.vercel.app) · [Codebase](https://github.com/Yashsh101/trace-rag-system)
+* **Live Deployment:** [trace-rag-system.vercel.app](https://trace-rag-system-yashsh101s-projects.vercel.app) · [Codebase](https://github.com/yashh-stack/trace-rag)
 * **Architecture:** Production enterprise RAG platform with reciprocal rank fusion (BM25 + pgvector), document-level ACL access control, durable background ingestion pipelines, golden-QA eval gates, and inspection consoles.
 * **Stack:** `FastAPI` · `Next.js App Router` · `PostgreSQL / pgvector` · `BM25` · `Evaluation Harness`
 
 ### 5. [AeroBaori OS](https://huggingface.co/spaces/Yashsh101/baori-parasol) — Urban Microclimate Controller
 * **Recognition:** **DTU SEVA First 2026 Stage 2 National Prototype** (`REG-004-OP`) & **Google Fund My Crazy 2.0 Top 50**.
 * **Architecture:** Autonomous zero-drill evaporative microclimate canopy engineered for street vendors in North Indian heritage bazaars. Pairs Rajasthani stepwell (*baori*) passive thermodynamics with intermittent solar-buffered actuation ($\le 9.0\text{W}$ effective draw), yielding $\Delta T_{\text{sensible}} = 4.5^\circ\text{C}$ and full capital payback in 11 days.
+* **Multi-Platform:** [Hugging Face Space](https://huggingface.co/spaces/Yashsh101/baori-parasol) · [GitLab Repository](https://gitlab.com/Yashsh101/baori-parasol)
 * **Stack:** `Gemini Vision` · `Gradio ZeroGPU` · `FreeCAD / IS 875 Bylaws` · `IoT / Edge Telemetry`
 
 ### 6. [Customer Inquiry Classifier](https://customer-inquiry-classifier.vercel.app/) — Calibrated Support NLP
-* **Live Deployment:** [customer-inquiry-classifier.vercel.app](https://customer-inquiry-classifier.vercel.app/) · [Codebase](https://github.com/Yashsh101/customer-inquiry-classifier)
+* **Live Deployment:** [customer-inquiry-classifier.vercel.app](https://customer-inquiry-classifier.vercel.app/) · [Codebase](https://github.com/yashh-stack/customer-inquiry-classifier)
 * **Architecture:** Deployed classification service using calibrated support vector machines with probability thresholds, automated queue routing, batch prediction, and human-in-the-loop review routing for ambiguous tickets.
 * **Stack:** `scikit-learn` · `CalibratedClassifierCV` · `FastAPI` · `Vercel Serverless`
 
@@ -98,23 +99,27 @@ flowchart TD
 
 | Project | Summary | Stack |
 |---|---|---|
-| **[DocuMind AI Copilot](https://github.com/Yashsh101/documind-ai-copilot)** | Document Q&A with PyPDF2 parsing, FAISS vector persistence, OpenRouter inference, and SSE streaming. | `FastAPI` · `FAISS` · `SSE` |
-| **[AI Trip Planner](https://github.com/Yashsh101/ai-trip-planner-backend)** | GenAI travel orchestration with Gemini, RAG-grounded itinerary synthesis, and async worker queues. | `Gemini` · `TypeScript` · `React` · `Docker` |
+| **[DocuMind AI Copilot](https://github.com/yashh-stack/documind-ai-copilot)** | Document Q&A with PyPDF2 parsing, FAISS vector persistence, OpenRouter inference, and SSE streaming. | `FastAPI` · `FAISS` · `SSE` |
+| **[AI Trip Planner](https://github.com/yashh-stack/ai-trip-planner-backend)** | GenAI travel orchestration with Gemini, RAG-grounded itinerary synthesis, and async worker queues. | `Gemini` · `TypeScript` · `React` · `Docker` |
+| **[ATS Autopsy & Impact Sniper v2.0](https://ai.studio/apps/974e1727-cc7b-478d-8876-431b5a31e552)** | Deterministic career intelligence workspace with real-time heuristic XYZ bullet auditing, dual-mode screener audits, and proof-of-work pitch synthesis. | `React 19` · `TypeScript` · `Vite` · `Playwright` |
 | **[Document Clustering & Topic Modeling](https://document-clustering-topic-modeling-fckmphgfctfun5zxdxuor3.streamlit.app/)** | Unsupervised NLP pipeline with TF-IDF, KMeans, LDA, and silhouette/Davies-Bouldin evaluation. | `scikit-learn` · `Streamlit` · `NLTK` |
-| **Creator RAG** | Multi-platform video analytics chatbot comparing YouTube/Instagram content with LangGraph state machines. | `LangGraph` · `FastAPI` · `ChromaDB` |
-| **Fraud Detection Model** | Imbalanced classification scaffold with synthetic generation, threshold-aware PR-AUC evaluation, and tests. | `scikit-learn` · `FastAPI` · `Pytest` |
+| **[Creator RAG](https://github.com/yashh-stack/creator-rag-system)** | Multi-platform video analytics chatbot comparing YouTube/Instagram content with LangGraph state machines. | `LangGraph` · `FastAPI` · `ChromaDB` |
+| **[Fraud Detection Model](https://github.com/yashh-stack/fraud-detection-model)** | Imbalanced classification scaffold with synthetic generation, threshold-aware PR-AUC evaluation, and tests. | `scikit-learn` · `FastAPI` · `Pytest` |
 
 ---
 
 ## 🏆 Competitions & Verified Milestones
 
 * **Google Cloud AI Builder Cup 2026:** Official Submission for TraceOps Multimodal SRE Engine (Enterprise Productivity Track).
-* **India Runs 2026:** Solo Finalist · Redrob AI × Hack2Skill Track 1 Data & AI Challenge.
+* **India Runs 2026:** Solo Finalist · Redrob AI × Hack2Skill Track 1 Data & AI Challenge (RedRob Ranker).
 * **DTU SEVA First Innovation Challenge 2026:** Stage 2 National Prototype (`REG-004-OP`) for AeroBaori OS.
 * **Google Fund My Crazy 2.0:** Top 50 National Recognition for AeroBaori OS climate-tech concept.
+* **Google Gen AI Exchange:** Top National Submission for AI Trip Planner (Gemini orchestration + RAG).
+* **Unstop x LinkedIn Get Unstoppable:** Active Ranked Competitor for continuous shipping milestones.
+* **Google Startup Buildathon:** Active Participant building scalable AI and systems infrastructure.
 * **PyPI Package Author:** Published production package `video-mcp` for agentic video workflows.
-* **Handshake AI Contributor (Sep 2026–Present):** Benchmark and evaluation task designer for frontier lab partners.
-* **Academic Foundation:** Master of Computer Applications (MCA 2024–26, Poddar Management & Technical Campus) · Bachelor of Computer Applications (BCA 2020–23, Singhania University).
+* **Handshake AI Fellow (Sep 2026–Present):** Benchmark and evaluation task designer for frontier lab partners.
+* **Academic Foundation:** MCA in CS/AI-ML (2024–26, Poddar Management & Technical Campus, Jaipur, RTU) · BCA in CS (2020–23, Singhania University).
 
 ---
 

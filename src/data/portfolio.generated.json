@@ -1,0 +1,493 @@
+{
+  "generated_at": "2026-11-25T10:49:56.475575+00:00",
+  "content_hash": "fa582ef644317d593d22e5ad05d9d50e13d84328861c6372e497d38a500e5733",
+  "profile": {
+    "name": "Yash Sharma",
+    "title": "AI/ML Engineer & Systems Builder",
+    "tagline": "Deterministic Systems. Relentless Momentum.",
+    "url": "https://yashsharma01.vercel.app/",
+    "github": "https://github.com/yashh-stack",
+    "linkedin": "https://www.linkedin.com/in/yash-sharma-ai/",
+    "email": "syash2297@gmail.com",
+    "location": "Jaipur, Rajasthan \u00b7 India",
+    "education": "MCA (RTU, 2024\u201326) \u00b7 BCA (2020\u201323)"
+  },
+  "flagships": [
+    {
+      "id": "traceops-sre-engine",
+      "title": "TraceOps SRE Engine",
+      "type_label": "Autonomous SRE \u00b7 Featured Flagship",
+      "description": "Official submission for Google Cloud AI Builder Cup 2026. A dual-engine autonomous SRE platform: sub-15ms Tier-1 Jev Telemetry Guard filters healthy span waterfalls to eliminate 74% of downstream LLM token burn, while Tier-2 Gemini 1.5 Pro performs multimodal RCA and automated remediation.",
+      "stats": [
+        "< 15ms triage latency",
+        "-74% token burn",
+        "Cloud Run deployed prototype"
+      ],
+      "tags": [
+        "FastAPI",
+        "Gemini 1.5 Pro",
+        "OpenTelemetry",
+        "FastMCP",
+        "Firestore",
+        "Cloud Run"
+      ],
+      "links": [
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/traceops-sre-engine"
+        }
+      ],
+      "category": "sre genai",
+      "verified": true
+    },
+    {
+      "id": "redrob-ranker",
+      "title": "RedRob Ranker",
+      "type_label": "Ranking engine \u00b7 Solo Finalist",
+      "description": "Solo-finalist submission for India Runs 2026 Track 1. A deterministic candidate discovery engine combining structured signals, BM25 relevance, dense retrieval, cross-encoder scoring, trap guards, and explainable ranking.",
+      "stats": [
+        "100 ranked outputs",
+        "offline local CLI",
+        "Track 1 India Runs 2026"
+      ],
+      "tags": [
+        "Python",
+        "BM25",
+        "Embeddings",
+        "Cross-encoder",
+        "FastAPI"
+      ],
+      "links": [
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/redrob-ranker"
+        }
+      ],
+      "category": "retrieval ml",
+      "verified": true
+    },
+    {
+      "id": "video-mcp",
+      "title": "Video MCP",
+      "type_label": "PyPI package \u00b7 Agentic Tools",
+      "description": "Production-grade Model Context Protocol (MCP) server published on PyPI. Bridges Claude and Gemini agents to Kling AI, ElevenLabs, Hailuo, and Google Veo for autonomous short-form video generation with persistent caching and checkpoint resilience.",
+      "stats": [
+        "PyPI live package",
+        "4 video/voice models",
+        "FastMCP protocol"
+      ],
+      "tags": [
+        "Python",
+        "FastMCP",
+        "PyPI",
+        "ElevenLabs",
+        "Veo",
+        "Kling AI"
+      ],
+      "links": [
+        {
+          "label": "PyPI \u2197",
+          "url": "https://pypi.org/project/video-mcp/"
+        },
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/video-mcp"
+        }
+      ],
+      "category": "genai",
+      "verified": true
+    },
+    {
+      "id": "trace-rag-system",
+      "title": "TraceRAG",
+      "type_label": "RAG platform \u00b7 Live",
+      "description": "Citation-gated RAG with hybrid search (BM25 + pgvector), ACL filtering, durable ingestion jobs, full query traces, and golden-QA evaluation gates.",
+      "stats": [
+        "17 test modules",
+        "ACL document access",
+        "Trace audit logs"
+      ],
+      "tags": [
+        "FastAPI",
+        "Next.js",
+        "BM25",
+        "pgvector",
+        "Evaluations"
+      ],
+      "links": [
+        {
+          "label": "Live \u2197",
+          "url": "https://trace-rag-system-yashsh101s-projects.vercel.app"
+        },
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/trace-rag"
+        }
+      ],
+      "category": "retrieval",
+      "verified": true
+    },
+    {
+      "id": "aerobaori-os",
+      "title": "AeroBaori OS",
+      "type_label": "National Prototype \u00b7 Climate Tech",
+      "description": "DTU SEVA First Innovation Challenge 2026 Stage 2 National Prototype and Google Fund My Crazy 2.0 Top 50. Autonomous evaporative microclimate parasol pairing Rajasthani baori thermodynamics with Gemini edge monitoring and zero-drill heritage compliance.",
+      "stats": [
+        "4.5\u00b0C sensible drop",
+        "11 days capital payback",
+        "Stage 2 SEVA First '26"
+      ],
+      "tags": [
+        "Gemini",
+        "Climate tech",
+        "CAD",
+        "IoT / Edge",
+        "Gradio"
+      ],
+      "links": [
+        {
+          "label": "Simulator \u2197",
+          "url": "https://huggingface.co/spaces/Yashsh101/baori-parasol"
+        },
+        {
+          "label": "GitLab \u2197",
+          "url": "https://gitlab.com/Yashsh101/baori-parasol"
+        }
+      ],
+      "category": "genai",
+      "verified": true
+    },
+    {
+      "id": "customer-inquiry-classifier",
+      "title": "Customer Inquiry Classifier",
+      "type_label": "NLP \u00b7 Deployed",
+      "description": "Support-ticket classifier with calibrated confidence, queue routing, probability breakdowns, batch prediction, and a human-review path for uncertain cases.",
+      "stats": [
+        "7 classes",
+        "API confidence routing",
+        "CI verified checks"
+      ],
+      "tags": [
+        "TF-IDF",
+        "Calibrated SVC",
+        "FastAPI",
+        "Vercel",
+        "CI/CD"
+      ],
+      "links": [
+        {
+          "label": "Demo \u2197",
+          "url": "https://customer-inquiry-classifier.vercel.app/"
+        },
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/customer-inquiry-classifier"
+        }
+      ],
+      "category": "ml",
+      "verified": true
+    },
+    {
+      "id": "documind-ai-copilot",
+      "title": "DocuMind AI Copilot",
+      "type_label": "Document copilot",
+      "description": "Document Q&A using PyPDF2 ingestion, sentence-transformers embeddings, FAISS persistence, OpenRouter generation, conversation memory, and SSE streaming.",
+      "stats": [
+        "FAISS vector store",
+        "SSE streaming",
+        "CI verified checks"
+      ],
+      "tags": [
+        "FastAPI",
+        "FAISS",
+        "Embeddings",
+        "OpenRouter",
+        "SSE"
+      ],
+      "links": [
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/documind-ai-copilot"
+        }
+      ],
+      "category": "retrieval genai",
+      "verified": true
+    },
+    {
+      "id": "ai-trip-planner",
+      "title": "AI Trip Planner",
+      "type_label": "Applied GenAI",
+      "description": "GenAI travel planner with Gemini orchestration, RAG-grounded activities, Google Maps, async jobs, retries, caching, circuit breakers, and explicit streaming UI states.",
+      "stats": [
+        "Async job API",
+        "SSE streaming",
+        "RAG grounded UX"
+      ],
+      "tags": [
+        "Gemini",
+        "TypeScript",
+        "Firebase",
+        "React",
+        "Docker"
+      ],
+      "links": [
+        {
+          "label": "Backend \u2197",
+          "url": "https://github.com/yashh-stack/ai-trip-planner-backend"
+        },
+        {
+          "label": "Frontend \u2197",
+          "url": "https://github.com/yashh-stack/ai-trip-planner-frontend"
+        }
+      ],
+      "category": "genai retrieval",
+      "verified": true
+    }
+  ],
+  "lab_projects": [
+    {
+      "id": "ats-sniper",
+      "title": "ATS Autopsy & Impact Sniper v2.0",
+      "type_label": "Career Intelligence Workspace",
+      "description": "Deterministic career intelligence workspace with real-time heuristic XYZ bullet auditing, dual-mode screener audits, and proof-of-work pitch synthesis.",
+      "stats": [
+        "Local Engine",
+        "React 19",
+        "Playwright E2E"
+      ],
+      "tags": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Playwright"
+      ],
+      "links": [
+        {
+          "label": "AI Studio \u2197",
+          "url": "https://ai.studio/apps/974e1727-cc7b-478d-8876-431b5a31e552"
+        }
+      ],
+      "category": "genai",
+      "verified": true
+    },
+    {
+      "id": "document-clustering",
+      "title": "Document Clustering & Topic Modeling",
+      "type_label": "Unsupervised NLP",
+      "description": "Unsupervised NLP pipeline with TF-IDF, KMeans, LDA, silhouette/Davies-Bouldin evaluation, and a Streamlit explorer.",
+      "stats": [
+        "Streamlit",
+        "NLTK",
+        "scikit-learn"
+      ],
+      "tags": [
+        "scikit-learn",
+        "NLTK",
+        "Streamlit"
+      ],
+      "links": [
+        {
+          "label": "Streamlit \u2197",
+          "url": "https://document-clustering-topic-modeling-fckmphgfctfun5zxdxuor3.streamlit.app/"
+        },
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/document-clustering-topic-modeling"
+        }
+      ],
+      "category": "ml",
+      "verified": true
+    },
+    {
+      "id": "creator-rag",
+      "title": "Creator RAG",
+      "type_label": "Video Analytics RAG",
+      "description": "Video analytics chatbot comparing YouTube and Instagram content with LangGraph state, Chroma, hybrid retrieval, balanced reranking, and citation streaming.",
+      "stats": [
+        "LangGraph",
+        "ChromaDB",
+        "FastAPI"
+      ],
+      "tags": [
+        "LangGraph",
+        "FastAPI",
+        "Chroma"
+      ],
+      "links": [
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/creator-rag-system"
+        }
+      ],
+      "category": "retrieval",
+      "verified": true
+    },
+    {
+      "id": "fraud-detection",
+      "title": "Fraud Detection Model",
+      "type_label": "Imbalanced Classification",
+      "description": "Honest early-stage scaffold for imbalanced classification with reproducible synthetic data, threshold-aware evaluation, FastAPI inference, and a model card.",
+      "stats": [
+        "Pytest",
+        "FastAPI",
+        "scikit-learn"
+      ],
+      "tags": [
+        "scikit-learn",
+        "FastAPI",
+        "Pytest"
+      ],
+      "links": [
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/fraud-detection-model"
+        }
+      ],
+      "category": "ml",
+      "verified": true
+    }
+  ],
+  "experiences": [
+    {
+      "company": "Handshake AI",
+      "role": "AI Fellow",
+      "period": "Sep 2026 \u2014 Present",
+      "location": "Remote",
+      "summary": "Contributing to benchmark and task design for frontier AI lab partners, with a focus on LLM evaluation, agentic system behavior, software-engineering tasks, and reliable training signals.",
+      "tags": [
+        "LLM evaluation",
+        "Benchmark design",
+        "Agentic systems",
+        "Remote"
+      ]
+    },
+    {
+      "company": "Independent \u00b7 Freelance",
+      "role": "AI/ML Engineer & Product Builder",
+      "period": "2024 \u2014 Present",
+      "location": "Jaipur, India",
+      "summary": "Designing and shipping applied AI systems across ranking, hybrid retrieval, RAG, evaluation, NLP classification, and GenAI product experiences. Building public proof through code, demos, and measurable system behavior.",
+      "tags": [
+        "RAG",
+        "Evaluation",
+        "FastAPI",
+        "Python"
+      ]
+    },
+    {
+      "company": "Celebal Technologies",
+      "role": "Data Science Intern",
+      "period": "May \u2014 Jul 2025",
+      "location": "Jaipur",
+      "summary": "Engineered enterprise NLP ticket classification pipeline across 50k+ records, achieving -40% manual triage reduction with calibrated confidence thresholds, FastAPI delivery, and Streamlit observability.",
+      "tags": [
+        "scikit-learn",
+        "FastAPI",
+        "Streamlit",
+        "Pytest"
+      ]
+    },
+    {
+      "company": "TaskUs",
+      "role": "Teammate \u00b7 Customer Operations",
+      "period": "Feb 2022 \u2014 Sep 2023",
+      "location": "Gurugram",
+      "summary": "Managed customer inquiries and KPIs in a high-volume support environment, building communication instincts and edge-case awareness informing human-review paths and AI product UX.",
+      "tags": [
+        "Customer support",
+        "KPIs",
+        "Problem solving"
+      ]
+    },
+    {
+      "company": "Concentrix",
+      "role": "Customer Service Representative",
+      "period": "Apr 2021 \u2014 Feb 2022",
+      "location": "Gurugram",
+      "summary": "Resolved product and customer issues through active listening, clear communication, and structured problem solving.",
+      "tags": [
+        "Issue resolution",
+        "Customer experience",
+        "Communication"
+      ]
+    },
+    {
+      "company": "Urban Company",
+      "role": "Customer Experience Specialist",
+      "period": "Feb \u2014 Jul 2020",
+      "location": "Gurugram",
+      "summary": "Analyzed user interaction data, managed complex CRM workflows with SLA awareness, and translated structured feedback between customers and product teams.",
+      "tags": [
+        "CRM workflows",
+        "SLA compliance",
+        "Product feedback"
+      ]
+    }
+  ],
+  "recognitions": [
+    {
+      "title": "Google Cloud AI Builder Cup 2026",
+      "badge": "BUILDER CUP",
+      "description": "Official submission for TraceOps Autonomous Multimodal SRE Engine (Enterprise Productivity & Future of Work track) on Cloud Run.",
+      "link": "https://github.com/yashh-stack/traceops-sre-engine",
+      "featured": true,
+      "verified": true
+    },
+    {
+      "title": "India Runs 2026",
+      "badge": "FINALIST",
+      "description": "Solo Finalist \u00b7 Redrob AI \u00d7 Hack2Skill \u00b7 Track 1 Data & AI Challenge with RedRob Ranker.",
+      "link": "https://github.com/yashh-stack/redrob-ranker",
+      "featured": true,
+      "verified": true
+    },
+    {
+      "title": "DTU SEVA First 2026",
+      "badge": "STAGE 2 & TOP 50",
+      "description": "Stage 2 National Prototype (Project REG-004-OP) & Google Fund My Crazy 2.0 Top 50 recognition for AeroBaori OS evaporative microclimate parasol.",
+      "link": "https://huggingface.co/spaces/Yashsh101/baori-parasol",
+      "featured": false,
+      "verified": true
+    },
+    {
+      "title": "Google Gen AI Exchange",
+      "badge": "TOP SUBMISSION",
+      "description": "Top National Submission for AI Trip Planner with Gemini orchestration and RAG-grounded itineraries.",
+      "link": "https://github.com/yashh-stack/ai-trip-planner-backend",
+      "featured": false,
+      "verified": true
+    },
+    {
+      "title": "Unstop x LinkedIn Get Unstoppable",
+      "badge": "COMPETITOR",
+      "description": "Active Ranked Competitor recognized for continuous technical milestones and autonomous project shipping.",
+      "link": "https://www.linkedin.com/in/yash-sharma-ai/",
+      "featured": false,
+      "verified": true
+    },
+    {
+      "title": "Google Startup Buildathon",
+      "badge": "PARTICIPANT",
+      "description": "Active Participant building scalable AI and systems infrastructure.",
+      "link": "https://github.com/yashh-stack",
+      "featured": false,
+      "verified": true
+    },
+    {
+      "title": "PyPI Package Author",
+      "badge": "PUBLISHED",
+      "description": "Created and published video-mcp on PyPI, an autonomous video generation MCP server for Claude and Gemini agents.",
+      "link": "https://pypi.org/project/video-mcp/",
+      "featured": false,
+      "verified": true
+    },
+    {
+      "title": "Academic Foundation (MCA + BCA)",
+      "badge": "EDUCATION",
+      "description": "MCA in CS/AI-ML, Poddar Management & Technical Campus, Jaipur, RTU (Aug 2024\u2013Aug 2026) \u00b7 BCA in CS, Singhania University (Sep 2020\u2013May 2023).",
+      "link": null,
+      "featured": false,
+      "verified": true
+    }
+  ]
+}
