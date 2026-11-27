@@ -21,8 +21,9 @@
 
 | Metric / Boundary | Target System | Engineering Verification |
 |---|---|---|
-| **`< 15ms` Triage Latency** | **TraceOps SRE Engine** | Deterministic non-autoregressive Jev Telemetry Guard on Cloud Run |
+| **`< 15ms` Triage Latency** | **TraceOps AI Engine** | Deterministic non-autoregressive Jev Telemetry Guard on Cloud Run |
 | **`-74%` LLM Token Burn** | **TraceOps SRE Engine** | Span suppression filter eliminates downstream foundation model context waste |
+| **`22 / 22` Tests Passing** | **CaseOps Vault** | SHA-256 evidence chain, DPDP PII redactor & RBI Ombudsman SLA engine |
 | **`100%` Citation Gating** | **TraceRAG Platform** | Grounded chunk validation with strict `no_answer` fallbacks against hallucination |
 | **`Solo Finalist`** | **RedRob Ranker** | India Runs 2026 (Redrob AI × Hack2Skill Track 1 Data & AI Challenge) |
 | **`Stage 2 National Proto`** | **AeroBaori OS** | DTU SEVA First Innovation Challenge 2026 (`REG-004-OP`) & Google Fund My Crazy 2.0 Top 50 |
@@ -62,10 +63,17 @@ flowchart TD
 
 ## 🚀 Flagship Systems & Live Builds
 
-### 1. [TraceOps SRE Engine](https://github.com/yashh-stack/traceops-sre-engine) — Autonomous Incident Intelligence
-* **Competition:** Official submission for **Google Cloud AI Builder Cup 2026** (Enterprise Productivity & Future of Work).
-* **Architecture:** Dual-engine autonomous reliability platform. A deterministic sub-15ms Tier-1 Jev Telemetry Guard intercepts high-throughput OpenTelemetry spans and suppresses 74% of healthy traces, preventing LLM context saturation. Anomalies escalate to Tier-2 Gemini 1.5 Pro for multimodal root-cause analysis, vector runbook correlation, and executable remediation.
+### 1. [TraceOps Autonomous Reliability Engines](https://github.com/yashh-stack/traceops-ai) — SRE & Deterministic Agent Circuit-Breaker
+* **Competition:** Official submission for **Google DeepMind x Cloud Startup Buildathon India 2026** & **Google Cloud AI Builder Cup 2026**.
+* **Architecture:** Dual-engine autonomous reliability platform. A deterministic sub-15ms Tier-1 Jev Telemetry Guard on Cloud Run intercepts high-throughput OpenTelemetry spans and suppresses 74% of healthy traces, preventing LLM context saturation. Anomalies escalate to Tier-2 Gemini 1.5 Pro for multimodal root-cause analysis, vector runbook correlation, and executable remediation.
+* **Live Deployment:** [traceops-ai-engine-5l2wymqnga-el.a.run.app](https://traceops-ai-engine-5l2wymqnga-el.a.run.app) · [SRE API Docs](https://traceops-sre-engine-5l2wymqnga-uc.a.run.app/docs)
 * **Stack:** `FastAPI` · `Gemini 1.5 Pro` · `OpenTelemetry Cloud Trace` · `Cloud Firestore` · `FastMCP` · `Google Cloud Run`
+
+### 2. [CaseOps Escalation System](https://github.com/yashh-stack/caseops-escalation-system) — Statutory Evidence & Escalation Vault
+* **Target Problem:** India's 1.1M annual financial cyber fraud reporting crisis and portal session timeouts.
+* **Architecture:** Evidence vault and statutory escalation platform featuring SHA-256 tamper-evident chronological evidence chains, MeitY DPDP Act 2023 PII redactors (Aadhaar, PAN, Card, UPI), 30-day RBI Ombudsman statutory SLA trackers, and session-proof grievance dossier builders.
+* **Verification:** 22/22 unit and cryptographic integrity tests passing.
+* **Stack:** `TypeScript 5.7` · `PostgreSQL / Supabase RLS` · `Node.js` · `Vite` · `Apache 2.0`
 
 ### 2. [RedRob Ranker](https://github.com/yashh-stack/redrob-ranker) — Deterministic Candidate Discovery
 * **Honor:** **Solo Finalist for India Runs 2026 Track 1** (Redrob AI × Hack2Skill).
