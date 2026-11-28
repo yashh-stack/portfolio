@@ -118,16 +118,16 @@ flowchart TD
 
 ## 🏆 Competitions & Verified Milestones
 
-* **Google Cloud AI Builder Cup 2026 (Nov 2026):** Official Submission for TraceOps Multimodal SRE Engine (Enterprise Productivity Track).
-* **Google Startup Buildathon (Nov 2026):** Active Participant & Builder · Google DeepMind x Cloud Startup Buildathon India 2026 for TraceOps AI Engine.
-* **DTU SEVA First Innovation Challenge 2026 (Sep 2026):** Stage 2 National Prototype (`REG-004-OP`) for AeroBaori OS microclimate canopy.
-* **Unstop x LinkedIn Get Unstoppable (Oct 2026):** Active Ranked Competitor recognized for continuous technical milestones and autonomous project shipping.
-* **Google Fund My Crazy 2.0 (Sep 2026):** Top 50 National Recognition for AeroBaori OS climate-tech concept.
+* **Google Startup Buildathon (Nov 2026):** Built TraceOps AI Engine, a deterministic sub-15ms non-autoregressive CPU circuit-breaker for LLM runtimes (Google DeepMind x Cloud India 2026).
+* **Google Cloud AI Builder Cup 2026 (Oct 2026):** Official Submission for TraceOps Multimodal SRE Engine (Enterprise Productivity Track) on Cloud Run.
+* **Unstop x LinkedIn Get Unstoppable (Oct 2026):** Active Ranked Competitor recognized nationwide for continuous high-velocity engineering and autonomous system delivery.
+* **DTU SEVA First Innovation Challenge (Sep 2026):** Stage 2 National Prototype (`REG-004-OP`) for AeroBaori OS microclimate canopy.
 * **India Runs 2026 (Sep 2026):** Solo Finalist · Redrob AI × Hack2Skill Track 1 Data & AI Challenge (RedRob Ranker).
+* **Google Fund My Crazy 2.0 (Sep 2026):** Top 50 National Recognition for AeroBaori OS climate-tech concept.
 * **Google Gen AI Exchange:** Top National Submission for AI Trip Planner (Gemini orchestration + RAG).
 * **PyPI Package Author:** Published production package `video-mcp` for agentic video workflows.
 * **Handshake AI Fellow (Sep 2026–Present):** Benchmark and evaluation task designer for frontier lab partners.
-* **Academic Foundation:** MCA in CS/AI-ML (2024–26, Poddar Management & Technical Campus, Jaipur, RTU, 7.7 CGPA) · BCA in CS (2020–23, Singhania University, 7.0 CGPA).
+* **Academic Foundation:** MCA in Computer Science, 7.7 CGPA (2024–26, RTU) · BCA in Computer Science, 7.0 CGPA (2020–23, Singhania University).
 
 ---
 
