@@ -118,16 +118,16 @@ flowchart TD
 
 ## 🏆 Competitions & Verified Milestones
 
-* **Google Cloud AI Builder Cup 2026:** Official Submission for TraceOps Multimodal SRE Engine (Enterprise Productivity Track).
-* **India Runs 2026:** Solo Finalist · Redrob AI × Hack2Skill Track 1 Data & AI Challenge (RedRob Ranker).
-* **DTU SEVA First Innovation Challenge 2026:** Stage 2 National Prototype (`REG-004-OP`) for AeroBaori OS.
-* **Google Fund My Crazy 2.0:** Top 50 National Recognition for AeroBaori OS climate-tech concept.
+* **Google Cloud AI Builder Cup 2026 (Nov 2026):** Official Submission for TraceOps Multimodal SRE Engine (Enterprise Productivity Track).
+* **Google Startup Buildathon (Nov 2026):** Active Participant & Builder · Google DeepMind x Cloud Startup Buildathon India 2026 for TraceOps AI Engine.
+* **DTU SEVA First Innovation Challenge 2026 (Sep 2026):** Stage 2 National Prototype (`REG-004-OP`) for AeroBaori OS microclimate canopy.
+* **Unstop x LinkedIn Get Unstoppable (Oct 2026):** Active Ranked Competitor recognized for continuous technical milestones and autonomous project shipping.
+* **Google Fund My Crazy 2.0 (Sep 2026):** Top 50 National Recognition for AeroBaori OS climate-tech concept.
+* **India Runs 2026 (Sep 2026):** Solo Finalist · Redrob AI × Hack2Skill Track 1 Data & AI Challenge (RedRob Ranker).
 * **Google Gen AI Exchange:** Top National Submission for AI Trip Planner (Gemini orchestration + RAG).
-* **Unstop x LinkedIn Get Unstoppable:** Active Ranked Competitor for continuous shipping milestones.
-* **Google Startup Buildathon:** Active Participant building scalable AI and systems infrastructure.
 * **PyPI Package Author:** Published production package `video-mcp` for agentic video workflows.
 * **Handshake AI Fellow (Sep 2026–Present):** Benchmark and evaluation task designer for frontier lab partners.
-* **Academic Foundation:** MCA in CS/AI-ML (2024–26, Poddar Management & Technical Campus, Jaipur, RTU) · BCA in CS (2020–23, Singhania University).
+* **Academic Foundation:** MCA in CS/AI-ML (2024–26, Poddar Management & Technical Campus, Jaipur, RTU, 7.7 CGPA) · BCA in CS (2020–23, Singhania University, 7.0 CGPA).
 
 ---
 
