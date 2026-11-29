@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-25T10:49:56.475575+00:00",
-  "content_hash": "fa582ef644317d593d22e5ad05d9d50e13d84328861c6372e497d38a500e5733",
+  "generated_at": "2026-11-29T12:06:58.692253+00:00",
+  "content_hash": "36946f78c7a8d4537532c1c08615401306281eb9c4f28080e37b1a9cb8a2f1cc",
   "profile": {
     "name": "Yash Sharma",
     "title": "AI/ML Engineer & Systems Builder",
@@ -14,27 +14,31 @@
   },
   "flagships": [
     {
-      "id": "traceops-sre-engine",
-      "title": "TraceOps SRE Engine",
-      "type_label": "Autonomous SRE \u00b7 Featured Flagship",
-      "description": "Official submission for Google Cloud AI Builder Cup 2026. A dual-engine autonomous SRE platform: sub-15ms Tier-1 Jev Telemetry Guard filters healthy span waterfalls to eliminate 74% of downstream LLM token burn, while Tier-2 Gemini 1.5 Pro performs multimodal RCA and automated remediation.",
+      "id": "traceops-ai",
+      "title": "TraceOps AI",
+      "type_label": "Runtime Circuit-Breaker \u00b7 <15ms SLO",
+      "description": "Synchronous runtime circuit-breaker and SRE middleware for multi-agent systems. Enforces 'LLMs advise; the deterministic state machine decides', intercepting cyclic agent tool calls in <0.35ms (vs. 152ms GPU SLM baseline) with a verified 7.11ms p95 CPU hot-path.",
       "stats": [
-        "< 15ms triage latency",
-        "-74% token burn",
-        "Cloud Run deployed prototype"
+        "7.11ms p95 latency",
+        "< 0.35ms intercept",
+        "Cloud Run deployed"
       ],
       "tags": [
+        "Python 3.12",
         "FastAPI",
-        "Gemini 1.5 Pro",
         "OpenTelemetry",
-        "FastMCP",
-        "Firestore",
-        "Cloud Run"
+        "Gemini API",
+        "Cloud Run",
+        "Pydantic V2"
       ],
       "links": [
         {
+          "label": "Live \u2197",
+          "url": "https://traceops-ai-engine-5l2wymqnga-el.a.run.app"
+        },
+        {
           "label": "Code \u2197",
-          "url": "https://github.com/yashh-stack/traceops-sre-engine"
+          "url": "https://github.com/yashh-stack/traceops-ai"
         }
       ],
       "category": "sre genai",
@@ -43,18 +47,18 @@
     {
       "id": "redrob-ranker",
       "title": "RedRob Ranker",
-      "type_label": "Ranking engine \u00b7 Solo Finalist",
-      "description": "Solo-finalist submission for India Runs 2026 Track 1. A deterministic candidate discovery engine combining structured signals, BM25 relevance, dense retrieval, cross-encoder scoring, trap guards, and explainable ranking.",
+      "type_label": "Deterministic Ranking \u00b7 Solo Finalist",
+      "description": "Solo-finalist candidate ranking pipeline for India Runs 2026. Ranked 100,000 JSONL candidates in 71.8s (vs. 300s SLA, 4.1x speedup) on CPU with a strict 1.85 GB RSS memory ceiling using sparse BM25 + dense vectors + cross-encoder neural reranking.",
       "stats": [
-        "100 ranked outputs",
-        "offline local CLI",
-        "Track 1 India Runs 2026"
+        "71.8s vs 300s SLA",
+        "1.85 GB RSS ceiling",
+        "Solo Finalist '26"
       ],
       "tags": [
         "Python",
         "BM25",
-        "Embeddings",
-        "Cross-encoder",
+        "Sentence-Transformers",
+        "Cross-Encoder",
         "FastAPI"
       ],
       "links": [
@@ -67,12 +71,102 @@
       "verified": true
     },
     {
+      "id": "aerobaori-os",
+      "title": "AeroBaori OS",
+      "type_label": "Passive Urban Canopy \u00b7 National Proto",
+      "description": "DTU SEVA First 2026 Stage 2 National Prototype and Google Fund My Crazy 2.0 Top 50. Autonomous evaporative microclimate parasol pairing Rajasthani Baori stepwell convective downdrafts with deterministic energy-balance physics, Stull wet-bulb gating, and an 11-day capital payback.",
+      "stats": [
+        "-16.0\u00b0C modeled Tmrt",
+        "11-day payback",
+        "Top 50 Google Fund"
+      ],
+      "tags": [
+        "Thermodynamics",
+        "FreeRTOS",
+        "CAD",
+        "IoT / SHT31",
+        "Gradio"
+      ],
+      "links": [
+        {
+          "label": "Simulator \u2197",
+          "url": "https://huggingface.co/spaces/Yashsh101/baori-parasol"
+        },
+        {
+          "label": "GitLab \u2197",
+          "url": "https://gitlab.com/Yashsh101/baori-parasol"
+        }
+      ],
+      "category": "genai",
+      "verified": true
+    },
+    {
+      "id": "trace-rag-system",
+      "title": "TraceRAG Platform",
+      "type_label": "Citation-Gated RAG \u00b7 Live",
+      "description": "Citation-gated hybrid retrieval platform with BM25 + pgvector (HNSW) search, reciprocal rank fusion (k=60), document ACL filtering, and strict golden-QA evaluation gates preventing LLM hallucinations.",
+      "stats": [
+        "100% citation gating",
+        "pgvector HNSW",
+        "Eval regression gates"
+      ],
+      "tags": [
+        "FastAPI",
+        "Next.js",
+        "BM25",
+        "pgvector",
+        "Docker"
+      ],
+      "links": [
+        {
+          "label": "Live \u2197",
+          "url": "https://trace-rag-system-yashsh101s-projects.vercel.app"
+        },
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/trace-rag"
+        }
+      ],
+      "category": "retrieval",
+      "verified": true
+    },
+    {
+      "id": "customer-inquiry-classifier",
+      "title": "Production 7-Class NLP Engine",
+      "type_label": "Calibrated NLP \u00b7 Deployed",
+      "description": "Support-ticket classifier with calibrated confidence, queue routing, probability breakdowns, batch prediction, and a human-review path for uncertain cases. Achieved 93%+ macro F1 with <15ms p95 latency.",
+      "stats": [
+        "93%+ macro F1",
+        "< 15ms p95 latency",
+        "7 classes routed"
+      ],
+      "tags": [
+        "TF-IDF",
+        "Calibrated SVC",
+        "FastAPI",
+        "Vercel",
+        "CI/CD"
+      ],
+      "links": [
+        {
+          "label": "Demo \u2197",
+          "url": "https://customer-inquiry-classifier.vercel.app/"
+        },
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/customer-inquiry-classifier"
+        }
+      ],
+      "category": "ml",
+      "verified": true
+    },
+    {
       "id": "video-mcp",
       "title": "Video MCP",
-      "type_label": "PyPI package \u00b7 Agentic Tools",
-      "description": "Production-grade Model Context Protocol (MCP) server published on PyPI. Bridges Claude and Gemini agents to Kling AI, ElevenLabs, Hailuo, and Google Veo for autonomous short-form video generation with persistent caching and checkpoint resilience.",
+      "type_label": "PyPI Package \u00b7 Published",
+      "description": "Production Model Context Protocol (MCP) server published on PyPI. Bridges Claude and Gemini agents to Kling AI, ElevenLabs, Hailuo, and Google Veo for autonomous short-form video generation with persistent caching and checkpoint resilience.",
       "stats": [
-        "PyPI live package",
+        "PyPI published",
         "4 video/voice models",
         "FastMCP protocol"
       ],
@@ -98,149 +192,54 @@
       "verified": true
     },
     {
-      "id": "trace-rag-system",
-      "title": "TraceRAG",
-      "type_label": "RAG platform \u00b7 Live",
-      "description": "Citation-gated RAG with hybrid search (BM25 + pgvector), ACL filtering, durable ingestion jobs, full query traces, and golden-QA evaluation gates.",
+      "id": "traceops-sre-engine",
+      "title": "TraceOps SRE Engine",
+      "type_label": "Autonomous SRE \u00b7 Builder Cup '26",
+      "description": "Official submission for Google Cloud AI Builder Cup 2026. A dual-engine autonomous SRE platform: sub-15ms Tier-1 Jev Telemetry Guard filters healthy span waterfalls to eliminate 74% of downstream LLM token burn, while Tier-2 Gemini 1.5 Pro performs multimodal RCA.",
       "stats": [
-        "17 test modules",
-        "ACL document access",
-        "Trace audit logs"
+        "-74% token burn",
+        "< 15ms triage",
+        "Cloud Run deployed"
       ],
       "tags": [
         "FastAPI",
-        "Next.js",
-        "BM25",
-        "pgvector",
-        "Evaluations"
-      ],
-      "links": [
-        {
-          "label": "Live \u2197",
-          "url": "https://trace-rag-system-yashsh101s-projects.vercel.app"
-        },
-        {
-          "label": "Code \u2197",
-          "url": "https://github.com/yashh-stack/trace-rag"
-        }
-      ],
-      "category": "retrieval",
-      "verified": true
-    },
-    {
-      "id": "aerobaori-os",
-      "title": "AeroBaori OS",
-      "type_label": "National Prototype \u00b7 Climate Tech",
-      "description": "DTU SEVA First Innovation Challenge 2026 Stage 2 National Prototype and Google Fund My Crazy 2.0 Top 50. Autonomous evaporative microclimate parasol pairing Rajasthani baori thermodynamics with Gemini edge monitoring and zero-drill heritage compliance.",
-      "stats": [
-        "4.5\u00b0C sensible drop",
-        "11 days capital payback",
-        "Stage 2 SEVA First '26"
-      ],
-      "tags": [
-        "Gemini",
-        "Climate tech",
-        "CAD",
-        "IoT / Edge",
-        "Gradio"
-      ],
-      "links": [
-        {
-          "label": "Simulator \u2197",
-          "url": "https://huggingface.co/spaces/Yashsh101/baori-parasol"
-        },
-        {
-          "label": "GitLab \u2197",
-          "url": "https://gitlab.com/Yashsh101/baori-parasol"
-        }
-      ],
-      "category": "genai",
-      "verified": true
-    },
-    {
-      "id": "customer-inquiry-classifier",
-      "title": "Customer Inquiry Classifier",
-      "type_label": "NLP \u00b7 Deployed",
-      "description": "Support-ticket classifier with calibrated confidence, queue routing, probability breakdowns, batch prediction, and a human-review path for uncertain cases.",
-      "stats": [
-        "7 classes",
-        "API confidence routing",
-        "CI verified checks"
-      ],
-      "tags": [
-        "TF-IDF",
-        "Calibrated SVC",
-        "FastAPI",
-        "Vercel",
-        "CI/CD"
-      ],
-      "links": [
-        {
-          "label": "Demo \u2197",
-          "url": "https://customer-inquiry-classifier.vercel.app/"
-        },
-        {
-          "label": "Code \u2197",
-          "url": "https://github.com/yashh-stack/customer-inquiry-classifier"
-        }
-      ],
-      "category": "ml",
-      "verified": true
-    },
-    {
-      "id": "documind-ai-copilot",
-      "title": "DocuMind AI Copilot",
-      "type_label": "Document copilot",
-      "description": "Document Q&A using PyPDF2 ingestion, sentence-transformers embeddings, FAISS persistence, OpenRouter generation, conversation memory, and SSE streaming.",
-      "stats": [
-        "FAISS vector store",
-        "SSE streaming",
-        "CI verified checks"
-      ],
-      "tags": [
-        "FastAPI",
-        "FAISS",
-        "Embeddings",
-        "OpenRouter",
-        "SSE"
+        "Gemini 1.5 Pro",
+        "OpenTelemetry",
+        "FastMCP",
+        "Cloud Run"
       ],
       "links": [
         {
           "label": "Code \u2197",
-          "url": "https://github.com/yashh-stack/documind-ai-copilot"
+          "url": "https://github.com/yashh-stack/traceops-sre-engine"
         }
       ],
-      "category": "retrieval genai",
+      "category": "sre genai",
       "verified": true
     },
     {
-      "id": "ai-trip-planner",
-      "title": "AI Trip Planner",
-      "type_label": "Applied GenAI",
-      "description": "GenAI travel planner with Gemini orchestration, RAG-grounded activities, Google Maps, async jobs, retries, caching, circuit breakers, and explicit streaming UI states.",
+      "id": "caseops-escalation-system",
+      "title": "CaseOps Escalation System",
+      "type_label": "Statutory Fraud Escalation",
+      "description": "Evidence-grounded statutory escalation platform for digital financial fraud victims in India. Features DPDP Act 2023 compliant PII redactors, SHA-256 evidence vaults, 30-day RBI Ombudsman SLA trackers, and session-proof grievance dossiers.",
       "stats": [
-        "Async job API",
-        "SSE streaming",
-        "RAG grounded UX"
+        "22/22 tests passing",
+        "SHA-256 chain",
+        "DPDP & RBI SLA"
       ],
       "tags": [
-        "Gemini",
         "TypeScript",
-        "Firebase",
-        "React",
-        "Docker"
+        "Supabase RLS",
+        "PostgreSQL",
+        "Node.js"
       ],
       "links": [
         {
-          "label": "Backend \u2197",
-          "url": "https://github.com/yashh-stack/ai-trip-planner-backend"
-        },
-        {
-          "label": "Frontend \u2197",
-          "url": "https://github.com/yashh-stack/ai-trip-planner-frontend"
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/caseops-escalation-system"
         }
       ],
-      "category": "genai retrieval",
+      "category": "sre",
       "verified": true
     }
   ],
