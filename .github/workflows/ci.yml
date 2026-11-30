@@ -56,8 +56,7 @@ jobs:
               "Get Unstoppable on LinkedIn",
               "DTU SEVA First 2026",
               "India Runs 2026",
-              "PyPI Package Author",
-              "Alwar, Rajasthan, India"
+              "PyPI Package Author"
           ]
           missing = [t for t in required_tokens if t not in html]
           if missing:

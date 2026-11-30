@@ -130,7 +130,7 @@ flowchart TD
 * **Google Gen AI Exchange:** Top National Submission for AI Trip Planner (Gemini orchestration + RAG).
 * **PyPI Package Author:** Published production package `video-mcp` for agentic video workflows.
 * **Handshake AI Fellow (Sep 2026–Present):** Benchmark and evaluation task designer for frontier lab partners.
-* **Academic Foundation:** MCA in Computer Science, 7.7 CGPA (2024–26, RTU) · BCA in Computer Science, 7.0 CGPA (2020–23, Singhania University).
+* **Academic Foundation:** MCA in Computer Science (2024–26, RTU) · BCA in Computer Science (2020–23, Singhania University).
 
 ---
 

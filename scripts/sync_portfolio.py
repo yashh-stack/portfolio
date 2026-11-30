@@ -86,7 +86,7 @@ CANONICAL_EXPERIENCES = [
         "company": "Independent · Freelance",
         "role": "AI/ML Engineer & Product Builder",
         "period": "2024 — Present",
-        "location": "Alwar, Rajasthan, India",
+        "location": "Remote / India",
         "summary": "Designing and shipping applied AI systems across ranking, hybrid retrieval, RAG, evaluation, NLP classification, and GenAI product experiences. Building public proof through code, demos, and measurable system behavior.",
         "tags": ["RAG", "Evaluation", "FastAPI", "Python"]
     },
@@ -340,7 +340,7 @@ CANONICAL_RECOGNITIONS = [
     {
         "title": "Academic Foundation (MCA + BCA)",
         "badge": "EDUCATION",
-        "description": "MCA in CS (RTU, 2024–26, 7.7 CGPA) · BCA in CS (Singhania University, 2020–23, 7.0 CGPA).",
+        "description": "MCA in CS (RTU, 2024–26) · BCA in CS (Singhania University, 2020–23).",
         "link": None,
         "featured": False,
         "verified": True
@@ -358,8 +358,8 @@ def generate_portfolio_payload() -> PortfolioData:
             "github": "https://github.com/yashh-stack",
             "linkedin": "https://www.linkedin.com/in/yash-sharma-ai/",
             "email": "syash2297@gmail.com",
-            "location": "Alwar, Rajasthan · India",
-            "education": "MCA in CS (RTU, 2024–26, 7.7 CGPA) · BCA in CS (2020–23, 7.0 CGPA)"
+            "location": "Remote / India",
+            "education": "MCA in CS (RTU, 2024–26) · BCA in CS (2020–23)"
         },
         flagships=[ProjectItem(**p) for p in CANONICAL_FLAGSHIPS],
         lab_projects=[ProjectItem(**p) for p in CANONICAL_LAB],

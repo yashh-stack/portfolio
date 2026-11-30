@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-30T07:47:54.141499+00:00",
-  "content_hash": "440e755b392370146be6a7a989584522abc7581eaa86c2a195ba1ce2ea3382dd",
+  "generated_at": "2026-11-30T21:04:17.411158+00:00",
+  "content_hash": "029ce6da52433529128ffa60aefb8adc61cddc3a0b9e0652c266e4fd74126271",
   "profile": {
     "name": "Yash Sharma",
     "title": "AI/ML Engineer & Systems Builder",
@@ -9,8 +9,8 @@
     "github": "https://github.com/yashh-stack",
     "linkedin": "https://www.linkedin.com/in/yash-sharma-ai/",
     "email": "syash2297@gmail.com",
-    "location": "Alwar, Rajasthan \u00b7 India",
-    "education": "MCA in CS (RTU, 2024\u201326, 7.7 CGPA) \u00b7 BCA in CS (2020\u201323, 7.0 CGPA)"
+    "location": "Remote / India",
+    "education": "MCA in CS (RTU, 2024\u201326) \u00b7 BCA in CS (2020\u201323)"
   },
   "flagships": [
     {
@@ -364,7 +364,7 @@
       "company": "Independent \u00b7 Freelance",
       "role": "AI/ML Engineer & Product Builder",
       "period": "2024 \u2014 Present",
-      "location": "Alwar, Rajasthan, India",
+      "location": "Remote / India",
       "summary": "Designing and shipping applied AI systems across ranking, hybrid retrieval, RAG, evaluation, NLP classification, and GenAI product experiences. Building public proof through code, demos, and measurable system behavior.",
       "tags": [
         "RAG",
@@ -483,7 +483,7 @@
     {
       "title": "Academic Foundation (MCA + BCA)",
       "badge": "EDUCATION",
-      "description": "MCA in CS (RTU, 2024\u201326, 7.7 CGPA) \u00b7 BCA in CS (Singhania University, 2020\u201323, 7.0 CGPA).",
+      "description": "MCA in CS (RTU, 2024\u201326) \u00b7 BCA in CS (Singhania University, 2020\u201323).",
       "link": null,
       "featured": false,
       "verified": true
