@@ -1,0 +1,68 @@
+name: Portfolio CI & Integrity Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Validation Dependencies
+        run: pip install pydantic pypdf
+
+      - name: Validate Portfolio Data Schema
+        run: python scripts/sync_portfolio.py --validate-only
+
+      - name: Verify Single-Page Resume Budget
+        run: |
+          python -c '
+          import pypdf, sys
+          reader = pypdf.PdfReader("Yash-Sharma.pdf")
+          pages = len(reader.pages)
+          print(f"[RESUME_CHECK] Pages: {pages}")
+          if pages != 1:
+              print(f"ERROR: Resume exceeds 1-page geometry ({pages} pages)", file=sys.stderr)
+              sys.exit(1)
+          '
+
+      - name: Audit Link Integrity & Zero Stale References
+        run: |
+          python -c '
+          import re, sys
+          with open("index.html", "r", encoding="utf-8") as f:
+              html = f.read()
+          
+          # Ensure no stale github.com/Yashsh101 links exist
+          stale = re.findall(r"https?://github\.com/Yashsh101/[a-zA-Z0-9_\-]+", html)
+          if stale:
+              print(f"ERROR: Found stale GitHub links: {stale}", file=sys.stderr)
+              sys.exit(1)
+          
+          # Ensure verified momentum cards are present
+          required_tokens = [
+              "Google Startup Buildathon",
+              "Google Cloud AI Builder Cup 2026",
+              "Get Unstoppable on LinkedIn",
+              "DTU SEVA First 2026",
+              "India Runs 2026",
+              "PyPI Package Author",
+              "Alwar, Rajasthan, India"
+          ]
+          missing = [t for t in required_tokens if t not in html]
+          if missing:
+              print(f"ERROR: Missing required tokens in index.html: {missing}", file=sys.stderr)
+              sys.exit(1)
+          
+          print("[AUDIT_CHECK] OK. All tokens present and 0 stale links.")
+          '
