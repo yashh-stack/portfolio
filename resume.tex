@@ -103,10 +103,10 @@
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Languages}{: Python, SQL (PostgreSQL), TypeScript} \\
-     \textbf{AI/ML \& RAG}{: pgvector, BM25, Cross-Encoders, HyDE, Semantic Search, Zero-Shot Classification, NLP Pipelines} \\
-     \textbf{Agentic \& Frameworks}{: LangGraph, MCP (mcp-bridge-server), FastAPI, Next.js, React, Node.js, Scikit-learn, LightGBM} \\
-     \textbf{MLOps \& Infra}{: Docker, GitHub Actions (CI/CD), GCP (Cloud Run), Vercel, Supabase, Redis, Playwright, SSE}
+     \textbf{Languages}{: Python, SQL (PostgreSQL), TypeScript, Bash} \\
+     \textbf{AI/ML \& Retrieval}{: pgvector (HNSW), BM25, Cross-Encoders, Sentence-Transformers, Semantic Search, NLP Pipelines} \\
+     \textbf{Agentic \& Frameworks}{: LangGraph, FastMCP (\textbf{video-mcp on PyPI}), FastAPI, Next.js, React, Node.js, Scikit-learn} \\
+     \textbf{Reliability \& Infra}{: Docker, GitHub Actions (CI/CD), GCP (Cloud Run), Vercel, Supabase, Redis, OpenTelemetry}
     }}
  \end{itemize}
 
@@ -167,21 +167,21 @@
 \section{Engineering Projects}
   \resumeSubHeadingListStart
     \resumeProjectHeading
-      {\textbf{TraceOps AI} $|$ \emph{Python, FastAPI, pgvector, Cloud Run, OTLP}}{2026}
+      {\textbf{TraceOps AI \& SRE Engine} $|$ \emph{Python, FastAPI, pgvector, Gemini 1.5 Pro, Cloud Run, OTLP}}{2026}
       \resumeItemListStart
-        \resumeItem{Built deterministic enterprise AI runtime middleware featuring a \textbf{0.0267 ms} Tier-1 CPU loop guard, \textbf{4.73 ms p95} (\textbf{2.77 ms p50}) cached pgvector Tier-2 centroid drift detector, and \textbf{0 ms} hot-path overhead Tier-3 async OTLP telemetry (SHADOW $\rightarrow$ ENFORCE, 9/9 tests passing).}
+        \resumeItem{Built deterministic enterprise runtime middleware with \textbf{0.0267 ms} CPU loop guard, \textbf{4.73 ms p95} pgvector drift detector, and async OTLP telemetry (\textbf{SHADOW $\rightarrow$ ENFORCE}); suppressed 74\% trace noise on Cloud Run.}
       \resumeItemListEnd
 
     \resumeProjectHeading
-      {\textbf{DocuMind AI \& Trace RAG System} $|$ \emph{pgvector, FAISS, BM25, Cross-Encoders, HyDE, FastAPI}}{2026}
+      {\textbf{CaseOps Statutory Escalation System} $|$ \emph{TypeScript, Supabase RLS, Node.js, Vite}}{2026}
       \resumeItemListStart
-        \resumeItem{Engineered hybrid retrieval pipelines combining dense vector search, BM25 lexical scoring, HyDE query expansion, and cross-encoder reranking, cutting end-to-end retrieval latency to \textbf{$<$15 ms} for streaming contexts.}
+        \resumeItem{Architected evidence vault for cyber fraud: SHA-256 tamper-evident chains, DPDP Act 2023 PII redactor (Aadhaar, PAN, UPI), and 30-day RBI Ombudsman statutory SLA engine (\textbf{22/22 tests passing}).}
       \resumeItemListEnd
 
     \resumeProjectHeading
-      {\textbf{Customer Inquiry Intent Classifier} $|$ \emph{FastAPI, Scikit-learn, Docker, GitHub Actions}}{2025}
+      {\textbf{TraceRAG Platform \& RedRob Ranker} $|$ \emph{pgvector, BM25, Cross-Encoders, FastAPI}}{2026}
       \resumeItemListStart
-        \resumeItem{Architected 7-class real-time intent engine (\textbf{93\%+} macro F1 on noisy text) packaged in multi-stage Docker with CI/CD (\textbf{18/18} tests passing).}
+        \resumeItem{Engineered citation-gated hybrid retrieval ($k=60$ RRF, strict \texttt{no\_answer} fallback) and deterministic ranking engine sorting 100k profiles in \textbf{71.8s vs 300s SLA} (\textbf{Solo Finalist, India Runs 2026}).}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 

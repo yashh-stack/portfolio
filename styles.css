@@ -7,8 +7,11 @@
   --muted: #71717a;
   --text: #fafafa;
   --soft: #d4d4d8;
-  --emerald: #10b981;
-  --emerald-glow: rgba(16, 185, 129, 0.12);
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.14);
+  --accent-hover: #7dd3fc;
+  --emerald: var(--accent);
+  --emerald-glow: var(--accent-glow);
   --cobalt: #3b82f6;
   --cobalt-glow: rgba(59, 130, 246, 0.14);
   --purple: #8b5cf6;
@@ -57,7 +60,7 @@ button { font: inherit; color: inherit; }
   height: 320px;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.05), transparent 70%);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.06), transparent 70%);
   transform: translate(-50%, -50%);
   z-index: 1;
   mix-blend-mode: screen;
@@ -195,7 +198,7 @@ button { font: inherit; color: inherit; }
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 20% 40%, rgba(16, 185, 129, 0.07), transparent 45%);
+  background: radial-gradient(circle at 20% 40%, rgba(56, 189, 248, 0.07), transparent 45%);
 }
 
 .hero h1 {
@@ -516,7 +519,7 @@ button { font: inherit; color: inherit; }
   gap: 6px;
   padding: 3px 8px;
   background: var(--emerald-glow);
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  border: 1px solid rgba(56, 189, 248, 0.3);
   color: var(--emerald);
   font: 9px var(--mono);
 }
@@ -872,8 +875,8 @@ button { font: inherit; color: inherit; }
   flex-direction: column;
 }
 .recognition-card.featured {
-  border-color: rgba(16, 185, 129, 0.4);
-  background: #111413;
+  border-color: rgba(56, 189, 248, 0.35);
+  background: #0d1217;
 }
 .recognition-icon { color: var(--emerald); font: 10px var(--mono); }
 .recognition-card h3 {

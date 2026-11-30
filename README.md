@@ -3,7 +3,7 @@
 # Yash Sharma — Systems & AI/ML Engineer
 ### Deterministic Systems. Relentless Momentum.
 
-[![Live Portfolio](https://img.shields.io/badge/Production%20Portfolio-yashsharma01.vercel.app-c9ff5a?style=for-the-badge&logo=vercel&logoColor=black)](https://yashsharma01.vercel.app)
+[![Live Portfolio](https://img.shields.io/badge/Production%20Portfolio-yashsharma01.vercel.app-38BDF8?style=for-the-badge&logo=vercel&logoColor=white&labelColor=09090B)](https://yashsharma01.vercel.app)
 [![GitHub](https://img.shields.io/badge/GitHub-yashh--stack-101218?style=for-the-badge&logo=github)](https://github.com/yashh-stack)
 [![PyPI](https://img.shields.io/badge/PyPI-video--mcp-blue?style=for-the-badge&logo=pypi&logoColor=white)](https://pypi.org/project/video-mcp/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/yash-sharma-ai/)
