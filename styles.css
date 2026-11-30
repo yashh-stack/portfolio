@@ -860,7 +860,7 @@ button { font: inherit; color: inherit; }
 .recognition { border-top: 1px solid var(--line); }
 .recognition-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
 .recognition-card {
@@ -868,6 +868,8 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--line);
   background: var(--panel);
   min-height: 230px;
+  display: flex;
+  flex-direction: column;
 }
 .recognition-card.featured {
   border-color: rgba(16, 185, 129, 0.4);
@@ -887,7 +889,8 @@ button { font: inherit; color: inherit; }
 }
 .recognition-card a {
   display: inline-block;
-  margin-top: 14px;
+  margin-top: auto;
+  padding-top: 14px;
   color: var(--emerald);
   font: 10px var(--mono);
 }

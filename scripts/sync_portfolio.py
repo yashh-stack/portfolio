@@ -72,7 +72,7 @@ CANONICAL_EXPERIENCES = [
         "company": "Independent · Freelance",
         "role": "AI/ML Engineer & Product Builder",
         "period": "2024 — Present",
-        "location": "Jaipur, India",
+        "location": "Alwar, Rajasthan, India",
         "summary": "Designing and shipping applied AI systems across ranking, hybrid retrieval, RAG, evaluation, NLP classification, and GenAI product experiences. Building public proof through code, demos, and measurable system behavior.",
         "tags": ["RAG", "Evaluation", "FastAPI", "Python"]
     },
@@ -268,26 +268,50 @@ CANONICAL_LAB = [
 
 CANONICAL_RECOGNITIONS = [
     {
+        "title": "Google Startup Buildathon",
+        "badge": "BUILDATHON · NOV 2026",
+        "description": "Selected participant building TraceOps AI Engine, a deterministic sub-15ms non-autoregressive CPU circuit-breaker (Google DeepMind × Cloud India).",
+        "link": "https://github.com/yashh-stack/traceops-ai",
+        "featured": True,
+        "verified": True
+    },
+    {
         "title": "Google Cloud AI Builder Cup 2026",
-        "badge": "BUILDER CUP",
+        "badge": "BUILDER CUP · OCT 2026",
         "description": "Official submission for TraceOps Autonomous Multimodal SRE Engine (Enterprise Productivity & Future of Work track) on Cloud Run.",
         "link": "https://github.com/yashh-stack/traceops-sre-engine",
         "featured": True,
         "verified": True
     },
     {
-        "title": "India Runs 2026",
-        "badge": "FINALIST",
-        "description": "Solo Finalist · Redrob AI × Hack2Skill · Track 1 Data & AI Challenge with RedRob Ranker.",
-        "link": "https://github.com/yashh-stack/redrob-ranker",
+        "title": "Get Unstoppable on LinkedIn",
+        "badge": "RANKED · OCT 2026",
+        "description": "Ranked competitor (Unstop × LinkedIn) recognized nationwide for continuous engineering milestones, public proof, and autonomous project shipping.",
+        "link": "https://www.linkedin.com/in/yash-sharma-ai/",
         "featured": True,
         "verified": True
     },
     {
         "title": "DTU SEVA First 2026",
-        "badge": "STAGE 2 & TOP 50",
-        "description": "Stage 2 National Prototype (Project REG-004-OP) & Google Fund My Crazy 2.0 Top 50 recognition for AeroBaori OS evaporative microclimate parasol.",
+        "badge": "STAGE 2 & TOP 50 · SEP 2026",
+        "description": "Stage 2 National Prototype (Project REG-004-OP) & Google \"Fund My Crazy Idea\" 2.0 Top 50 recognition for AeroBaori OS evaporative microclimate canopy.",
         "link": "https://huggingface.co/spaces/Yashsh101/baori-parasol",
+        "featured": False,
+        "verified": True
+    },
+    {
+        "title": "India Runs 2026",
+        "badge": "FINALIST · SEP 2026",
+        "description": "Solo Finalist · Redrob AI × Hack2Skill · Track 1 Data & AI Challenge with RedRob Ranker (71.8s vs 300s SLA, 4.1x speedup on CPU).",
+        "link": "https://github.com/yashh-stack/redrob-ranker",
+        "featured": False,
+        "verified": True
+    },
+    {
+        "title": "PyPI Package Author",
+        "badge": "PUBLISHED · PYPI",
+        "description": "Created and published video-mcp on PyPI, an autonomous video generation Model Context Protocol server for Claude and Gemini agents.",
+        "link": "https://pypi.org/project/video-mcp/",
         "featured": False,
         "verified": True
     },
@@ -300,33 +324,9 @@ CANONICAL_RECOGNITIONS = [
         "verified": True
     },
     {
-        "title": "Unstop x LinkedIn Get Unstoppable",
-        "badge": "COMPETITOR",
-        "description": "Active Ranked Competitor recognized for continuous technical milestones and autonomous project shipping.",
-        "link": "https://www.linkedin.com/in/yash-sharma-ai/",
-        "featured": False,
-        "verified": True
-    },
-    {
-        "title": "Google Startup Buildathon",
-        "badge": "PARTICIPANT",
-        "description": "Active Participant building scalable AI and systems infrastructure.",
-        "link": "https://github.com/yashh-stack",
-        "featured": False,
-        "verified": True
-    },
-    {
-        "title": "PyPI Package Author",
-        "badge": "PUBLISHED",
-        "description": "Created and published video-mcp on PyPI, an autonomous video generation MCP server for Claude and Gemini agents.",
-        "link": "https://pypi.org/project/video-mcp/",
-        "featured": False,
-        "verified": True
-    },
-    {
         "title": "Academic Foundation (MCA + BCA)",
         "badge": "EDUCATION",
-        "description": "MCA in CS/AI-ML, Poddar Management & Technical Campus, Jaipur, RTU (Aug 2024–Aug 2026) · BCA in CS, Singhania University (Sep 2020–May 2023).",
+        "description": "MCA in CS (RTU, 2024–26, 7.7 CGPA) · BCA in CS (Singhania University, 2020–23, 7.0 CGPA).",
         "link": None,
         "featured": False,
         "verified": True
@@ -344,8 +344,8 @@ def generate_portfolio_payload() -> PortfolioData:
             "github": "https://github.com/yashh-stack",
             "linkedin": "https://www.linkedin.com/in/yash-sharma-ai/",
             "email": "syash2297@gmail.com",
-            "location": "Jaipur, Rajasthan · India",
-            "education": "MCA (RTU, 2024–26) · BCA (2020–23)"
+            "location": "Alwar, Rajasthan · India",
+            "education": "MCA in CS (RTU, 2024–26, 7.7 CGPA) · BCA in CS (2020–23, 7.0 CGPA)"
         },
         flagships=[ProjectItem(**p) for p in CANONICAL_FLAGSHIPS],
         lab_projects=[ProjectItem(**p) for p in CANONICAL_LAB],
