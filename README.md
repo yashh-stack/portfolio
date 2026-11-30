@@ -21,8 +21,11 @@
 
 | Metric / Boundary | Target System | Engineering Verification |
 |---|---|---|
-| **`< 15ms` Triage Latency** | **TraceOps AI Engine** | Deterministic non-autoregressive Jev Telemetry Guard on Cloud Run |
+| **`8.01ms` p95 Latency** | **TraceOps SRE Engine** | Verified across 100-run benchmark (<15ms SLO) with Cloud Trace context propagation |
+| **`< 0.35ms` Loop Intercept** | **TraceOps AI Engine** | Deterministic non-autoregressive state machine intercepting cyclic tool-call loops |
 | **`-74%` LLM Token Burn** | **TraceOps SRE Engine** | Span suppression filter eliminates downstream foundation model context waste |
+| **`0` CWE-502 Sinks** | **NLP & ML Pipelines** | Full migration from insecure pickle/joblib to skops.io allowlists, FAISS & JSON |
+| **`127.0.0.1` Loopback** | **Video MCP (PyPI)** | Hardened socket binding with Cloud Run containerized Bearer authentication guards |
 | **`22 / 22` Tests Passing** | **CaseOps Vault** | SHA-256 evidence chain, DPDP PII redactor & RBI Ombudsman SLA engine |
 | **`100%` Citation Gating** | **TraceRAG Platform** | Grounded chunk validation with strict `no_answer` fallbacks against hallucination |
 | **`Solo Finalist`** | **RedRob Ranker** | India Runs 2026 (Redrob AI × Hack2Skill Track 1 Data & AI Challenge) |

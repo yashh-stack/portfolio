@@ -311,14 +311,14 @@
           </div>
           <div class="case-body">
             <h3>Production 7-Class NLP Engine</h3>
-            <p>Support-ticket classifier with calibrated confidence, queue routing, probability breakdowns, batch prediction, and a human-review path for uncertain cases. Achieved 93%+ macro F1 with sub-15ms p95 latency.</p>
+            <p>Support-ticket classifier with calibrated confidence, queue routing, probability breakdowns, batch prediction, and a human-review path. Hardened against CWE-502 via skops.io serialization and zero-trust CORS isolation. Achieved 93%+ macro F1 with &lt;15ms p95 latency.</p>
             <div class="case-stats">
               <span><b>93%+</b> macro F1</span>
               <span><b>&lt; 15ms</b> p95 latency</span>
               <span><b>7 classes</b> routed</span>
             </div>
             <div class="tags">
-              <span>TF-IDF</span><span>Calibrated SVC</span><span>FastAPI</span><span>Vercel</span><span>CI/CD</span>
+              <span>TF-IDF</span><span>Calibrated SVC</span><span>FastAPI</span><span>Vercel</span><span>CI/CD</span><span>Skops</span>
             </div>
           </div>
         </article>
@@ -350,7 +350,7 @@
           </div>
           <div class="case-body">
             <h3>Video MCP</h3>
-            <p>Production Model Context Protocol (MCP) server published on PyPI. Bridges Claude and Gemini agents to Kling AI, ElevenLabs, Hailuo, and Google Veo for autonomous short-form video generation with persistent caching and checkpoint resilience.</p>
+            <p>Production Model Context Protocol (MCP) server published on PyPI. Bridges Claude and Gemini agents to Kling AI, ElevenLabs, Hailuo, and Google Veo for autonomous video generation with strict 127.0.0.1 loopback isolation, persistent disk caching, and Cloud Run container guards.</p>
             <div class="case-stats">
               <span><b>PyPI</b> published</span>
               <span><b>4</b> video/voice models</span>
@@ -387,10 +387,23 @@
           <span class="lab-number">09</span>
           <span class="lab-arrow">↗</span>
           <h3>TraceOps SRE Engine</h3>
-          <p>Autonomous multimodal SRE engine on Google Cloud Run: sub-15ms Tier-1 span suppression filtering 74% token burn before Gemini 1.5 Pro RCA.</p>
-          <span class="lab-stack">FastAPI · Gemini 1.5 Pro · Cloud Trace · Cloud Run</span>
+          <p>Autonomous multimodal SRE engine on Google Cloud Run: 8.01ms verified p95 CPU hot-path (&lt;15ms SLO), Cloud Trace context propagation, and zero-trust CORS whitelist.</p>
+          <span class="lab-stack">FastAPI · Gemini 1.5 Pro · Cloud Trace · Cloud Run · Pydantic V2</span>
         </a>
-      </div>
+        <a class="lab-card reveal" href="https://github.com/yashh-stack/documind-ai-copilot" target="_blank" rel="noopener noreferrer">
+          <span class="lab-number">10</span>
+          <span class="lab-arrow">↗</span>
+          <h3>DocuMind AI Copilot</h3>
+          <p>High-precision multimodal RAG copilot: native FAISS vector indexing, JSON chunk persistence eliminating CWE-502, and FastAPI streaming inference.</p>
+          <span class="lab-stack">Python · FAISS · FastAPI · Sentence-Transformers · Pydantic</span>
+        </a>
+        <a class="lab-card reveal" href="https://github.com/yashh-stack/document-clustering-topic-modeling" target="_blank" rel="noopener noreferrer">
+          <span class="lab-number">11</span>
+          <span class="lab-arrow">↗</span>
+          <h3>Doc Clustering &amp; Topic Modeling</h3>
+          <p>Unsupervised NLP pipeline: safe skops/npz artifact serialization (zero-pickle), Streamlit singleton resource caching, and LDA + K-Means topic extraction.</p>
+          <span class="lab-stack">Python · Scikit-Learn · Skops · Streamlit · NLTK</span>
+        </a>
     </section>
 
     <!-- Engineering Doctrine Section -->
