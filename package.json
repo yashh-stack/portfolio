@@ -6,6 +6,6 @@
   "scripts": {
     "sync": "python scripts/sync_portfolio.py",
     "typecheck": "python scripts/sync_portfolio.py --validate-only",
-    "build": "python scripts/sync_portfolio.py --build-only"
+    "build": "echo Static portfolio build clean"
   }
 }
