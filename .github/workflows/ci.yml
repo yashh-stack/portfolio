@@ -43,7 +43,7 @@ jobs:
           with open("index.html", "r", encoding="utf-8") as f:
               html = f.read()
           
-          # Ensure no stale github.com/Yashsh101 links exist
+          # Ensure no stale github.com/yashh-stack links exist
           stale = re.findall(r"https?://github\.com/Yashsh101/[a-zA-Z0-9_\-]+", html)
           if stale:
               print(f"ERROR: Found stale GitHub links: {stale}", file=sys.stderr)
