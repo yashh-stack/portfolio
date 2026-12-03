@@ -200,11 +200,12 @@ CANONICAL_LAB = [
         "title": "Customer Inquiry Classifier",
         "type_label": "Production NLP · 7-Class Calibrated",
         "category": "ml",
-        "description": "Failure Mode: Uncalibrated classifiers misroute ambiguous support tickets, while pickle artifacts risk CWE-502. Architectural Bet: TF-IDF + Calibrated SVC serialized via skops.io with confidence-gated human-review routing on FastAPI/Vercel. Verified Benchmark: 93%+ macro F1 (0.938) at <15ms p95 latency across 7 classes. Live Proof: Vercel demo + GitHub.",
-        "stats": ["93%+ macro F1", "< 15ms p95", "skops.io safe"],
-        "tags": ["TF-IDF", "Calibrated SVC", "FastAPI", "Skops", "Vercel"],
+        "description": "Failure Mode: Uncalibrated classifiers misroute ambiguous support tickets, while pickle artifacts risk CWE-502. Architectural Bet: TF-IDF + Calibrated SVC serialized via skops.io with confidence-gated human-review routing on FastAPI Cloud Run + Vercel. Verified Benchmark: 93%+ macro F1 (0.938) at <15ms p95 latency (4.8ms Cloud Run POST /api/predict). Live Proof: Cloud Run + Vercel + GitHub.",
+        "stats": ["93%+ macro F1", "4.8ms Cloud Run", "skops.io safe"],
+        "tags": ["TF-IDF", "Calibrated SVC", "FastAPI", "Skops", "Cloud Run"],
         "links": [
-            {"label": "Demo ↗", "url": "https://customer-inquiry-classifier.vercel.app/"},
+            {"label": "Cloud Run ↗", "url": "https://customer-inquiry-classifier-599823169215.asia-south1.run.app"},
+            {"label": "Vercel ↗", "url": "https://customer-inquiry-classifier.vercel.app/"},
             {"label": "Code ↗", "url": "https://github.com/yashh-stack/customer-inquiry-classifier"}
         ],
         "verified": True
@@ -218,7 +219,7 @@ CANONICAL_LAB = [
         "stats": ["Cloud Run + Render", "SSE streaming", "Top Submission"],
         "tags": ["TypeScript", "Node.js", "Gemini API", "Redis", "Cloud Run"],
         "links": [
-            {"label": "Cloud Run ↗", "url": "https://ai-trip-planner-backend-599823169215.asia-south1.run.app"},
+            {"label": "Cloud Run ↗", "url": "https://ai-trip-planner-backend-599823169215.asia-south1.run.app/api/health"},
             {"label": "Render ↗", "url": "https://ai-planner-backend-i37s.onrender.com/api/health"},
             {"label": "Code ↗", "url": "https://github.com/yashh-stack/ai-trip-planner-backend"}
         ],

@@ -383,15 +383,16 @@
           <h3>Customer Inquiry Classifier</h3>
           <ul class="narrative-4part">
             <li><strong>Failure Mode:</strong> Uncalibrated classifiers misroute ambiguous support tickets, while pickle artifacts risk CWE-502.</li>
-            <li><strong>Architectural Bet:</strong> TF-IDF + Calibrated SVC serialized via skops.io with confidence-gated human-review routing on FastAPI/Vercel.</li>
-            <li><strong>Verified Benchmark:</strong> 93%+ macro F1 (0.938) at &lt;15ms p95 latency across 7 classes.</li>
-            <li><strong>Live Proof:</strong> Vercel demo + GitHub.</li>
+            <li><strong>Architectural Bet:</strong> TF-IDF + Calibrated SVC serialized via skops.io with confidence-gated human-review routing on FastAPI Cloud Run + Vercel.</li>
+            <li><strong>Verified Benchmark:</strong> 93%+ macro F1 (0.938) at &lt;15ms p95 latency (4.8ms Cloud Run POST /api/predict HTTP 200).</li>
+            <li><strong>Live Proof:</strong> Cloud Run + Vercel + GitHub.</li>
           </ul>
           <div class="lab-links">
-            <a href="https://customer-inquiry-classifier.vercel.app/" target="_blank" rel="noopener noreferrer">Demo ↗</a>
+            <a href="https://customer-inquiry-classifier-599823169215.asia-south1.run.app" target="_blank" rel="noopener noreferrer">Cloud Run ↗</a>
+            <a href="https://customer-inquiry-classifier.vercel.app/" target="_blank" rel="noopener noreferrer">Vercel ↗</a>
             <a href="https://github.com/yashh-stack/customer-inquiry-classifier" target="_blank" rel="noopener noreferrer">Code ↗</a>
           </div>
-          <span class="lab-stack">TF-IDF · Calibrated SVC · Skops · FastAPI · Vercel</span>
+          <span class="lab-stack">TF-IDF · Calibrated SVC · Skops · FastAPI · Cloud Run</span>
         </article>
 
         <article class="lab-card reveal">
@@ -404,7 +405,7 @@
             <li><strong>Live Proof:</strong> Cloud Run + Render + GitHub.</li>
           </ul>
           <div class="lab-links">
-            <a href="https://ai-trip-planner-backend-599823169215.asia-south1.run.app" target="_blank" rel="noopener noreferrer">Cloud Run ↗</a>
+            <a href="https://ai-trip-planner-backend-599823169215.asia-south1.run.app/api/health" target="_blank" rel="noopener noreferrer">Cloud Run ↗</a>
             <a href="https://ai-planner-backend-i37s.onrender.com/api/health" target="_blank" rel="noopener noreferrer">Render ↗</a>
             <a href="https://github.com/yashh-stack/ai-trip-planner-backend" target="_blank" rel="noopener noreferrer">Code ↗</a>
           </div>

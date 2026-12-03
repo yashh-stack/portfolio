@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T08:45:03.616263+00:00",
-  "content_hash": "23945103b86bed96ad988fa8f3a1b525db4bf571d401be6a97b1790e3202668e",
+  "generated_at": "2026-12-03T09:06:25.408797+00:00",
+  "content_hash": "a9d450ea7c1a778517d4d15208ff1f7ad9c92b15452d81a7849782e82a01d066",
   "profile": {
     "name": "Yash Sharma",
     "title": "AI/ML Engineer & Systems Builder",
@@ -196,10 +196,10 @@
       "id": "customer-inquiry-classifier",
       "title": "Customer Inquiry Classifier",
       "type_label": "Production NLP \u00b7 7-Class Calibrated",
-      "description": "Failure Mode: Uncalibrated classifiers misroute ambiguous support tickets, while pickle artifacts risk CWE-502. Architectural Bet: TF-IDF + Calibrated SVC serialized via skops.io with confidence-gated human-review routing on FastAPI/Vercel. Verified Benchmark: 93%+ macro F1 (0.938) at <15ms p95 latency across 7 classes. Live Proof: Vercel demo + GitHub.",
+      "description": "Failure Mode: Uncalibrated classifiers misroute ambiguous support tickets, while pickle artifacts risk CWE-502. Architectural Bet: TF-IDF + Calibrated SVC serialized via skops.io with confidence-gated human-review routing on FastAPI Cloud Run + Vercel. Verified Benchmark: 93%+ macro F1 (0.938) at <15ms p95 latency (4.8ms Cloud Run POST /api/predict). Live Proof: Cloud Run + Vercel + GitHub.",
       "stats": [
         "93%+ macro F1",
-        "< 15ms p95",
+        "4.8ms Cloud Run",
         "skops.io safe"
       ],
       "tags": [
@@ -207,11 +207,15 @@
         "Calibrated SVC",
         "FastAPI",
         "Skops",
-        "Vercel"
+        "Cloud Run"
       ],
       "links": [
         {
-          "label": "Demo \u2197",
+          "label": "Cloud Run \u2197",
+          "url": "https://customer-inquiry-classifier-599823169215.asia-south1.run.app"
+        },
+        {
+          "label": "Vercel \u2197",
           "url": "https://customer-inquiry-classifier.vercel.app/"
         },
         {
@@ -242,7 +246,7 @@
       "links": [
         {
           "label": "Cloud Run \u2197",
-          "url": "https://ai-trip-planner-backend-599823169215.asia-south1.run.app"
+          "url": "https://ai-trip-planner-backend-599823169215.asia-south1.run.app/api/health"
         },
         {
           "label": "Render \u2197",
