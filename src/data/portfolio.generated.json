@@ -1,33 +1,35 @@
 {
-  "generated_at": "2026-12-03T09:06:25.408797+00:00",
-  "content_hash": "a9d450ea7c1a778517d4d15208ff1f7ad9c92b15452d81a7849782e82a01d066",
+  "generated_at": "2026-12-10T09:03:13.243932+00:00",
+  "content_hash": "a0c62446c631151d8f310a2e8555f30b6a7f43100257fc08addf418996f62187",
   "profile": {
     "name": "Yash Sharma",
-    "title": "AI/ML Engineer & Systems Builder",
-    "tagline": "Deterministic Systems. Relentless Momentum.",
-    "url": "https://yashsharma01.vercel.app/",
+    "title": "AI/ML & Distributed Systems Engineer \u00b7 Deterministic AI Runtimes",
+    "tagline": "Deterministic Systems. Sub-15ms AI Runtimes.",
+    "url": "https://yashsharma01.vercel.app",
     "github": "https://github.com/yashh-stack",
-    "linkedin": "https://www.linkedin.com/in/yash-sharma-ai/",
+    "linkedin": "https://www.linkedin.com/in/yash-sharma-ai",
     "email": "syash2297@gmail.com",
-    "location": "Remote / India",
-    "education": "MCA in CS (RTU, 2024\u201326) \u00b7 BCA in CS (2020\u201323)"
+    "location": "India",
+    "work_mode": "Remote \u00b7 India",
+    "education": "MCA in CS (AI/ML) \u00b7 Poddar Management & Technical Campus, RTU (Aug 2024 \u2013 Aug 2026, 7.7 CGPA) \u00b7 BCA in CS \u00b7 Singhania University (Sep 2020 \u2013 May 2023)"
   },
   "flagships": [
     {
+      "index": "01",
       "id": "traceops-ai",
       "title": "TraceOps AI",
-      "type_label": "Flagship 01 \u00b7 Runtime Circuit-Breaker (<15ms SLO)",
-      "description": "Failure Mode: Multi-agent workflows enter infinite tool-call loops and burn token budgets before ~152ms GPU guardrails react. Architectural Bet: Synchronous CPU circuit-breaker enforcing 'LLMs advise; the deterministic state machine decides' with Pydantic V2 validation, SHADOW->ENFORCE transitions, and async Gemini Flash telemetry. Verified Benchmark: 7.11ms p95 CPU hot-path; <0.35ms Tier-1 loop interception vs 152ms GPU SLM baseline. Live Proof: Cloud Run live + GitHub.",
+      "type_label": "Flagship \u00b7 Runtime Circuit-Breaker (<15ms SLO)",
+      "description": "Failure Mode: Multi-agent workflows enter infinite tool-call loops and exhaust token budgets before ~152 ms GPU guardrails react. Architectural Bet: Synchronous 3-tier CPU circuit-breaker enforcing 'LLMs advise; the deterministic state machine decides' via SHADOW -> ENFORCE transitions, USD/token caps, cached pgvector centroid drift, and async OTLP telemetry. Verified Benchmark: 0.0267 ms Tier-1 exact loop interception (97.3% faster than 1 ms target); 4.73 ms p95 / 2.77 ms p50 Tier-2 centroid drift (32.14x faster than 152 ms GPU SLM baseline; 68.4% under <15 ms SLO); 0 ms Tier-3 OTLP overhead; 9/9 tests passing. Live Proof: Google Cloud Run (asia-south1), Apache 2.0, PyPI (traceops-ai) & GitHub.",
       "stats": [
-        "7.11ms p95 CPU",
-        "< 0.35ms intercept",
-        "Cloud Run live"
+        "0.0267ms Tier-1",
+        "4.73ms p95 Tier-2",
+        "0ms Tier-3 OTLP"
       ],
       "tags": [
         "Python 3.12",
         "FastAPI",
+        "pgvector",
         "OpenTelemetry",
-        "Gemini API",
         "Cloud Run",
         "Pydantic V2"
       ],
@@ -45,75 +47,20 @@
       "verified": true
     },
     {
-      "id": "caseops-escalation-system",
-      "title": "CaseOps Escalation System",
-      "type_label": "Flagship 02 \u00b7 Statutory Fraud Escalation",
-      "description": "Failure Mode: Digital financial fraud victims face fragmented evidence, DPDP PII exposure, missed 30-day RBI Ombudsman SLAs, and 500 errors when backends drop. Architectural Bet: SHA-256 tamper-evident evidence vaults, DPDP Act 2023 PII redactor, 30-day RBI SLA tracker, Supabase RLS, and deterministic in-memory sample fallback on 503. Verified Benchmark: 10/10 Vitest + 7/7 Pytest security boundary tests passing; zero-500 offline resilience. Live Proof: GitHub repo.",
-      "stats": [
-        "10/10 Vitest",
-        "7/7 Pytest",
-        "SHA-256 + DPDP"
-      ],
-      "tags": [
-        "TypeScript",
-        "FastAPI",
-        "Supabase RLS",
-        "PostgreSQL",
-        "Vite"
-      ],
-      "links": [
-        {
-          "label": "Code \u2197",
-          "url": "https://github.com/yashh-stack/caseops-escalation-system"
-        }
-      ],
-      "category": "sre",
-      "verified": true
-    },
-    {
-      "id": "trace-rag-system",
-      "title": "Trace-RAG",
-      "type_label": "Flagship 03 \u00b7 Citation-Gated Hybrid RAG",
-      "description": "Failure Mode: Enterprise RAG pipelines hallucinate ungrounded claims or leak cross-tenant context when dense-only search lacks lexical precision and ACLs. Architectural Bet: BM25 sparse + pgvector HNSW dense retrieval with Reciprocal Rank Fusion (k=60), document ACL filtering, and deterministic no_answer fallback. Verified Benchmark: 100% citation gating with golden-QA eval regression gates (Faithfulness >= 0.85, Recall@K >= 0.85). Live Proof: Vercel live + GitHub.",
-      "stats": [
-        "100% citation gating",
-        "pgvector HNSW",
-        "Eval CI gates"
-      ],
-      "tags": [
-        "FastAPI",
-        "Next.js",
-        "BM25",
-        "pgvector",
-        "Docker"
-      ],
-      "links": [
-        {
-          "label": "Live \u2197",
-          "url": "https://frontend-theta-weld-99.vercel.app"
-        },
-        {
-          "label": "Code \u2197",
-          "url": "https://github.com/yashh-stack/trace-rag"
-        }
-      ],
-      "category": "retrieval",
-      "verified": true
-    },
-    {
+      "index": "02",
       "id": "redrob-ranker",
       "title": "RedRob Ranker",
-      "type_label": "Flagship 04 \u00b7 Deterministic Ranking \u00b7 Solo Finalist",
-      "description": "Failure Mode: Ranking 100,000 JSONL candidate profiles breaches 300s SLAs and OOMs CPU workers under naive neural scoring. Architectural Bet: Multi-stage CPU pipeline pairing structured parsing, BM25 + dense retrieval, and cross-encoder reranking behind a FastAPI Cloud Run API (/health, /docs, /rank). Verified Benchmark: 71.8s vs 300s SLA (4.1x speedup) under 1.85 GB RSS ceiling; Solo Finalist, India Runs 2026; Cloud Run POST /rank HTTP 200. Live Proof: Cloud Run /docs + GitHub.",
+      "type_label": "Flagship \u00b7 CPU Candidate Ranker \u00b7 Solo Finalist",
+      "description": "Failure Mode: Ranking 100,000 JSONL candidate profiles breaches 300s SLAs and triggers OOM failures under naive neural scoring. Architectural Bet: Multi-stage CPU pipeline combining BM25 sparse retrieval, dense embeddings, and cross-encoder reranking behind a FastAPI Cloud Run service. Verified Benchmark: Ranked 100,000 JSONL profiles in 71.8s vs. 300s SLA (4.1x speedup) on CPU within a 1.85 GB RSS memory ceiling; Solo Finalist, India Runs 2026. Live Proof: Cloud Run live API (/docs) & GitHub repository.",
       "stats": [
         "71.8s vs 300s SLA",
         "1.85 GB RSS",
-        "Solo Finalist '26"
+        "4.1x Speedup"
       ],
       "tags": [
         "Python 3.12",
         "BM25",
-        "Sentence-Transformers",
+        "Dense Embeddings",
         "Cross-Encoder",
         "FastAPI",
         "Cloud Run"
@@ -130,22 +77,196 @@
       ],
       "category": "retrieval ml",
       "verified": true
+    },
+    {
+      "index": "03",
+      "id": "baori-parasol",
+      "title": "AeroBaori OS",
+      "type_label": "Flagship \u00b7 Microclimate Hardware OS \u00b7 Stage 2",
+      "description": "Failure Mode: Urban heat-island transit shelters overheat without passive evaporative convection or deterministic wet-bulb safety cutoffs. Architectural Bet: Passive Rajasthani Baori convective downdraft canopy paired with Stull wet-bulb ESP32/SHT31 microclimate control loop. Verified Benchmark: -16.0\u00b0C modeled mean radiant temperature (T_mrt) reduction and 11-day capital payback; DTU SEVA First 2026 Stage 2 National Prototype (REG-004-OP) & Google Fund My Crazy Idea 2.0 Top 50. Live Proof: Hugging Face Spaces simulator & GitLab repository (Yashsh101/baori-parasol).",
+      "stats": [
+        "-16.0\u00b0C T_mrt",
+        "11-day payback",
+        "REG-004-OP"
+      ],
+      "tags": [
+        "ESP32",
+        "SHT31",
+        "Stull Wet-Bulb",
+        "FastAPI",
+        "Edge Control"
+      ],
+      "links": [
+        {
+          "label": "Simulator \u2197",
+          "url": "https://huggingface.co/spaces/Yashsh101/baori-parasol"
+        },
+        {
+          "label": "GitLab \u2197",
+          "url": "https://gitlab.com/Yashsh101/baori-parasol"
+        }
+      ],
+      "category": "sre",
+      "verified": true
+    },
+    {
+      "index": "04",
+      "id": "trace-rag-system",
+      "title": "TraceRAG Platform",
+      "type_label": "Flagship \u00b7 Citation-Gated Hybrid Retrieval",
+      "description": "Failure Mode: Enterprise RAG pipelines hallucinate ungrounded claims or leak cross-tenant context when dense search lacks lexical precision and ACLs. Architectural Bet: BM25 + pgvector HNSW hybrid retrieval with Reciprocal Rank Fusion (k=60), document ACL filtering, and deterministic no_answer fallback. Verified Benchmark: 100% citation gating enforced via golden-QA regression gates (Faithfulness >= 0.85, Recall@K >= 0.85). Live Proof: Public Vercel UI (HTTP 200) & GitHub repository.",
+      "stats": [
+        "100% citation gate",
+        "RRF k=60",
+        "pgvector HNSW"
+      ],
+      "tags": [
+        "FastAPI",
+        "Next.js",
+        "BM25",
+        "pgvector",
+        "ACL Filter"
+      ],
+      "links": [
+        {
+          "label": "Live \u2197",
+          "url": "https://frontend-theta-weld-99.vercel.app"
+        },
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/trace-rag"
+        }
+      ],
+      "category": "retrieval",
+      "verified": true
+    },
+    {
+      "index": "05",
+      "id": "customer-inquiry-classifier",
+      "title": "Production 7-Class NLP Engine",
+      "type_label": "Flagship \u00b7 Calibrated Classifier \u00b7 Zero-Pickle",
+      "description": "Failure Mode: Uncalibrated ticket classifiers misroute ambiguous requests, while pickle model artifacts expose CWE-502 deserialization RCE. Architectural Bet: Calibrated confidence scoring with human-review routing, CWE-502 hardened skops.io serialization, and FastAPI Cloud Run serving. Verified Benchmark: 93%+ Macro F1 (0.938) at <15 ms p95 latency with 18/18 CI tests passing. Live Proof: Cloud Run live endpoint, Vercel UI & GitHub repository.",
+      "stats": [
+        "93%+ Macro F1",
+        "<15ms p95",
+        "18/18 CI tests"
+      ],
+      "tags": [
+        "scikit-learn",
+        "skops.io",
+        "FastAPI",
+        "Calibrated SVC",
+        "Cloud Run"
+      ],
+      "links": [
+        {
+          "label": "Cloud Run \u2197",
+          "url": "https://customer-inquiry-classifier-599823169215.asia-south1.run.app"
+        },
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/customer-inquiry-classifier"
+        }
+      ],
+      "category": "ml",
+      "verified": true
+    },
+    {
+      "index": "06",
+      "id": "video-mcp",
+      "title": "Video MCP",
+      "type_label": "Flagship \u00b7 PyPI Published Agent Protocol",
+      "description": "Failure Mode: Agentic video generation breaks across fragmented provider APIs and unsafe open-interface local bindings. Architectural Bet: FastMCP server bridging Claude and Gemini to Kling AI, ElevenLabs, Hailuo, and Google Veo with 127.0.0.1 loopback isolation. Verified Benchmark: Published on PyPI (pip install video-mcp) unifying 4 multimodal media providers under deterministic loopback isolation. Live Proof: PyPI package registry & GitHub repository.",
+      "stats": [
+        "PyPI published",
+        "4 providers",
+        "127.0.0.1 isolated"
+      ],
+      "tags": [
+        "Python",
+        "FastMCP",
+        "Claude / Gemini",
+        "Google Veo",
+        "ElevenLabs"
+      ],
+      "links": [
+        {
+          "label": "PyPI \u2197",
+          "url": "https://pypi.org/project/video-mcp/"
+        },
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/video-mcp"
+        }
+      ],
+      "category": "genai",
+      "verified": true
     }
   ],
   "lab_projects": [
     {
+      "index": "07",
+      "id": "y-stack",
+      "title": "y-stack Operating System",
+      "type_label": "Lab \u00b7 Autonomous Execution Kernel",
+      "description": "Single-entry deterministic skill router enforcing <15 ms invariants, HITL APPROVE gates, and citation-gated grounding.",
+      "stats": [
+        "4-Tier Router",
+        "HITL Gate",
+        "Zero-Drift"
+      ],
+      "tags": [
+        "Architecture",
+        "Agents",
+        "Security Gate"
+      ],
+      "links": [
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/y-stack"
+        }
+      ],
+      "category": "sre genai",
+      "verified": true
+    },
+    {
+      "index": "08",
+      "id": "caseops-escalation-system",
+      "title": "CaseOps Statutory Escalation",
+      "type_label": "Lab \u00b7 DPDP + RBI SLA Engine",
+      "description": "DPDP PII redactor, SHA-256 tamper-evident evidence vault, 30-day RBI Ombudsman SLA engine, and zero-500 fallback (10/10 Vitest, 7/7 Pytest).",
+      "stats": [
+        "SHA-256 Vault",
+        "DPDP Redactor",
+        "30-Day RBI SLA"
+      ],
+      "tags": [
+        "TypeScript",
+        "FastAPI",
+        "Supabase RLS"
+      ],
+      "links": [
+        {
+          "label": "Code \u2197",
+          "url": "https://github.com/yashh-stack/caseops-escalation-system"
+        }
+      ],
+      "category": "sre",
+      "verified": true
+    },
+    {
+      "index": "09",
       "id": "traceops-sre-engine",
       "title": "TraceOps SRE Engine",
-      "type_label": "Production System \u00b7 Builder Cup '26",
-      "description": "Failure Mode: Naive AIOps forwards healthy OTel span waterfalls to multimodal LLMs, spiking token burn. Architectural Bet: Sub-15ms Tier-1 telemetry guard filters healthy spans before Tier-2 Gemini 1.5 Pro RCA with Cloud Trace propagation. Verified Benchmark: -74% token burn, 8.01ms p95 CPU hot-path (<15ms SLO). Live Proof: Cloud Run live + GitHub.",
+      "type_label": "Lab \u00b7 Cloud Run Multimodal SRE",
+      "description": "Sub-15ms Tier-1 telemetry filter gating Tier-2 Gemini RCA with Cloud Trace propagation (8.01 ms p95 on Cloud Run, -74% token burn).",
       "stats": [
-        "-74% token burn",
         "8.01ms p95",
-        "Cloud Run live"
+        "-74% tokens",
+        "Cloud Run"
       ],
       "tags": [
         "FastAPI",
-        "Gemini 1.5 Pro",
         "OpenTelemetry",
         "Cloud Run"
       ],
@@ -163,143 +284,21 @@
       "verified": true
     },
     {
-      "id": "video-mcp",
-      "title": "Video-MCP",
-      "type_label": "Production Package \u00b7 PyPI Published",
-      "description": "Failure Mode: Agentic video pipelines break across fragmented APIs, duplicate renders, and unsafe local bindings. Architectural Bet: FastMCP server unifying Kling AI, ElevenLabs, Hailuo, and Google Veo with 127.0.0.1 loopback isolation and disk caching. Verified Benchmark: Published on PyPI (video-mcp) orchestrating 4 providers. Live Proof: PyPI + GitHub.",
-      "stats": [
-        "PyPI published",
-        "4 providers",
-        "FastMCP"
-      ],
-      "tags": [
-        "Python",
-        "FastMCP",
-        "PyPI",
-        "Veo",
-        "ElevenLabs"
-      ],
-      "links": [
-        {
-          "label": "PyPI \u2197",
-          "url": "https://pypi.org/project/video-mcp/"
-        },
-        {
-          "label": "Code \u2197",
-          "url": "https://github.com/yashh-stack/video-mcp"
-        }
-      ],
-      "category": "genai",
-      "verified": true
-    },
-    {
-      "id": "customer-inquiry-classifier",
-      "title": "Customer Inquiry Classifier",
-      "type_label": "Production NLP \u00b7 7-Class Calibrated",
-      "description": "Failure Mode: Uncalibrated classifiers misroute ambiguous support tickets, while pickle artifacts risk CWE-502. Architectural Bet: TF-IDF + Calibrated SVC serialized via skops.io with confidence-gated human-review routing on FastAPI Cloud Run + Vercel. Verified Benchmark: 93%+ macro F1 (0.938) at <15ms p95 latency (4.8ms Cloud Run POST /api/predict). Live Proof: Cloud Run + Vercel + GitHub.",
-      "stats": [
-        "93%+ macro F1",
-        "4.8ms Cloud Run",
-        "skops.io safe"
-      ],
-      "tags": [
-        "TF-IDF",
-        "Calibrated SVC",
-        "FastAPI",
-        "Skops",
-        "Cloud Run"
-      ],
-      "links": [
-        {
-          "label": "Cloud Run \u2197",
-          "url": "https://customer-inquiry-classifier-599823169215.asia-south1.run.app"
-        },
-        {
-          "label": "Vercel \u2197",
-          "url": "https://customer-inquiry-classifier.vercel.app/"
-        },
-        {
-          "label": "Code \u2197",
-          "url": "https://github.com/yashh-stack/customer-inquiry-classifier"
-        }
-      ],
-      "category": "ml",
-      "verified": true
-    },
-    {
-      "id": "ai-trip-planner",
-      "title": "AI Trip Planner",
-      "type_label": "Production Backend \u00b7 Cloud Run & Render",
-      "description": "Failure Mode: Itinerary generators stall on upstream weather/maps timeouts, cold starts, and uncapped LLM spend. Architectural Bet: Circuit-broken Node.js/TypeScript backend on Cloud Run + Render with SSE streaming, Redis caching, and Gemini fallback. Verified Benchmark: Google Gen AI Exchange Top National Submission; /api/health HTTP 200. Live Proof: Cloud Run + Render + GitHub.",
-      "stats": [
-        "Cloud Run + Render",
-        "SSE streaming",
-        "Top Submission"
-      ],
-      "tags": [
-        "TypeScript",
-        "Node.js",
-        "Gemini API",
-        "Redis",
-        "Cloud Run"
-      ],
-      "links": [
-        {
-          "label": "Cloud Run \u2197",
-          "url": "https://ai-trip-planner-backend-599823169215.asia-south1.run.app/api/health"
-        },
-        {
-          "label": "Render \u2197",
-          "url": "https://ai-planner-backend-i37s.onrender.com/api/health"
-        },
-        {
-          "label": "Code \u2197",
-          "url": "https://github.com/yashh-stack/ai-trip-planner-backend"
-        }
-      ],
-      "category": "genai",
-      "verified": true
-    },
-    {
-      "id": "creator-rag",
-      "title": "Creator RAG",
-      "type_label": "Production System \u00b7 LangGraph Analytics",
-      "description": "Failure Mode: Cross-platform creator analytics queries lose conversational state and emit unattributed claims. Architectural Bet: LangGraph stateful RAG with ChromaDB hybrid retrieval, balanced reranking, ACL enforcement, and citation streaming. Verified Benchmark: Automated pytest suite across ACLs, chunking, citations, checkpointer, and eval gates. Live Proof: GitHub repo.",
-      "stats": [
-        "LangGraph",
-        "ChromaDB",
-        "Eval gates"
-      ],
-      "tags": [
-        "LangGraph",
-        "FastAPI",
-        "ChromaDB",
-        "Pytest"
-      ],
-      "links": [
-        {
-          "label": "Code \u2197",
-          "url": "https://github.com/yashh-stack/creator-rag-system"
-        }
-      ],
-      "category": "retrieval",
-      "verified": true
-    },
-    {
+      "index": "10",
       "id": "documind-ai-copilot",
-      "title": "DocuMind Copilot",
-      "type_label": "Production System \u00b7 Zero-Pickle RAG",
-      "description": "Failure Mode: Document copilots using pickle chunk persistence expose CWE-502 RCE risks and brittle upload routes. Architectural Bet: Native FAISS vector indexing with JSON chunk persistence (zero-pickle), Pydantic upload validation, and FastAPI streaming. Verified Benchmark: CWE-502 eliminated; upload route pytest coverage verified. Live Proof: GitHub repo.",
+      "title": "DocuMind AI Copilot",
+      "type_label": "Lab \u00b7 HyDE + FAISS + Cross-Encoder",
+      "description": "HyDE query expansion + BM25 + FAISS vector search + cross-encoder reranking with SSE streaming and zero-pickle persistence.",
       "stats": [
-        "FAISS",
-        "Zero-Pickle",
-        "FastAPI"
+        "HyDE + BM25",
+        "FAISS + SSE",
+        "Zero-Pickle"
       ],
       "tags": [
         "Python",
         "FAISS",
         "FastAPI",
-        "Pydantic"
+        "SSE"
       ],
       "links": [
         {
@@ -311,47 +310,18 @@
       "verified": true
     },
     {
-      "id": "fraud-detection",
-      "title": "Fraud Detection",
-      "type_label": "ML Utility \u00b7 Cloud Run API",
-      "description": "Failure Mode: Imbalanced transaction streams cause naive classifiers to miss rare fraud and deploy without review thresholds. Architectural Bet: Reproducible scikit-learn pipeline baked into a python:3.12-slim Cloud Run container with calibrated manual_review gating. Verified Benchmark: Cloud Run /health, /docs, and POST /predict HTTP 200 (threshold 0.5). Live Proof: Cloud Run /docs + GitHub.",
-      "stats": [
-        "Cloud Run live",
-        "POST /predict 200",
-        "Threshold gated"
-      ],
-      "tags": [
-        "scikit-learn",
-        "FastAPI",
-        "Cloud Run",
-        "Pytest"
-      ],
-      "links": [
-        {
-          "label": "Live API \u2197",
-          "url": "https://fraud-detection-model-599823169215.asia-south1.run.app/docs"
-        },
-        {
-          "label": "Code \u2197",
-          "url": "https://github.com/yashh-stack/fraud-detection-model"
-        }
-      ],
-      "category": "ml",
-      "verified": true
-    },
-    {
+      "index": "11",
       "id": "document-clustering",
-      "title": "Topic Modeling",
-      "type_label": "ML Utility \u00b7 Unsupervised NLP",
-      "description": "Failure Mode: Unsupervised topic explorers rely on unsafe pickle dumps and lack quantitative cluster quality gates. Architectural Bet: TF-IDF + K-Means + LDA pipeline with safe skops/npz serialization, Streamlit caching, and silhouette/Davies-Bouldin scoring. Verified Benchmark: Live Streamlit app (HTTP 200) + pytest suite across loader, preprocessing, and pipeline. Live Proof: Streamlit + GitHub.",
+      "title": "Doc Clustering & Topic Modeling",
+      "type_label": "Lab \u00b7 Zero-Pickle Unsupervised NLP",
+      "description": "LDA + K-Means pipeline serialized with zero-pickle skops/npz artifacts and silhouette scoring.",
       "stats": [
-        "Streamlit live",
-        "Zero-Pickle",
-        "Pytest suite"
+        "LDA + K-Means",
+        "skops / npz",
+        "Zero-Pickle"
       ],
       "tags": [
         "scikit-learn",
-        "NLTK",
         "Skops",
         "Streamlit"
       ],
@@ -373,118 +343,111 @@
     {
       "company": "Handshake AI",
       "role": "AI Fellow",
-      "period": "Sep 2026 \u2014 Present",
+      "period": "Sep 2026 \u2013 Present",
       "location": "Remote",
-      "summary": "Designing frontier LLM evaluation benchmarks, agentic system harnesses, and software-engineering task signals for frontier AI lab partners.",
+      "summary": "Frontier LLM evaluation, benchmark and task design (Project Dynamo), agentic system behavior analysis, and training signal validation for frontier AI lab partners.",
       "tags": [
-        "LLM evaluation",
-        "Benchmark design",
-        "Agentic systems",
-        "Remote"
+        "LLM Evaluation",
+        "Project Dynamo",
+        "Agentic Systems",
+        "Training Signals"
       ]
     },
     {
-      "company": "TraceOps AI \u00b7 Independent",
-      "role": "AI/ML & Distributed Systems Engineer",
-      "period": "2024 \u2014 Present",
-      "location": "Remote / India",
-      "summary": "Architecting deterministic runtime circuit-breakers, citation-gated hybrid retrieval, and verifiable evaluation harnesses. Built from 4 years of frontline SLA escalation and RCA discipline.",
+      "company": "TraceOps AI",
+      "role": "Founder & Engineer",
+      "period": "Nov 2026 \u2013 Present (Independent AI/ML 2024 \u2013 Present)",
+      "location": "Remote \u00b7 India",
+      "summary": "Architecting synchronous runtime circuit-breakers (0.0267 ms Tier-1, 4.73 ms p95 Tier-2), citation-gated hybrid retrieval platforms, deterministic CPU ranking engines, and Model Context Protocol servers.",
       "tags": [
         "TraceOps AI",
         "FastAPI",
         "pgvector",
-        "Cloud Run"
+        "Cloud Run",
+        "OpenTelemetry"
       ]
     },
     {
       "company": "Celebal Technologies",
       "role": "Data Science Intern",
-      "period": "May \u2014 Jul 2025",
+      "period": "May 2025 \u2013 Jul 2025",
       "location": "India",
-      "summary": "Engineered enterprise NLP ticket classification pipeline across 50k+ records, achieving -40% manual triage reduction with calibrated confidence thresholds, FastAPI delivery, and Streamlit observability.",
+      "summary": "Engineered enterprise NLP triage across 50k+ records (LDA + K-Means + calibrated classification), achieving -40% manual triage reduction via FastAPI and Streamlit observability.",
       "tags": [
         "scikit-learn",
+        "LDA + K-Means",
         "FastAPI",
-        "Streamlit",
-        "Pytest"
+        "Streamlit"
       ]
     },
     {
-      "company": "TaskUs \u00b7 Concentrix \u00b7 Urban Company \u00b7 Teleperformance",
-      "role": "4 Yrs SLA Escalations, Incident Triage & RCA Operations",
-      "period": "2020 \u2014 2023",
-      "location": "India",
-      "summary": "4 years managing high-velocity SLA escalations, root-cause analyses (RCAs), and CRM/incident workflows across TaskUs, Concentrix, Urban Company, and Teleperformance\u2014forming the operational backbone for deterministic AI guardrails and human-in-the-loop fallback paths.",
+      "company": "TaskUs \u00b7 Concentrix \u00b7 Teleperformance \u00b7 Urban Company",
+      "role": "Customer Experience & SLA Operations (4 Years / 48 Months Total)",
+      "period": "Feb 2020 \u2013 Sep 2023",
+      "location": "Gurugram / India",
+      "summary": "TaskUs Teammate, Customer Operations (Feb 2022 \u2013 Sep 2023, Gurugram: SLA escalations and root-cause defect reports for DoorDash, Chime, Yeti); Concentrix Customer Service Representative (Apr 2021 \u2013 Feb 2022, Gurugram: Amazon North America support & root-cause troubleshooting); Teleperformance Customer Support Operations; Urban Company Customer Experience Specialist (Feb 2020 \u2013 Jul 2020, Gurugram: user interaction telemetry analysis & structured engineering escalation feedback).",
       "tags": [
+        "4 Years (48 Months)",
         "SLA Escalations",
         "Root-Cause Analysis",
-        "Human-in-the-Loop",
-        "Ops Triage"
+        "Defect Reporting"
       ]
     }
   ],
   "recognitions": [
     {
-      "title": "Google Startup Buildathon",
-      "badge": "BUILDATHON \u00b7 NOV 2026",
-      "description": "Selected participant building TraceOps AI Engine, a deterministic sub-15ms non-autoregressive CPU circuit-breaker (Google DeepMind \u00d7 Cloud India).",
-      "link": "https://github.com/yashh-stack/traceops-ai",
+      "title": "India Runs 2026",
+      "badge": "SOLO FINALIST \u00b7 REDROB AI \u00d7 HACK2SKILL",
+      "description": "Solo Finalist in Track 1 Data & AI Challenge \u2014 ranked 100,000 JSONL profiles in 71.8s vs. 300s SLA (4.1x speedup) under 1.85 GB RSS on CPU.",
+      "link": "https://github.com/yashh-stack/redrob-ranker",
       "featured": true,
       "verified": true
     },
     {
-      "title": "Google Cloud AI Builder Cup 2026",
-      "badge": "BUILDER CUP \u00b7 OCT 2026",
-      "description": "Official submission for TraceOps Autonomous Multimodal SRE Engine (Enterprise Productivity & Future of Work track) on Cloud Run.",
-      "link": "https://github.com/yashh-stack/traceops-sre-engine",
-      "featured": true,
-      "verified": true
-    },
-    {
-      "title": "Get Unstoppable on LinkedIn",
-      "badge": "RANKED \u00b7 OCT 2026",
-      "description": "Ranked competitor (Unstop \u00d7 LinkedIn) recognized nationwide for continuous engineering milestones, public proof, and autonomous project shipping.",
-      "link": "https://www.linkedin.com/in/yash-sharma-ai/",
+      "title": "Google Fund My Crazy 2.0",
+      "badge": "TOP 50 \u00b7 NATIONAL",
+      "description": "Top 50 recognition for AeroBaori OS passive Rajasthani Baori convective canopy + Stull wet-bulb ESP32/SHT31 microclimate control (-16.0\u00b0C modeled T_mrt).",
+      "link": "https://huggingface.co/spaces/Yashsh101/baori-parasol",
       "featured": true,
       "verified": true
     },
     {
       "title": "DTU SEVA First 2026",
-      "badge": "STAGE 2 & TOP 50 \u00b7 SEP 2026",
-      "description": "Stage 2 National Prototype (Project REG-004-OP) & Google \"Fund My Crazy Idea\" 2.0 Top 50 recognition for AeroBaori OS evaporative microclimate canopy.",
-      "link": "https://huggingface.co/spaces/Yashsh101/baori-parasol",
+      "badge": "STAGE 2 NATIONAL PROTOTYPE \u00b7 REG-004-OP",
+      "description": "Stage 2 National Prototype (Project REG-004-OP) with 11-day capital payback microclimate hardware architecture.",
+      "link": "https://gitlab.com/Yashsh101/baori-parasol",
+      "featured": true,
+      "verified": true
+    },
+    {
+      "title": "Google Startup Buildathon",
+      "badge": "SELECTED PARTICIPANT \u00b7 DEEPMIND \u00d7 CLOUD INDIA",
+      "description": "Selected participant building TraceOps AI Engine (0.0267 ms Tier-1 loop interception, 4.73 ms p95 Tier-2 centroid drift).",
+      "link": "https://github.com/yashh-stack/traceops-ai",
       "featured": false,
       "verified": true
     },
     {
-      "title": "India Runs 2026",
-      "badge": "FINALIST \u00b7 SEP 2026",
-      "description": "Solo Finalist \u00b7 Redrob AI \u00d7 Hack2Skill \u00b7 Track 1 Data & AI Challenge with RedRob Ranker (71.8s vs 300s SLA, 4.1x speedup on CPU).",
-      "link": "https://github.com/yashh-stack/redrob-ranker",
+      "title": "Google Cloud AI Builder Cup 2026",
+      "badge": "ACTIVE COMPETITOR \u00b7 CLOUD RUN",
+      "description": "Official submission for TraceOps SRE Engine achieving 8.01 ms p95 CPU hot-path and -74% token burn on Cloud Run.",
+      "link": "https://github.com/yashh-stack/traceops-sre-engine",
       "featured": false,
       "verified": true
     },
     {
-      "title": "PyPI Package Author",
-      "badge": "PUBLISHED \u00b7 PYPI",
-      "description": "Created and published video-mcp on PyPI, an autonomous video generation Model Context Protocol server for Claude and Gemini agents.",
-      "link": "https://pypi.org/project/video-mcp/",
-      "featured": false,
-      "verified": true
-    },
-    {
-      "title": "Google Gen AI Exchange",
-      "badge": "TOP SUBMISSION",
-      "description": "Top National Submission for AI Trip Planner with Gemini orchestration and RAG-grounded itineraries.",
+      "title": "Google Gen AI Exchange Hackathon",
+      "badge": "TOP NATIONAL SUBMISSION",
+      "description": "Top National Submission for circuit-broken Gemini orchestration and RAG-grounded itinerary streaming on Cloud Run.",
       "link": "https://github.com/yashh-stack/ai-trip-planner-backend",
       "featured": false,
       "verified": true
     },
     {
-      "title": "Academic Foundation (MCA + BCA)",
-      "badge": "EDUCATION",
-      "description": "MCA in CS (RTU, 2024\u201326) \u00b7 BCA in CS (Singhania University, 2020\u201323).",
-      "link": null,
+      "title": "Unstop \u00d7 LinkedIn Get Unstoppable",
+      "badge": "ACTIVE RANKED COMPETITOR",
+      "description": "Ranked competitor recognized nationwide for continuous engineering milestones, verifiable benchmarks, and open-source shipping.",
+      "link": "https://www.linkedin.com/in/yash-sharma-ai",
       "featured": false,
       "verified": true
     }

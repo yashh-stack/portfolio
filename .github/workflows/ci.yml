@@ -53,10 +53,10 @@ jobs:
           required_tokens = [
               "Google Startup Buildathon",
               "Google Cloud AI Builder Cup 2026",
-              "Get Unstoppable on LinkedIn",
+              "Get Unstoppable",
               "DTU SEVA First 2026",
               "India Runs 2026",
-              "PyPI Package Author"
+              "PyPI"
           ]
           missing = [t for t in required_tokens if t not in html]
           if missing:

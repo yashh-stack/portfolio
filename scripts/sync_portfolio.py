@@ -1,21 +1,19 @@
 """
 Deterministic Portfolio Sync Engine for yashsharma01.vercel.app
-Executes multi-source ingestion (GitHub, GitLab, Hugging Face, Local Baselines)
-Validates schema with Pydantic and computes SHA-256 hash for idempotency.
+Canonical Source-of-Truth: src/data/profile.ts -> src/data/portfolio.generated.json -> index.html
+Validates schema with Pydantic, computes SHA-256 hash for idempotency, and checks index.html drift.
 """
 
 import sys
 import os
+import re
 import json
 import hashlib
-import ssl
-import urllib.request
-import urllib.error
 from typing import List, Dict, Optional
 from datetime import datetime, timezone
 
 try:
-    from pydantic import BaseModel, Field, HttpUrl
+    from pydantic import BaseModel, Field
     HAS_PYDANTIC = True
 except ImportError:
     HAS_PYDANTIC = False
@@ -27,7 +25,6 @@ except ImportError:
             return {k: v for k, v in self.__dict__.items() if not k.startswith("_")}
     def Field(default_factory=None, **kwargs):
         return default_factory() if callable(default_factory) else None
-    HttpUrl = str
 
 # --- PYDANTIC SCHEMAS ---
 
@@ -36,6 +33,7 @@ class LinkItem(BaseModel):
     url: str
 
 class ProjectItem(BaseModel):
+    index: str
     id: str
     title: str
     type_label: str
@@ -71,52 +69,53 @@ class PortfolioData(BaseModel):
     experiences: List[ExperienceItem]
     recognitions: List[RecognitionItem]
 
-# --- INGESTION & NORMALIZATION ---
+# --- CANONICAL REGISTRY (MIRRORS src/data/profile.ts) ---
 
 CANONICAL_EXPERIENCES = [
     {
         "company": "Handshake AI",
         "role": "AI Fellow",
-        "period": "Sep 2026 — Present",
+        "period": "Sep 2026 – Present",
         "location": "Remote",
-        "summary": "Designing frontier LLM evaluation benchmarks, agentic system harnesses, and software-engineering task signals for frontier AI lab partners.",
-        "tags": ["LLM evaluation", "Benchmark design", "Agentic systems", "Remote"]
+        "summary": "Frontier LLM evaluation, benchmark and task design (Project Dynamo), agentic system behavior analysis, and training signal validation for frontier AI lab partners.",
+        "tags": ["LLM Evaluation", "Project Dynamo", "Agentic Systems", "Training Signals"]
     },
     {
-        "company": "TraceOps AI · Independent",
-        "role": "AI/ML & Distributed Systems Engineer",
-        "period": "2024 — Present",
-        "location": "Remote / India",
-        "summary": "Architecting deterministic runtime circuit-breakers, citation-gated hybrid retrieval, and verifiable evaluation harnesses. Built from 4 years of frontline SLA escalation and RCA discipline.",
-        "tags": ["TraceOps AI", "FastAPI", "pgvector", "Cloud Run"]
+        "company": "TraceOps AI",
+        "role": "Founder & Engineer",
+        "period": "Nov 2026 – Present (Independent AI/ML 2024 – Present)",
+        "location": "Remote · India",
+        "summary": "Architecting synchronous runtime circuit-breakers (0.0267 ms Tier-1, 4.73 ms p95 Tier-2), citation-gated hybrid retrieval platforms, deterministic CPU ranking engines, and Model Context Protocol servers.",
+        "tags": ["TraceOps AI", "FastAPI", "pgvector", "Cloud Run", "OpenTelemetry"]
     },
     {
         "company": "Celebal Technologies",
         "role": "Data Science Intern",
-        "period": "May — Jul 2025",
+        "period": "May 2025 – Jul 2025",
         "location": "India",
-        "summary": "Engineered enterprise NLP ticket classification pipeline across 50k+ records, achieving -40% manual triage reduction with calibrated confidence thresholds, FastAPI delivery, and Streamlit observability.",
-        "tags": ["scikit-learn", "FastAPI", "Streamlit", "Pytest"]
+        "summary": "Engineered enterprise NLP triage across 50k+ records (LDA + K-Means + calibrated classification), achieving -40% manual triage reduction via FastAPI and Streamlit observability.",
+        "tags": ["scikit-learn", "LDA + K-Means", "FastAPI", "Streamlit"]
     },
     {
-        "company": "TaskUs · Concentrix · Urban Company · Teleperformance",
-        "role": "4 Yrs SLA Escalations, Incident Triage & RCA Operations",
-        "period": "2020 — 2023",
-        "location": "India",
-        "summary": "4 years managing high-velocity SLA escalations, root-cause analyses (RCAs), and CRM/incident workflows across TaskUs, Concentrix, Urban Company, and Teleperformance—forming the operational backbone for deterministic AI guardrails and human-in-the-loop fallback paths.",
-        "tags": ["SLA Escalations", "Root-Cause Analysis", "Human-in-the-Loop", "Ops Triage"]
+        "company": "TaskUs · Concentrix · Teleperformance · Urban Company",
+        "role": "Customer Experience & SLA Operations (4 Years / 48 Months Total)",
+        "period": "Feb 2020 – Sep 2023",
+        "location": "Gurugram / India",
+        "summary": "TaskUs Teammate, Customer Operations (Feb 2022 – Sep 2023, Gurugram: SLA escalations and root-cause defect reports for DoorDash, Chime, Yeti); Concentrix Customer Service Representative (Apr 2021 – Feb 2022, Gurugram: Amazon North America support & root-cause troubleshooting); Teleperformance Customer Support Operations; Urban Company Customer Experience Specialist (Feb 2020 – Jul 2020, Gurugram: user interaction telemetry analysis & structured engineering escalation feedback).",
+        "tags": ["4 Years (48 Months)", "SLA Escalations", "Root-Cause Analysis", "Defect Reporting"]
     }
 ]
 
 CANONICAL_FLAGSHIPS = [
     {
+        "index": "01",
         "id": "traceops-ai",
         "title": "TraceOps AI",
-        "type_label": "Flagship 01 · Runtime Circuit-Breaker (<15ms SLO)",
+        "type_label": "Flagship · Runtime Circuit-Breaker (<15ms SLO)",
         "category": "sre genai",
-        "description": "Failure Mode: Multi-agent workflows enter infinite tool-call loops and burn token budgets before ~152ms GPU guardrails react. Architectural Bet: Synchronous CPU circuit-breaker enforcing 'LLMs advise; the deterministic state machine decides' with Pydantic V2 validation, SHADOW->ENFORCE transitions, and async Gemini Flash telemetry. Verified Benchmark: 7.11ms p95 CPU hot-path; <0.35ms Tier-1 loop interception vs 152ms GPU SLM baseline. Live Proof: Cloud Run live + GitHub.",
-        "stats": ["7.11ms p95 CPU", "< 0.35ms intercept", "Cloud Run live"],
-        "tags": ["Python 3.12", "FastAPI", "OpenTelemetry", "Gemini API", "Cloud Run", "Pydantic V2"],
+        "description": "Failure Mode: Multi-agent workflows enter infinite tool-call loops and exhaust token budgets before ~152 ms GPU guardrails react. Architectural Bet: Synchronous 3-tier CPU circuit-breaker enforcing 'LLMs advise; the deterministic state machine decides' via SHADOW -> ENFORCE transitions, USD/token caps, cached pgvector centroid drift, and async OTLP telemetry. Verified Benchmark: 0.0267 ms Tier-1 exact loop interception (97.3% faster than 1 ms target); 4.73 ms p95 / 2.77 ms p50 Tier-2 centroid drift (32.14x faster than 152 ms GPU SLM baseline; 68.4% under <15 ms SLO); 0 ms Tier-3 OTLP overhead; 9/9 tests passing. Live Proof: Google Cloud Run (asia-south1), Apache 2.0, PyPI (traceops-ai) & GitHub.",
+        "stats": ["0.0267ms Tier-1", "4.73ms p95 Tier-2", "0ms Tier-3 OTLP"],
+        "tags": ["Python 3.12", "FastAPI", "pgvector", "OpenTelemetry", "Cloud Run", "Pydantic V2"],
         "links": [
             {"label": "Live ↗", "url": "https://traceops-ai-engine-5l2wymqnga-el.a.run.app"},
             {"label": "Code ↗", "url": "https://github.com/yashh-stack/traceops-ai"}
@@ -124,26 +123,44 @@ CANONICAL_FLAGSHIPS = [
         "verified": True
     },
     {
-        "id": "caseops-escalation-system",
-        "title": "CaseOps Escalation System",
-        "type_label": "Flagship 02 · Statutory Fraud Escalation",
-        "category": "sre",
-        "description": "Failure Mode: Digital financial fraud victims face fragmented evidence, DPDP PII exposure, missed 30-day RBI Ombudsman SLAs, and 500 errors when backends drop. Architectural Bet: SHA-256 tamper-evident evidence vaults, DPDP Act 2023 PII redactor, 30-day RBI SLA tracker, Supabase RLS, and deterministic in-memory sample fallback on 503. Verified Benchmark: 10/10 Vitest + 7/7 Pytest security boundary tests passing; zero-500 offline resilience. Live Proof: GitHub repo.",
-        "stats": ["10/10 Vitest", "7/7 Pytest", "SHA-256 + DPDP"],
-        "tags": ["TypeScript", "FastAPI", "Supabase RLS", "PostgreSQL", "Vite"],
+        "index": "02",
+        "id": "redrob-ranker",
+        "title": "RedRob Ranker",
+        "type_label": "Flagship · CPU Candidate Ranker · Solo Finalist",
+        "category": "retrieval ml",
+        "description": "Failure Mode: Ranking 100,000 JSONL candidate profiles breaches 300s SLAs and triggers OOM failures under naive neural scoring. Architectural Bet: Multi-stage CPU pipeline combining BM25 sparse retrieval, dense embeddings, and cross-encoder reranking behind a FastAPI Cloud Run service. Verified Benchmark: Ranked 100,000 JSONL profiles in 71.8s vs. 300s SLA (4.1x speedup) on CPU within a 1.85 GB RSS memory ceiling; Solo Finalist, India Runs 2026. Live Proof: Cloud Run live API (/docs) & GitHub repository.",
+        "stats": ["71.8s vs 300s SLA", "1.85 GB RSS", "4.1x Speedup"],
+        "tags": ["Python 3.12", "BM25", "Dense Embeddings", "Cross-Encoder", "FastAPI", "Cloud Run"],
         "links": [
-            {"label": "Code ↗", "url": "https://github.com/yashh-stack/caseops-escalation-system"}
+            {"label": "Live API ↗", "url": "https://redrob-ranker-599823169215.asia-south1.run.app/docs"},
+            {"label": "Code ↗", "url": "https://github.com/yashh-stack/redrob-ranker"}
         ],
         "verified": True
     },
     {
+        "index": "03",
+        "id": "baori-parasol",
+        "title": "AeroBaori OS",
+        "type_label": "Flagship · Microclimate Hardware OS · Stage 2",
+        "category": "sre",
+        "description": "Failure Mode: Urban heat-island transit shelters overheat without passive evaporative convection or deterministic wet-bulb safety cutoffs. Architectural Bet: Passive Rajasthani Baori convective downdraft canopy paired with Stull wet-bulb ESP32/SHT31 microclimate control loop. Verified Benchmark: -16.0°C modeled mean radiant temperature (T_mrt) reduction and 11-day capital payback; DTU SEVA First 2026 Stage 2 National Prototype (REG-004-OP) & Google Fund My Crazy Idea 2.0 Top 50. Live Proof: Hugging Face Spaces simulator & GitLab repository (Yashsh101/baori-parasol).",
+        "stats": ["-16.0°C T_mrt", "11-day payback", "REG-004-OP"],
+        "tags": ["ESP32", "SHT31", "Stull Wet-Bulb", "FastAPI", "Edge Control"],
+        "links": [
+            {"label": "Simulator ↗", "url": "https://huggingface.co/spaces/Yashsh101/baori-parasol"},
+            {"label": "GitLab ↗", "url": "https://gitlab.com/Yashsh101/baori-parasol"}
+        ],
+        "verified": True
+    },
+    {
+        "index": "04",
         "id": "trace-rag-system",
-        "title": "Trace-RAG",
-        "type_label": "Flagship 03 · Citation-Gated Hybrid RAG",
+        "title": "TraceRAG Platform",
+        "type_label": "Flagship · Citation-Gated Hybrid Retrieval",
         "category": "retrieval",
-        "description": "Failure Mode: Enterprise RAG pipelines hallucinate ungrounded claims or leak cross-tenant context when dense-only search lacks lexical precision and ACLs. Architectural Bet: BM25 sparse + pgvector HNSW dense retrieval with Reciprocal Rank Fusion (k=60), document ACL filtering, and deterministic no_answer fallback. Verified Benchmark: 100% citation gating with golden-QA eval regression gates (Faithfulness >= 0.85, Recall@K >= 0.85). Live Proof: Vercel live + GitHub.",
-        "stats": ["100% citation gating", "pgvector HNSW", "Eval CI gates"],
-        "tags": ["FastAPI", "Next.js", "BM25", "pgvector", "Docker"],
+        "description": "Failure Mode: Enterprise RAG pipelines hallucinate ungrounded claims or leak cross-tenant context when dense search lacks lexical precision and ACLs. Architectural Bet: BM25 + pgvector HNSW hybrid retrieval with Reciprocal Rank Fusion (k=60), document ACL filtering, and deterministic no_answer fallback. Verified Benchmark: 100% citation gating enforced via golden-QA regression gates (Faithfulness >= 0.85, Recall@K >= 0.85). Live Proof: Public Vercel UI (HTTP 200) & GitHub repository.",
+        "stats": ["100% citation gate", "RRF k=60", "pgvector HNSW"],
+        "tags": ["FastAPI", "Next.js", "BM25", "pgvector", "ACL Filter"],
         "links": [
             {"label": "Live ↗", "url": "https://frontend-theta-weld-99.vercel.app"},
             {"label": "Code ↗", "url": "https://github.com/yashh-stack/trace-rag"}
@@ -151,16 +168,32 @@ CANONICAL_FLAGSHIPS = [
         "verified": True
     },
     {
-        "id": "redrob-ranker",
-        "title": "RedRob Ranker",
-        "type_label": "Flagship 04 · Deterministic Ranking · Solo Finalist",
-        "category": "retrieval ml",
-        "description": "Failure Mode: Ranking 100,000 JSONL candidate profiles breaches 300s SLAs and OOMs CPU workers under naive neural scoring. Architectural Bet: Multi-stage CPU pipeline pairing structured parsing, BM25 + dense retrieval, and cross-encoder reranking behind a FastAPI Cloud Run API (/health, /docs, /rank). Verified Benchmark: 71.8s vs 300s SLA (4.1x speedup) under 1.85 GB RSS ceiling; Solo Finalist, India Runs 2026; Cloud Run POST /rank HTTP 200. Live Proof: Cloud Run /docs + GitHub.",
-        "stats": ["71.8s vs 300s SLA", "1.85 GB RSS", "Solo Finalist '26"],
-        "tags": ["Python 3.12", "BM25", "Sentence-Transformers", "Cross-Encoder", "FastAPI", "Cloud Run"],
+        "index": "05",
+        "id": "customer-inquiry-classifier",
+        "title": "Production 7-Class NLP Engine",
+        "type_label": "Flagship · Calibrated Classifier · Zero-Pickle",
+        "category": "ml",
+        "description": "Failure Mode: Uncalibrated ticket classifiers misroute ambiguous requests, while pickle model artifacts expose CWE-502 deserialization RCE. Architectural Bet: Calibrated confidence scoring with human-review routing, CWE-502 hardened skops.io serialization, and FastAPI Cloud Run serving. Verified Benchmark: 93%+ Macro F1 (0.938) at <15 ms p95 latency with 18/18 CI tests passing. Live Proof: Cloud Run live endpoint, Vercel UI & GitHub repository.",
+        "stats": ["93%+ Macro F1", "<15ms p95", "18/18 CI tests"],
+        "tags": ["scikit-learn", "skops.io", "FastAPI", "Calibrated SVC", "Cloud Run"],
         "links": [
-            {"label": "Live API ↗", "url": "https://redrob-ranker-599823169215.asia-south1.run.app/docs"},
-            {"label": "Code ↗", "url": "https://github.com/yashh-stack/redrob-ranker"}
+            {"label": "Cloud Run ↗", "url": "https://customer-inquiry-classifier-599823169215.asia-south1.run.app"},
+            {"label": "Code ↗", "url": "https://github.com/yashh-stack/customer-inquiry-classifier"}
+        ],
+        "verified": True
+    },
+    {
+        "index": "06",
+        "id": "video-mcp",
+        "title": "Video MCP",
+        "type_label": "Flagship · PyPI Published Agent Protocol",
+        "category": "genai",
+        "description": "Failure Mode: Agentic video generation breaks across fragmented provider APIs and unsafe open-interface local bindings. Architectural Bet: FastMCP server bridging Claude and Gemini to Kling AI, ElevenLabs, Hailuo, and Google Veo with 127.0.0.1 loopback isolation. Verified Benchmark: Published on PyPI (pip install video-mcp) unifying 4 multimodal media providers under deterministic loopback isolation. Live Proof: PyPI package registry & GitHub repository.",
+        "stats": ["PyPI published", "4 providers", "127.0.0.1 isolated"],
+        "tags": ["Python", "FastMCP", "Claude / Gemini", "Google Veo", "ElevenLabs"],
+        "links": [
+            {"label": "PyPI ↗", "url": "https://pypi.org/project/video-mcp/"},
+            {"label": "Code ↗", "url": "https://github.com/yashh-stack/video-mcp"}
         ],
         "verified": True
     }
@@ -168,13 +201,38 @@ CANONICAL_FLAGSHIPS = [
 
 CANONICAL_LAB = [
     {
+        "index": "07",
+        "id": "y-stack",
+        "title": "y-stack Operating System",
+        "type_label": "Lab · Autonomous Execution Kernel",
+        "category": "sre genai",
+        "description": "Single-entry deterministic skill router enforcing <15 ms invariants, HITL APPROVE gates, and citation-gated grounding.",
+        "stats": ["4-Tier Router", "HITL Gate", "Zero-Drift"],
+        "tags": ["Architecture", "Agents", "Security Gate"],
+        "links": [{"label": "Code ↗", "url": "https://github.com/yashh-stack/y-stack"}],
+        "verified": True
+    },
+    {
+        "index": "08",
+        "id": "caseops-escalation-system",
+        "title": "CaseOps Statutory Escalation",
+        "type_label": "Lab · DPDP + RBI SLA Engine",
+        "category": "sre",
+        "description": "DPDP PII redactor, SHA-256 tamper-evident evidence vault, 30-day RBI Ombudsman SLA engine, and zero-500 fallback (10/10 Vitest, 7/7 Pytest).",
+        "stats": ["SHA-256 Vault", "DPDP Redactor", "30-Day RBI SLA"],
+        "tags": ["TypeScript", "FastAPI", "Supabase RLS"],
+        "links": [{"label": "Code ↗", "url": "https://github.com/yashh-stack/caseops-escalation-system"}],
+        "verified": True
+    },
+    {
+        "index": "09",
         "id": "traceops-sre-engine",
         "title": "TraceOps SRE Engine",
-        "type_label": "Production System · Builder Cup '26",
+        "type_label": "Lab · Cloud Run Multimodal SRE",
         "category": "sre genai",
-        "description": "Failure Mode: Naive AIOps forwards healthy OTel span waterfalls to multimodal LLMs, spiking token burn. Architectural Bet: Sub-15ms Tier-1 telemetry guard filters healthy spans before Tier-2 Gemini 1.5 Pro RCA with Cloud Trace propagation. Verified Benchmark: -74% token burn, 8.01ms p95 CPU hot-path (<15ms SLO). Live Proof: Cloud Run live + GitHub.",
-        "stats": ["-74% token burn", "8.01ms p95", "Cloud Run live"],
-        "tags": ["FastAPI", "Gemini 1.5 Pro", "OpenTelemetry", "Cloud Run"],
+        "description": "Sub-15ms Tier-1 telemetry filter gating Tier-2 Gemini RCA with Cloud Trace propagation (8.01 ms p95 on Cloud Run, -74% token burn).",
+        "stats": ["8.01ms p95", "-74% tokens", "Cloud Run"],
+        "tags": ["FastAPI", "OpenTelemetry", "Cloud Run"],
         "links": [
             {"label": "Live ↗", "url": "https://traceops-sre-engine-5l2wymqnga-uc.a.run.app/"},
             {"label": "Code ↗", "url": "https://github.com/yashh-stack/traceops-sre-engine"}
@@ -182,97 +240,26 @@ CANONICAL_LAB = [
         "verified": True
     },
     {
-        "id": "video-mcp",
-        "title": "Video-MCP",
-        "type_label": "Production Package · PyPI Published",
-        "category": "genai",
-        "description": "Failure Mode: Agentic video pipelines break across fragmented APIs, duplicate renders, and unsafe local bindings. Architectural Bet: FastMCP server unifying Kling AI, ElevenLabs, Hailuo, and Google Veo with 127.0.0.1 loopback isolation and disk caching. Verified Benchmark: Published on PyPI (video-mcp) orchestrating 4 providers. Live Proof: PyPI + GitHub.",
-        "stats": ["PyPI published", "4 providers", "FastMCP"],
-        "tags": ["Python", "FastMCP", "PyPI", "Veo", "ElevenLabs"],
-        "links": [
-            {"label": "PyPI ↗", "url": "https://pypi.org/project/video-mcp/"},
-            {"label": "Code ↗", "url": "https://github.com/yashh-stack/video-mcp"}
-        ],
-        "verified": True
-    },
-    {
-        "id": "customer-inquiry-classifier",
-        "title": "Customer Inquiry Classifier",
-        "type_label": "Production NLP · 7-Class Calibrated",
-        "category": "ml",
-        "description": "Failure Mode: Uncalibrated classifiers misroute ambiguous support tickets, while pickle artifacts risk CWE-502. Architectural Bet: TF-IDF + Calibrated SVC serialized via skops.io with confidence-gated human-review routing on FastAPI Cloud Run + Vercel. Verified Benchmark: 93%+ macro F1 (0.938) at <15ms p95 latency (4.8ms Cloud Run POST /api/predict). Live Proof: Cloud Run + Vercel + GitHub.",
-        "stats": ["93%+ macro F1", "4.8ms Cloud Run", "skops.io safe"],
-        "tags": ["TF-IDF", "Calibrated SVC", "FastAPI", "Skops", "Cloud Run"],
-        "links": [
-            {"label": "Cloud Run ↗", "url": "https://customer-inquiry-classifier-599823169215.asia-south1.run.app"},
-            {"label": "Vercel ↗", "url": "https://customer-inquiry-classifier.vercel.app/"},
-            {"label": "Code ↗", "url": "https://github.com/yashh-stack/customer-inquiry-classifier"}
-        ],
-        "verified": True
-    },
-    {
-        "id": "ai-trip-planner",
-        "title": "AI Trip Planner",
-        "type_label": "Production Backend · Cloud Run & Render",
-        "category": "genai",
-        "description": "Failure Mode: Itinerary generators stall on upstream weather/maps timeouts, cold starts, and uncapped LLM spend. Architectural Bet: Circuit-broken Node.js/TypeScript backend on Cloud Run + Render with SSE streaming, Redis caching, and Gemini fallback. Verified Benchmark: Google Gen AI Exchange Top National Submission; /api/health HTTP 200. Live Proof: Cloud Run + Render + GitHub.",
-        "stats": ["Cloud Run + Render", "SSE streaming", "Top Submission"],
-        "tags": ["TypeScript", "Node.js", "Gemini API", "Redis", "Cloud Run"],
-        "links": [
-            {"label": "Cloud Run ↗", "url": "https://ai-trip-planner-backend-599823169215.asia-south1.run.app/api/health"},
-            {"label": "Render ↗", "url": "https://ai-planner-backend-i37s.onrender.com/api/health"},
-            {"label": "Code ↗", "url": "https://github.com/yashh-stack/ai-trip-planner-backend"}
-        ],
-        "verified": True
-    },
-    {
-        "id": "creator-rag",
-        "title": "Creator RAG",
-        "type_label": "Production System · LangGraph Analytics",
-        "category": "retrieval",
-        "description": "Failure Mode: Cross-platform creator analytics queries lose conversational state and emit unattributed claims. Architectural Bet: LangGraph stateful RAG with ChromaDB hybrid retrieval, balanced reranking, ACL enforcement, and citation streaming. Verified Benchmark: Automated pytest suite across ACLs, chunking, citations, checkpointer, and eval gates. Live Proof: GitHub repo.",
-        "stats": ["LangGraph", "ChromaDB", "Eval gates"],
-        "tags": ["LangGraph", "FastAPI", "ChromaDB", "Pytest"],
-        "links": [
-            {"label": "Code ↗", "url": "https://github.com/yashh-stack/creator-rag-system"}
-        ],
-        "verified": True
-    },
-    {
+        "index": "10",
         "id": "documind-ai-copilot",
-        "title": "DocuMind Copilot",
-        "type_label": "Production System · Zero-Pickle RAG",
+        "title": "DocuMind AI Copilot",
+        "type_label": "Lab · HyDE + FAISS + Cross-Encoder",
         "category": "retrieval",
-        "description": "Failure Mode: Document copilots using pickle chunk persistence expose CWE-502 RCE risks and brittle upload routes. Architectural Bet: Native FAISS vector indexing with JSON chunk persistence (zero-pickle), Pydantic upload validation, and FastAPI streaming. Verified Benchmark: CWE-502 eliminated; upload route pytest coverage verified. Live Proof: GitHub repo.",
-        "stats": ["FAISS", "Zero-Pickle", "FastAPI"],
-        "tags": ["Python", "FAISS", "FastAPI", "Pydantic"],
-        "links": [
-            {"label": "Code ↗", "url": "https://github.com/yashh-stack/documind-ai-copilot"}
-        ],
+        "description": "HyDE query expansion + BM25 + FAISS vector search + cross-encoder reranking with SSE streaming and zero-pickle persistence.",
+        "stats": ["HyDE + BM25", "FAISS + SSE", "Zero-Pickle"],
+        "tags": ["Python", "FAISS", "FastAPI", "SSE"],
+        "links": [{"label": "Code ↗", "url": "https://github.com/yashh-stack/documind-ai-copilot"}],
         "verified": True
     },
     {
-        "id": "fraud-detection",
-        "title": "Fraud Detection",
-        "type_label": "ML Utility · Cloud Run API",
-        "category": "ml",
-        "description": "Failure Mode: Imbalanced transaction streams cause naive classifiers to miss rare fraud and deploy without review thresholds. Architectural Bet: Reproducible scikit-learn pipeline baked into a python:3.12-slim Cloud Run container with calibrated manual_review gating. Verified Benchmark: Cloud Run /health, /docs, and POST /predict HTTP 200 (threshold 0.5). Live Proof: Cloud Run /docs + GitHub.",
-        "stats": ["Cloud Run live", "POST /predict 200", "Threshold gated"],
-        "tags": ["scikit-learn", "FastAPI", "Cloud Run", "Pytest"],
-        "links": [
-            {"label": "Live API ↗", "url": "https://fraud-detection-model-599823169215.asia-south1.run.app/docs"},
-            {"label": "Code ↗", "url": "https://github.com/yashh-stack/fraud-detection-model"}
-        ],
-        "verified": True
-    },
-    {
+        "index": "11",
         "id": "document-clustering",
-        "title": "Topic Modeling",
-        "type_label": "ML Utility · Unsupervised NLP",
+        "title": "Doc Clustering & Topic Modeling",
+        "type_label": "Lab · Zero-Pickle Unsupervised NLP",
         "category": "ml",
-        "description": "Failure Mode: Unsupervised topic explorers rely on unsafe pickle dumps and lack quantitative cluster quality gates. Architectural Bet: TF-IDF + K-Means + LDA pipeline with safe skops/npz serialization, Streamlit caching, and silhouette/Davies-Bouldin scoring. Verified Benchmark: Live Streamlit app (HTTP 200) + pytest suite across loader, preprocessing, and pipeline. Live Proof: Streamlit + GitHub.",
-        "stats": ["Streamlit live", "Zero-Pickle", "Pytest suite"],
-        "tags": ["scikit-learn", "NLTK", "Skops", "Streamlit"],
+        "description": "LDA + K-Means pipeline serialized with zero-pickle skops/npz artifacts and silhouette scoring.",
+        "stats": ["LDA + K-Means", "skops / npz", "Zero-Pickle"],
+        "tags": ["scikit-learn", "Skops", "Streamlit"],
         "links": [
             {"label": "Streamlit ↗", "url": "https://document-clustering-topic-modeling-fckmphgfctfun5zxdxuor3.streamlit.app/"},
             {"label": "Code ↗", "url": "https://github.com/yashh-stack/document-clustering-topic-modeling"}
@@ -283,84 +270,78 @@ CANONICAL_LAB = [
 
 CANONICAL_RECOGNITIONS = [
     {
-        "title": "Google Startup Buildathon",
-        "badge": "BUILDATHON · NOV 2026",
-        "description": "Selected participant building TraceOps AI Engine, a deterministic sub-15ms non-autoregressive CPU circuit-breaker (Google DeepMind × Cloud India).",
-        "link": "https://github.com/yashh-stack/traceops-ai",
+        "title": "India Runs 2026",
+        "badge": "SOLO FINALIST · REDROB AI × HACK2SKILL",
+        "description": "Solo Finalist in Track 1 Data & AI Challenge — ranked 100,000 JSONL profiles in 71.8s vs. 300s SLA (4.1x speedup) under 1.85 GB RSS on CPU.",
+        "link": "https://github.com/yashh-stack/redrob-ranker",
         "featured": True,
         "verified": True
     },
     {
-        "title": "Google Cloud AI Builder Cup 2026",
-        "badge": "BUILDER CUP · OCT 2026",
-        "description": "Official submission for TraceOps Autonomous Multimodal SRE Engine (Enterprise Productivity & Future of Work track) on Cloud Run.",
-        "link": "https://github.com/yashh-stack/traceops-sre-engine",
-        "featured": True,
-        "verified": True
-    },
-    {
-        "title": "Get Unstoppable on LinkedIn",
-        "badge": "RANKED · OCT 2026",
-        "description": "Ranked competitor (Unstop × LinkedIn) recognized nationwide for continuous engineering milestones, public proof, and autonomous project shipping.",
-        "link": "https://www.linkedin.com/in/yash-sharma-ai/",
+        "title": "Google Fund My Crazy 2.0",
+        "badge": "TOP 50 · NATIONAL",
+        "description": "Top 50 recognition for AeroBaori OS passive Rajasthani Baori convective canopy + Stull wet-bulb ESP32/SHT31 microclimate control (-16.0°C modeled T_mrt).",
+        "link": "https://huggingface.co/spaces/Yashsh101/baori-parasol",
         "featured": True,
         "verified": True
     },
     {
         "title": "DTU SEVA First 2026",
-        "badge": "STAGE 2 & TOP 50 · SEP 2026",
-        "description": "Stage 2 National Prototype (Project REG-004-OP) & Google \"Fund My Crazy Idea\" 2.0 Top 50 recognition for AeroBaori OS evaporative microclimate canopy.",
-        "link": "https://huggingface.co/spaces/Yashsh101/baori-parasol",
+        "badge": "STAGE 2 NATIONAL PROTOTYPE · REG-004-OP",
+        "description": "Stage 2 National Prototype (Project REG-004-OP) with 11-day capital payback microclimate hardware architecture.",
+        "link": "https://gitlab.com/Yashsh101/baori-parasol",
+        "featured": True,
+        "verified": True
+    },
+    {
+        "title": "Google Startup Buildathon",
+        "badge": "SELECTED PARTICIPANT · DEEPMIND × CLOUD INDIA",
+        "description": "Selected participant building TraceOps AI Engine (0.0267 ms Tier-1 loop interception, 4.73 ms p95 Tier-2 centroid drift).",
+        "link": "https://github.com/yashh-stack/traceops-ai",
         "featured": False,
         "verified": True
     },
     {
-        "title": "India Runs 2026",
-        "badge": "FINALIST · SEP 2026",
-        "description": "Solo Finalist · Redrob AI × Hack2Skill · Track 1 Data & AI Challenge with RedRob Ranker (71.8s vs 300s SLA, 4.1x speedup on CPU).",
-        "link": "https://github.com/yashh-stack/redrob-ranker",
+        "title": "Google Cloud AI Builder Cup 2026",
+        "badge": "ACTIVE COMPETITOR · CLOUD RUN",
+        "description": "Official submission for TraceOps SRE Engine achieving 8.01 ms p95 CPU hot-path and -74% token burn on Cloud Run.",
+        "link": "https://github.com/yashh-stack/traceops-sre-engine",
         "featured": False,
         "verified": True
     },
     {
-        "title": "PyPI Package Author",
-        "badge": "PUBLISHED · PYPI",
-        "description": "Created and published video-mcp on PyPI, an autonomous video generation Model Context Protocol server for Claude and Gemini agents.",
-        "link": "https://pypi.org/project/video-mcp/",
-        "featured": False,
-        "verified": True
-    },
-    {
-        "title": "Google Gen AI Exchange",
-        "badge": "TOP SUBMISSION",
-        "description": "Top National Submission for AI Trip Planner with Gemini orchestration and RAG-grounded itineraries.",
+        "title": "Google Gen AI Exchange Hackathon",
+        "badge": "TOP NATIONAL SUBMISSION",
+        "description": "Top National Submission for circuit-broken Gemini orchestration and RAG-grounded itinerary streaming on Cloud Run.",
         "link": "https://github.com/yashh-stack/ai-trip-planner-backend",
         "featured": False,
         "verified": True
     },
     {
-        "title": "Academic Foundation (MCA + BCA)",
-        "badge": "EDUCATION",
-        "description": "MCA in CS (RTU, 2024–26) · BCA in CS (Singhania University, 2020–23).",
-        "link": None,
+        "title": "Unstop × LinkedIn Get Unstoppable",
+        "badge": "ACTIVE RANKED COMPETITOR",
+        "description": "Ranked competitor recognized nationwide for continuous engineering milestones, verifiable benchmarks, and open-source shipping.",
+        "link": "https://www.linkedin.com/in/yash-sharma-ai",
         "featured": False,
         "verified": True
     }
 ]
+
 
 def generate_portfolio_payload() -> PortfolioData:
     data = PortfolioData(
         generated_at=datetime.now(timezone.utc).isoformat(),
         profile={
             "name": "Yash Sharma",
-            "title": "AI/ML Engineer & Systems Builder",
-            "tagline": "Deterministic Systems. Relentless Momentum.",
-            "url": "https://yashsharma01.vercel.app/",
+            "title": "AI/ML & Distributed Systems Engineer · Deterministic AI Runtimes",
+            "tagline": "Deterministic Systems. Sub-15ms AI Runtimes.",
+            "url": "https://yashsharma01.vercel.app",
             "github": "https://github.com/yashh-stack",
-            "linkedin": "https://www.linkedin.com/in/yash-sharma-ai/",
+            "linkedin": "https://www.linkedin.com/in/yash-sharma-ai",
             "email": "syash2297@gmail.com",
-            "location": "Remote / India",
-            "education": "MCA in CS (RTU, 2024–26) · BCA in CS (2020–23)"
+            "location": "India",
+            "work_mode": "Remote · India",
+            "education": "MCA in CS (AI/ML) · Poddar Management & Technical Campus, RTU (Aug 2024 – Aug 2026, 7.7 CGPA) · BCA in CS · Singhania University (Sep 2020 – May 2023)"
         },
         flagships=[ProjectItem(**p) for p in CANONICAL_FLAGSHIPS],
         lab_projects=[ProjectItem(**p) for p in CANONICAL_LAB],
@@ -371,37 +352,83 @@ def generate_portfolio_payload() -> PortfolioData:
     data.content_hash = hashlib.sha256(raw_for_hash.encode("utf-8")).hexdigest()
     return data
 
+
+def audit_html_drift(repo_root: str) -> List[str]:
+    errors: List[str] = []
+    index_path = os.path.join(repo_root, "index.html")
+    profile_ts_path = os.path.join(repo_root, "src", "data", "profile.ts")
+    if not os.path.exists(index_path):
+        return ["index.html not found"]
+    if not os.path.exists(profile_ts_path):
+        errors.append("src/data/profile.ts not found")
+
+    with open(index_path, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    if "35 months" in html.lower():
+        errors.append("Stale '35 months' found in index.html; must be '4 years (48 months)'")
+    for fname in ("index.html", os.path.join("src", "data", "portfolio.generated.json"), "SYNC_PACKET.md"):
+        fpath = os.path.join(repo_root, fname)
+        if os.path.exists(fpath):
+            with open(fpath, "r", encoding="utf-8") as f:
+                content = f.read()
+            if re.search(r"\b(alwar|rajasthan)\b", content, re.IGNORECASE):
+                errors.append(f"Privacy drift: 'Alwar' or 'Rajasthan' found in {fname}")
+    stale_gh = re.findall(r"https?://github\.com/Yashsh101/[a-zA-Z0-9_\-]+", html)
+    if stale_gh:
+        errors.append(f"Stale github.com/Yashsh101 links found: {stale_gh}")
+
+    required_tokens = [
+        "0.0267 ms",
+        "4.73 ms",
+        "71.8s",
+        "-16.0°C",
+        "7.7 CGPA",
+        "India",
+        "Google Startup Buildathon",
+        "Google Cloud AI Builder Cup 2026",
+        "Get Unstoppable",
+        "DTU SEVA First",
+        "India Runs 2026",
+        "Google Fund My Crazy 2.0",
+        "Google Gen AI Exchange",
+        "4 years (48 months)"
+    ]
+    for token in required_tokens:
+        if token not in html:
+            errors.append(f"Missing canonical token in index.html: {token}")
+    return errors
+
+
 def main():
     repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     data_dir = os.path.join(repo_root, "src", "data")
     os.makedirs(data_dir, exist_ok=True)
     data_file = os.path.join(data_dir, "portfolio.generated.json")
 
-    # Mode 1: Validate Only (for CI / typecheck)
     if "--validate-only" in sys.argv:
         if not HAS_PYDANTIC:
             print("[VALIDATION_GATE] ERROR: pydantic is required for schema validation.")
             sys.exit(1)
         payload = generate_portfolio_payload()
-        print(f"[VALIDATION_GATE] OK. Schema valid. Entities: {len(payload.flagships)} flagships, {len(payload.experiences)} experiences, {len(payload.recognitions)} recognitions.")
+        drift_errors = audit_html_drift(repo_root)
+        if drift_errors:
+            for err in drift_errors:
+                print(f"[DRIFT_ERROR] {err}", file=sys.stderr)
+            sys.exit(1)
+        print(f"[VALIDATION_GATE] OK. Schema valid, 0 drift. Entities: {len(payload.flagships)} flagships, {len(payload.lab_projects)} lab, {len(payload.experiences)} experiences, {len(payload.recognitions)} competitions.")
         sys.exit(0)
 
-    # Mode 2: Build Only (resilient static build gate for Vercel/CI)
     if "--build-only" in sys.argv:
         if os.path.exists(data_file):
             print("[BUILD_GATE] OK. Static portfolio data validated.")
             sys.exit(0)
-        if HAS_PYDANTIC:
-            payload = generate_portfolio_payload()
-            with open(data_file, "w", encoding="utf-8") as f:
-                json.dump(payload.model_dump(), f, indent=2)
-            print("[BUILD_GATE] OK. Portfolio build compiled cleanly.")
-            sys.exit(0)
-        else:
-            print("[BUILD_GATE] WARNING: pydantic missing and payload not found. Proceeding with static files.")
-            sys.exit(0)
+        payload = generate_portfolio_payload()
+        with open(data_file, "w", encoding="utf-8") as f:
+            json.dump(payload.model_dump(), f, indent=2)
+        print("[BUILD_GATE] OK. Portfolio build compiled cleanly.")
+        sys.exit(0)
 
-    # Full Sync Mode
     payload = generate_portfolio_payload()
     prior_hash = ""
     if os.path.exists(data_file):
@@ -417,6 +444,7 @@ def main():
         json.dump(payload.model_dump(), f, indent=2)
 
     print(f"[SYNC_COMPLETED] Content SHA-256: {payload.content_hash} (Changed: {is_changed})")
+
 
 if __name__ == "__main__":
     main()
