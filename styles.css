@@ -4,6 +4,7 @@
   --surface: #F3F2EE;
   --surface-elevated: #FFFFFF;
   --ink: #111318;
+  --ink-muted: #57534E;
   --ink-secondary: #57534E;
   --border: #E5E4DF;
   --border-strong: #D6D3CD;
@@ -15,8 +16,9 @@
   --danger-tint: rgba(153, 27, 27, 0.08);
 
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
   --max: 1180px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -26,6 +28,7 @@
   --surface: #12151C;
   --surface-elevated: #171B24;
   --ink: #F4F4F5;
+  --ink-muted: #A1A1AA;
   --ink-secondary: #A1A1AA;
   --border: #1F2430;
   --border-strong: #2E3546;
@@ -312,7 +315,9 @@ h2 {
 
 h1 em,
 h2 em {
-  font-style: normal;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
   color: var(--ink-secondary);
 }
 
@@ -330,14 +335,85 @@ h2 em {
   max-width: 56ch;
 }
 
-/* Hero Section */
+/* Hero Section + 3% Architectural Dot-Grid */
 .hero {
+  position: relative;
   display: grid;
   grid-template-columns: 1.25fr 0.75fr;
   gap: 48px;
   align-items: center;
   padding-top: 72px;
   padding-bottom: 64px;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--ink) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.03;
+  z-index: 0;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Blueprint Crosshairs */
+.blueprint-frame {
+  position: relative;
+}
+
+.blueprint-frame::before,
+.blueprint-frame::after {
+  content: '+';
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--border-strong);
+  pointer-events: none;
+}
+
+.blueprint-frame::before {
+  top: -6px;
+  left: -5px;
+}
+
+.blueprint-frame::after {
+  bottom: -6px;
+  right: -5px;
+}
+
+/* Staggered Hero Reveal & Section Reveals */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-stagger-1 { animation: heroRise 0.55s var(--ease) both; }
+.hero-stagger-2 { animation: heroRise 0.55s var(--ease) 0.07s both; }
+.hero-stagger-3 { animation: heroRise 0.55s var(--ease) 0.14s both; }
+.hero-stagger-4 { animation: heroRise 0.55s var(--ease) 0.21s both; }
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .hero-lede {
@@ -578,11 +654,12 @@ h2 em {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  transition: border-color 0.2s var(--ease), opacity 0.2s var(--ease);
+  transition: border-color 0.24s var(--ease), transform 0.24s var(--ease), opacity 0.24s var(--ease);
 }
 
 .case-card:hover {
   border-color: var(--border-strong);
+  transform: translateY(-2px);
 }
 
 .case-card.is-hidden,
@@ -658,6 +735,47 @@ h2 em {
   stroke: var(--border-strong);
   stroke-width: 1;
   fill: none;
+}
+
+@keyframes signalFlow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.svg-pulse {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  fill: none;
+  animation: signalFlow 1.8s linear infinite;
+}
+
+.case-card:hover .svg-pulse {
+  animation-duration: 0.9s;
+}
+
+.cli-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 5px 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink);
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.cli-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cli-pill-prefix {
+  color: var(--accent);
 }
 
 .svg-text {

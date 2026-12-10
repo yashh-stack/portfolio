@@ -22,7 +22,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -31,7 +31,14 @@
   <header class="site-header" id="top">
     <nav class="nav shell" aria-label="Primary navigation">
       <a class="brand" href="#top" aria-label="Yash Sharma home">
-        <span class="brand-mark">YS</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="3" width="6" height="6"/>
+            <rect x="15" y="3" width="6" height="6"/>
+            <rect x="9" y="15" width="6" height="6"/>
+            <path d="M6 9v3h12V9M12 12v3"/>
+          </svg>
+        </span>
         <span class="brand-name">Yash Sharma<span class="brand-dot">.</span></span>
       </a>
       <div class="nav-links">
@@ -66,14 +73,14 @@
     <!-- Hero Section -->
     <section class="hero shell" id="home">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span>AI/ML &amp; Distributed Systems Engineer · India</p>
-        <h1>Deterministic Systems.<br><em>Sub-15ms AI Runtimes.</em></h1>
-        <p class="hero-lede">Architecting synchronous runtime circuit-breakers, citation-gated hybrid retrieval, and CPU-bounded ranking engines. Engineered backwards from 4 years (48 months) of SLA escalation discipline.</p>
-        <div class="hero-actions">
+        <p class="eyebrow hero-stagger-1"><span class="eyebrow-line"></span>AI/ML &amp; Distributed Systems Engineer · India</p>
+        <h1 class="hero-stagger-2">Deterministic Systems.<br><em>Sub-15ms AI Runtimes.</em></h1>
+        <p class="hero-lede hero-stagger-2">Architecting synchronous runtime circuit-breakers, citation-gated hybrid retrieval, and CPU-bounded ranking engines. Engineered backwards from 4 years (48 months) of SLA escalation discipline.</p>
+        <div class="hero-actions hero-stagger-3">
           <a class="button button-primary" href="#contact">Book B2B Eval / RAG Audit ↗</a>
           <a class="button button-quiet" href="#work">Inspect Flagship Systems ↘</a>
         </div>
-        <div class="hero-utilities">
+        <div class="hero-utilities hero-stagger-4">
           <a class="utility-btn" href="./Yash-Sharma.pdf" download>Download Resume ↓</a>
           <button class="utility-btn" type="button" data-copy-action="bio">Copy 50-Word Bio</button>
           <span class="hero-note">
@@ -83,7 +90,7 @@
         </div>
       </div>
 
-      <aside class="signal-card" aria-label="Verified Runtime Telemetry">
+      <aside class="signal-card blueprint-frame hero-stagger-3" aria-label="Verified Runtime Telemetry">
         <div class="signal-top">
           <span>TRACEOPS INVARIANT</span>
           <span class="signal-live">ENFORCE ACTIVE</span>
@@ -122,7 +129,7 @@
     </section>
 
     <!-- Verified Benchmark Strip -->
-    <section class="proof-rail shell" aria-label="Verified benchmark metrics">
+    <section class="proof-rail shell hero-stagger-4" aria-label="Verified benchmark metrics">
       <div class="proof-item">
         <strong>0.0267 ms</strong>
         <span>Tier-1 Exact Loop Intercept</span>
@@ -142,7 +149,7 @@
     </section>
 
     <!-- Interactive Filterable Systems Matrix -->
-    <section class="work shell section-pad" id="work">
+    <section class="work shell section-pad reveal-section" id="work">
       <div class="section-intro">
         <div>
           <p class="eyebrow"><span class="eyebrow-line"></span>01 / Flagship Systems (01–06)</p>
@@ -162,7 +169,7 @@
 
       <div class="featured-grid">
         <!-- 01: TraceOps AI -->
-        <article class="case-card" data-category="sre genai">
+        <article class="case-card blueprint-frame" data-category="sre genai">
           <div class="case-meta">
             <div class="case-meta-left">
               <span class="case-index">01</span>
@@ -174,24 +181,25 @@
             </div>
           </div>
           <div class="arch-diagram" aria-label="TraceOps AI 3-tier circuit-breaker flow">
-            <svg viewBox="0 0 420 68" role="img" aria-label="Request to Tier 1 0.0267ms, Tier 2 4.73ms p95, Tier 3 0ms async OTLP">
+            <svg viewBox="0 0 420 68" role="img" aria-label="Agent Tool Call to Tier-1 CPU Guard 0.0267 ms, Tier-2 pgvector Drift 4.73 ms p95, ENFORCE / Tier-3 Async OTLP 0 ms">
               <rect class="svg-box" x="4" y="14" width="84" height="40"/>
-              <text class="svg-text" x="46" y="32" text-anchor="middle">Agent Call</text>
+              <text class="svg-text" x="46" y="32" text-anchor="middle">Tool Call</text>
               <text class="svg-text-muted" x="46" y="45" text-anchor="middle">Pydantic V2</text>
-              <line class="svg-edge" x1="88" y1="34" x2="108" y2="34"/>
+              <line class="svg-pulse" x1="88" y1="34" x2="108" y2="34"/>
               <rect class="svg-box-accent" x="108" y="14" width="96" height="40"/>
               <text class="svg-text-accent" x="156" y="32" text-anchor="middle">Tier-1 Guard</text>
               <text class="svg-text-muted" x="156" y="45" text-anchor="middle">0.0267 ms</text>
-              <line class="svg-edge" x1="204" y1="34" x2="224" y2="34"/>
+              <line class="svg-pulse" x1="204" y1="34" x2="224" y2="34"/>
               <rect class="svg-box-accent" x="224" y="14" width="96" height="40"/>
               <text class="svg-text-accent" x="272" y="32" text-anchor="middle">Tier-2 Drift</text>
               <text class="svg-text-muted" x="272" y="45" text-anchor="middle">4.73 ms p95</text>
-              <line class="svg-edge" x1="320" y1="34" x2="340" y2="34"/>
+              <line class="svg-pulse" x1="320" y1="34" x2="340" y2="34"/>
               <rect class="svg-box" x="340" y="14" width="76" height="40"/>
-              <text class="svg-text" x="378" y="32" text-anchor="middle">OTLP</text>
-              <text class="svg-text-muted" x="378" y="45" text-anchor="middle">0 ms hot</text>
+              <text class="svg-text" x="378" y="32" text-anchor="middle">ENFORCE</text>
+              <text class="svg-text-muted" x="378" y="45" text-anchor="middle">OTLP 0 ms</text>
             </svg>
           </div>
+          <button class="cli-pill" type="button" data-copy-cli="pip install traceops-ai"><span class="cli-pill-prefix">$</span> pip install traceops-ai</button>
           <div class="case-body">
             <h3>TraceOps AI</h3>
             <ul class="narrative-4part">
@@ -212,7 +220,7 @@
         </article>
 
         <!-- 02: RedRob Ranker -->
-        <article class="case-card" data-category="retrieval ml">
+        <article class="case-card blueprint-frame" data-category="retrieval ml">
           <div class="case-meta">
             <div class="case-meta-left">
               <span class="case-index">02</span>
@@ -228,15 +236,15 @@
               <rect class="svg-box" x="4" y="14" width="84" height="40"/>
               <text class="svg-text" x="46" y="32" text-anchor="middle">100k JSONL</text>
               <text class="svg-text-muted" x="46" y="45" text-anchor="middle">1.85 GB RSS</text>
-              <line class="svg-edge" x1="88" y1="34" x2="108" y2="34"/>
+              <line class="svg-pulse" x1="88" y1="34" x2="108" y2="34"/>
               <rect class="svg-box" x="108" y="14" width="90" height="40"/>
               <text class="svg-text" x="153" y="32" text-anchor="middle">BM25 Sparse</text>
               <text class="svg-text-muted" x="153" y="45" text-anchor="middle">Stage 1</text>
-              <line class="svg-edge" x1="198" y1="34" x2="218" y2="34"/>
+              <line class="svg-pulse" x1="198" y1="34" x2="218" y2="34"/>
               <rect class="svg-box" x="218" y="14" width="92" height="40"/>
               <text class="svg-text" x="264" y="32" text-anchor="middle">Dense + CE</text>
               <text class="svg-text-muted" x="264" y="45" text-anchor="middle">Reranker</text>
-              <line class="svg-edge" x1="310" y1="34" x2="330" y2="34"/>
+              <line class="svg-pulse" x1="310" y1="34" x2="330" y2="34"/>
               <rect class="svg-box-accent" x="330" y="14" width="86" height="40"/>
               <text class="svg-text-accent" x="373" y="32" text-anchor="middle">71.8s CPU</text>
               <text class="svg-text-muted" x="373" y="45" text-anchor="middle">4.1x vs 300s</text>
@@ -262,7 +270,7 @@
         </article>
 
         <!-- 03: AeroBaori OS -->
-        <article class="case-card" data-category="sre">
+        <article class="case-card blueprint-frame" data-category="sre">
           <div class="case-meta">
             <div class="case-meta-left">
               <span class="case-index">03</span>
@@ -278,15 +286,15 @@
               <rect class="svg-box" x="4" y="14" width="90" height="40"/>
               <text class="svg-text" x="49" y="32" text-anchor="middle">ESP32 + SHT31</text>
               <text class="svg-text-muted" x="49" y="45" text-anchor="middle">T_db / RH</text>
-              <line class="svg-edge" x1="94" y1="34" x2="114" y2="34"/>
+              <line class="svg-pulse" x1="94" y1="34" x2="114" y2="34"/>
               <rect class="svg-box" x="114" y="14" width="102" height="40"/>
               <text class="svg-text" x="165" y="32" text-anchor="middle">Stull Wet-Bulb</text>
               <text class="svg-text-muted" x="165" y="45" text-anchor="middle">Safety Gate</text>
-              <line class="svg-edge" x1="216" y1="34" x2="236" y2="34"/>
+              <line class="svg-pulse" x1="216" y1="34" x2="236" y2="34"/>
               <rect class="svg-box" x="236" y="14" width="84" height="40"/>
               <text class="svg-text" x="278" y="32" text-anchor="middle">Baori Draft</text>
               <text class="svg-text-muted" x="278" y="45" text-anchor="middle">Convective</text>
-              <line class="svg-edge" x1="320" y1="34" x2="338" y2="34"/>
+              <line class="svg-pulse" x1="320" y1="34" x2="338" y2="34"/>
               <rect class="svg-box-accent" x="338" y="14" width="78" height="40"/>
               <text class="svg-text-accent" x="377" y="32" text-anchor="middle">-16.0°C</text>
               <text class="svg-text-muted" x="377" y="45" text-anchor="middle">11d Payback</text>
@@ -312,7 +320,7 @@
         </article>
 
         <!-- 04: TraceRAG Platform -->
-        <article class="case-card" data-category="retrieval">
+        <article class="case-card blueprint-frame" data-category="retrieval">
           <div class="case-meta">
             <div class="case-meta-left">
               <span class="case-index">04</span>
@@ -328,15 +336,15 @@
               <rect class="svg-box" x="4" y="14" width="96" height="40"/>
               <text class="svg-text" x="52" y="32" text-anchor="middle">BM25 + HNSW</text>
               <text class="svg-text-muted" x="52" y="45" text-anchor="middle">pgvector</text>
-              <line class="svg-edge" x1="100" y1="34" x2="120" y2="34"/>
+              <line class="svg-pulse" x1="100" y1="34" x2="120" y2="34"/>
               <rect class="svg-box" x="120" y="14" width="96" height="40"/>
               <text class="svg-text" x="168" y="32" text-anchor="middle">RRF (k=60)</text>
               <text class="svg-text-muted" x="168" y="45" text-anchor="middle">Doc ACL Filter</text>
-              <line class="svg-edge" x1="216" y1="34" x2="236" y2="34"/>
+              <line class="svg-pulse" x1="216" y1="34" x2="236" y2="34"/>
               <rect class="svg-box-accent" x="236" y="14" width="90" height="40"/>
               <text class="svg-text-accent" x="281" y="32" text-anchor="middle">Cite Gate</text>
               <text class="svg-text-muted" x="281" y="45" text-anchor="middle">[S1] Verified</text>
-              <line class="svg-edge" x1="326" y1="34" x2="344" y2="34"/>
+              <line class="svg-pulse" x1="326" y1="34" x2="344" y2="34"/>
               <rect class="svg-box" x="344" y="14" width="72" height="40"/>
               <text class="svg-text" x="380" y="32" text-anchor="middle">Fallback</text>
               <text class="svg-text-muted" x="380" y="45" text-anchor="middle">no_answer</text>
@@ -362,7 +370,7 @@
         </article>
 
         <!-- 05: Production 7-Class NLP Engine -->
-        <article class="case-card" data-category="ml">
+        <article class="case-card blueprint-frame" data-category="ml">
           <div class="case-meta">
             <div class="case-meta-left">
               <span class="case-index">05</span>
@@ -378,15 +386,15 @@
               <rect class="svg-box" x="4" y="14" width="90" height="40"/>
               <text class="svg-text" x="49" y="32" text-anchor="middle">TF-IDF + SVC</text>
               <text class="svg-text-muted" x="49" y="45" text-anchor="middle">skops.io safe</text>
-              <line class="svg-edge" x1="94" y1="34" x2="114" y2="34"/>
+              <line class="svg-pulse" x1="94" y1="34" x2="114" y2="34"/>
               <rect class="svg-box" x="114" y="14" width="102" height="40"/>
               <text class="svg-text" x="165" y="32" text-anchor="middle">Calibration</text>
               <text class="svg-text-muted" x="165" y="45" text-anchor="middle">Confidence Gate</text>
-              <line class="svg-edge" x1="216" y1="34" x2="236" y2="34"/>
+              <line class="svg-pulse" x1="216" y1="34" x2="236" y2="34"/>
               <rect class="svg-box-accent" x="236" y="14" width="90" height="40"/>
               <text class="svg-text-accent" x="281" y="32" text-anchor="middle">93%+ F1</text>
               <text class="svg-text-muted" x="281" y="45" text-anchor="middle">&lt;15 ms p95</text>
-              <line class="svg-edge" x1="326" y1="34" x2="344" y2="34"/>
+              <line class="svg-pulse" x1="326" y1="34" x2="344" y2="34"/>
               <rect class="svg-box" x="344" y="14" width="72" height="40"/>
               <text class="svg-text" x="380" y="32" text-anchor="middle">HITL</text>
               <text class="svg-text-muted" x="380" y="45" text-anchor="middle">18/18 tests</text>
@@ -412,7 +420,7 @@
         </article>
 
         <!-- 06: Video MCP -->
-        <article class="case-card" data-category="genai">
+        <article class="case-card blueprint-frame" data-category="genai">
           <div class="case-meta">
             <div class="case-meta-left">
               <span class="case-index">06</span>
@@ -428,16 +436,17 @@
               <rect class="svg-box" x="4" y="14" width="96" height="40"/>
               <text class="svg-text" x="52" y="32" text-anchor="middle">Claude / Gemini</text>
               <text class="svg-text-muted" x="52" y="45" text-anchor="middle">MCP Client</text>
-              <line class="svg-edge" x1="100" y1="34" x2="120" y2="34"/>
+              <line class="svg-pulse" x1="100" y1="34" x2="120" y2="34"/>
               <rect class="svg-box-accent" x="120" y="14" width="110" height="40"/>
               <text class="svg-text-accent" x="175" y="32" text-anchor="middle">FastMCP Server</text>
               <text class="svg-text-muted" x="175" y="45" text-anchor="middle">127.0.0.1 Only</text>
-              <line class="svg-edge" x1="230" y1="34" x2="250" y2="34"/>
+              <line class="svg-pulse" x1="230" y1="34" x2="250" y2="34"/>
               <rect class="svg-box" x="250" y="14" width="166" height="40"/>
-              <text class="svg-text" x="333" y="32" text-anchor="middle">Kling · ElevenLabs</text>
-              <text class="svg-text-muted" x="333" y="45" text-anchor="middle">Hailuo · Google Veo</text>
+              <text class="svg-text" x="333" y="32" text-anchor="middle">Kling · Veo · Hailuo</text>
+              <text class="svg-text-muted" x="333" y="45" text-anchor="middle">ElevenLabs · 9:16 Render</text>
             </svg>
           </div>
+          <button class="cli-pill" type="button" data-copy-cli="pip install video-mcp"><span class="cli-pill-prefix">$</span> pip install video-mcp</button>
           <div class="case-body">
             <h3>Video MCP</h3>
             <ul class="narrative-4part">
@@ -508,7 +517,7 @@
     </section>
 
     <!-- Yash's Lab Vault: Zero-Login Interactive Engineering Sandboxes -->
-    <section class="vault-section shell section-pad" id="vault">
+    <section class="vault-section shell section-pad reveal-section" id="vault">
       <div class="section-intro">
         <div>
           <p class="eyebrow"><span class="eyebrow-line"></span>03 / Yash's Lab Vault</p>
@@ -517,7 +526,7 @@
         <p class="section-summary">Zero-login deterministic client-side sandboxes modeling TraceOps circuit-breaking, TraceRAG citation gating, and RedRob 100k CPU ranking.</p>
       </div>
 
-      <div class="vault-shell">
+      <div class="vault-shell blueprint-frame">
         <div class="vault-tabs" role="tablist" aria-label="Interactive engineering simulators">
           <button class="vault-tab" id="tab-cb" role="tab" aria-selected="true" aria-controls="panel-cb">01 / CIRCUIT-BREAKER</button>
           <button class="vault-tab" id="tab-rag" role="tab" aria-selected="false" aria-controls="panel-rag">02 / HALLUCINATION GATE</button>
@@ -569,7 +578,7 @@
     </section>
 
     <!-- About & Education -->
-    <section class="about shell section-pad" id="about">
+    <section class="about shell section-pad reveal-section" id="about">
       <div class="about-grid">
         <div>
           <p class="eyebrow"><span class="eyebrow-line"></span>04 / About &amp; Education</p>
@@ -608,7 +617,7 @@
     </section>
 
     <!-- Experience Chronology -->
-    <section class="experience shell section-pad" id="experience">
+    <section class="experience shell section-pad reveal-section" id="experience">
       <div class="section-intro">
         <div>
           <p class="eyebrow"><span class="eyebrow-line"></span>05 / Experience Chronology</p>
@@ -669,7 +678,7 @@
     </section>
 
     <!-- All 7 Verified Competitions & Honors -->
-    <section class="recognition shell section-pad" id="recognition">
+    <section class="recognition shell section-pad reveal-section" id="recognition">
       <div class="section-intro">
         <div>
           <p class="eyebrow"><span class="eyebrow-line"></span>06 / Competitions &amp; Honors (7/7)</p>
@@ -730,8 +739,8 @@
     </section>
 
     <!-- Contact Section -->
-    <section class="contact shell section-pad" id="contact">
-      <div class="contact-card">
+    <section class="contact shell section-pad reveal-section" id="contact">
+      <div class="contact-card blueprint-frame">
         <div>
           <p class="eyebrow"><span class="eyebrow-line"></span>07 / Connect &amp; B2B Audits</p>
           <h2>Engineering deterministic<br><em>AI runtimes?</em></h2>

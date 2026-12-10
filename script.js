@@ -390,7 +390,44 @@
     });
   });
 
-  /* 8. Active Section Highlighting */
+  document.querySelectorAll('[data-copy-cli]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const cmd = btn.getAttribute('data-copy-cli') || '';
+      const original = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(cmd);
+        btn.textContent = 'Copied ✓';
+        announce(`Copied command: ${cmd}`);
+      } catch {
+        btn.textContent = 'Copy failed';
+      }
+      window.setTimeout(() => {
+        btn.textContent = original;
+      }, 2000);
+    });
+  });
+
+  /* 8. Scroll-Linked Section Reveals (threshold: 0.12, once: true) */
+  const revealSections = document.querySelectorAll('.reveal-section');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealSections.forEach((sec) => sec.classList.add('is-visible'));
+  } else {
+    const revealObs = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealSections.forEach((sec) => revealObs.observe(sec));
+  }
+
+  /* 9. Active Section Highlighting */
   const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
   if ('IntersectionObserver' in window) {
