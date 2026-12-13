@@ -171,7 +171,7 @@ export const PROFILE: CanonicalProfile = {
       stats: ['71.8s vs 300s SLA', '1.85 GB RSS', '4.1x Speedup'],
       tags: ['Python 3.12', 'BM25', 'Dense Embeddings', 'Cross-Encoder', 'FastAPI', 'Cloud Run'],
       links: [
-        { label: 'Live API ↗', url: 'https://redrob-ranker-599823169215.asia-south1.run.app/docs' },
+        { label: 'Live API ↗', url: 'https://redrob-ranker-delta.vercel.app' },
         { label: 'Code ↗', url: 'https://github.com/yashh-stack/redrob-ranker' },
       ],
       verified: true,
