@@ -261,7 +261,6 @@ CANONICAL_LAB = [
         "stats": ["LDA + K-Means", "skops / npz", "Zero-Pickle"],
         "tags": ["scikit-learn", "Skops", "Streamlit"],
         "links": [
-            {"label": "Streamlit ↗", "url": "https://document-clustering-topic-modeling-fckmphgfctfun5zxdxuor3.streamlit.app/"},
             {"label": "Code ↗", "url": "https://github.com/yashh-stack/document-clustering-topic-modeling"}
         ],
         "verified": True

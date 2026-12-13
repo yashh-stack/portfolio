@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-13T19:13:16.502678+00:00",
-  "content_hash": "31b3b95d9aac96176d80b96c08869f36fe5086728a28e0fe503b6c4bb1a418c7",
+  "generated_at": "2026-12-13T20:03:30.181805+00:00",
+  "content_hash": "54586e47891b4d0ab9d8c23fccdba7e9747dbccca6d6a2099d0bbaf7fa7cd8a4",
   "profile": {
     "name": "Yash Sharma",
     "title": "AI/ML & Distributed Systems Engineer \u00b7 Deterministic AI Runtimes",
@@ -326,10 +326,6 @@
         "Streamlit"
       ],
       "links": [
-        {
-          "label": "Streamlit \u2197",
-          "url": "https://document-clustering-topic-modeling-fckmphgfctfun5zxdxuor3.streamlit.app/"
-        },
         {
           "label": "Code \u2197",
           "url": "https://github.com/yashh-stack/document-clustering-topic-modeling"
