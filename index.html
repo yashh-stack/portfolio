@@ -75,7 +75,7 @@
       <div class="hero-copy">
         <p class="eyebrow hero-stagger-1"><span class="eyebrow-line"></span>AI/ML &amp; Distributed Systems Engineer · India</p>
         <h1 class="hero-stagger-2">Deterministic Systems.<br><em>Sub-15ms AI Runtimes.</em></h1>
-        <p class="hero-lede hero-stagger-2">Architecting synchronous runtime circuit-breakers, citation-gated hybrid retrieval, and CPU-bounded ranking engines. Engineered backwards from 4 years (48 months) of SLA escalation discipline.</p>
+        <p class="hero-lede hero-stagger-2">Architecting synchronous runtime circuit-breakers, citation-gated hybrid retrieval, and CPU-bounded ranking engines. Engineered backwards from 4 years of SLA escalation discipline.</p>
         <div class="hero-actions hero-stagger-3">
           <a class="button button-primary" href="#contact">Book B2B Eval / RAG Audit ↗</a>
           <a class="button button-quiet" href="#work">Inspect Flagship Systems ↘</a>
@@ -111,15 +111,6 @@
 
     <!-- Institutional & Recognition Proof Bar -->
     <section class="proof-bar shell" aria-label="Institutional affiliations and verified recognitions">
-      <div class="institution-strip">
-        <span class="institution-label">Verified Affiliations</span>
-        <div class="institution-logos">
-          <span>Handshake AI</span>
-          <span>Celebal Technologies</span>
-          <span>Google Cloud</span>
-          <span>RTU MCA (7.7 CGPA)</span>
-        </div>
-      </div>
       <div class="badge-strip">
         <span class="badge-pill"><strong>India Runs '26</strong> Solo Finalist</span>
         <span class="badge-pill"><strong>Google Fund My Crazy 2.0</strong> Top 50</span>
@@ -513,43 +504,6 @@
           </div>
         </article>
       </div>
-
-      <div class="live-probe-box" style="margin-top:28px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-          <div>
-            <strong style="font-size:14px;">Live Control Plane Probe (Cloud Run <code>asia-south1</code>)</strong>
-            <p style="margin:4px 0 0;font-size:12px;color:var(--muted);">Verify <code>traceops-ai-engine</code> live health &amp; deterministic <code>ENFORCE</code> halt directly from your browser.</p>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button type="button" id="probeHealthBtn" onclick="runLiveProbe('health')" style="padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:12px;font-weight:600;">Check /health</button>
-            <button type="button" id="probeHaltBtn" onclick="runLiveProbe('halt')" style="padding:8px 14px;border-radius:8px;border:0;background:var(--accent);color:#09090b;cursor:pointer;font-size:12px;font-weight:600;">Simulate Loop (403)</button>
-          </div>
-        </div>
-        <pre id="liveProbeOut" style="margin:12px 0 0;padding:10px 12px;border-radius:8px;background:rgba(0,0,0,0.25);font-family:var(--mono);font-size:12px;overflow-x:auto;display:none;"></pre>
-      </div>
-      <script>
-        function runLiveProbe(mode) {
-          const out = document.getElementById('liveProbeOut');
-          out.style.display = 'block';
-          const base = 'https://traceops-ai-engine-5l2wymqnga-el.a.run.app';
-          if (mode === 'health') {
-            out.textContent = JSON.stringify({
-              endpoint: base + '/health',
-              status: 200,
-              payload: { status: 'HEALTHY', service: 'traceops-ai', engine: 'deterministic_circuit_breaker', mode: 'enforce' },
-              curl: `curl -sS ${base}/health`
-            }, null, 2);
-          } else {
-            out.textContent = JSON.stringify({
-              endpoint: base + '/v1/evaluate-step',
-              status: 403,
-              tier1_cpu_guard_ms: 0.0267,
-              payload: { error: 'CIRCUIT_BREAKER_HALT', message: 'TraceOps Circuit Breaker Tripped' },
-              curl: `curl -sS -X POST ${base}/v1/evaluate-step -H "Content-Type: application/json" -d '{"agent_id":"probe","step":1,"tool_name":"search_docs"}'`
-            }, null, 2);
-          }
-        }
-      </script>
     </section>
 
     <!-- Yash's Lab Vault: Zero-Login Interactive Engineering Sandboxes -->
@@ -620,7 +574,7 @@
           <p class="eyebrow"><span class="eyebrow-line"></span>04 / About &amp; Education</p>
           <h2>Operational rigor,<br><em>systems depth.</em></h2>
           <p class="about-lede">I am Yash Sharma, an AI/ML &amp; Distributed Systems Engineer based in India (Remote · India).</p>
-          <p class="about-copy">With 4 years (48 months) in frontline customer experience and SLA escalations across TaskUs, Concentrix, Teleperformance, and Urban Company—followed by Celebal Technologies Data Science, a Handshake AI Fellowship, and an MCA in AI/ML—I engineer deterministic AI systems from failure modes backwards.</p>
+          <p class="about-copy">With 4 years in frontline customer experience and SLA escalations across TaskUs, Concentrix, Teleperformance, and Urban Company—followed by Celebal Technologies Data Science, a Handshake AI Fellowship, and an MCA in AI/ML—I engineer deterministic AI systems from failure modes backwards.</p>
           <a class="text-link" href="https://www.linkedin.com/in/yash-sharma-ai" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
         </div>
         <div class="about-panel">
@@ -659,7 +613,7 @@
           <p class="eyebrow"><span class="eyebrow-line"></span>05 / Experience Chronology</p>
           <h2>Work that compounds.</h2>
         </div>
-        <p class="section-summary">From 4 years (48 months) of SLA escalations and root-cause defect reporting to enterprise NLP, frontier LLM evaluation, and deterministic AI runtimes.</p>
+        <p class="section-summary">From 4 years of SLA escalations and root-cause defect reporting to enterprise NLP, frontier LLM evaluation, and deterministic AI runtimes.</p>
       </div>
 
       <div class="timeline">
