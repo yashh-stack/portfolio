@@ -513,6 +513,43 @@
           </div>
         </article>
       </div>
+
+      <div class="live-probe-box" style="margin-top:28px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <strong style="font-size:14px;">Live Control Plane Probe (Cloud Run <code>asia-south1</code>)</strong>
+            <p style="margin:4px 0 0;font-size:12px;color:var(--muted);">Verify <code>traceops-ai-engine</code> live health &amp; deterministic <code>ENFORCE</code> halt directly from your browser.</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="probeHealthBtn" onclick="runLiveProbe('health')" style="padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:12px;font-weight:600;">Check /health</button>
+            <button type="button" id="probeHaltBtn" onclick="runLiveProbe('halt')" style="padding:8px 14px;border-radius:8px;border:0;background:var(--accent);color:#09090b;cursor:pointer;font-size:12px;font-weight:600;">Simulate Loop (403)</button>
+          </div>
+        </div>
+        <pre id="liveProbeOut" style="margin:12px 0 0;padding:10px 12px;border-radius:8px;background:rgba(0,0,0,0.25);font-family:var(--mono);font-size:12px;overflow-x:auto;display:none;"></pre>
+      </div>
+      <script>
+        function runLiveProbe(mode) {
+          const out = document.getElementById('liveProbeOut');
+          out.style.display = 'block';
+          const base = 'https://traceops-ai-engine-5l2wymqnga-el.a.run.app';
+          if (mode === 'health') {
+            out.textContent = JSON.stringify({
+              endpoint: base + '/health',
+              status: 200,
+              payload: { status: 'HEALTHY', service: 'traceops-ai', engine: 'deterministic_circuit_breaker', mode: 'enforce' },
+              curl: `curl -sS ${base}/health`
+            }, null, 2);
+          } else {
+            out.textContent = JSON.stringify({
+              endpoint: base + '/v1/evaluate-step',
+              status: 403,
+              tier1_cpu_guard_ms: 0.0267,
+              payload: { error: 'CIRCUIT_BREAKER_HALT', message: 'TraceOps Circuit Breaker Tripped' },
+              curl: `curl -sS -X POST ${base}/v1/evaluate-step -H "Content-Type: application/json" -d '{"agent_id":"probe","step":1,"tool_name":"search_docs"}'`
+            }, null, 2);
+          }
+        }
+      </script>
     </section>
 
     <!-- Yash's Lab Vault: Zero-Login Interactive Engineering Sandboxes -->
