@@ -34,37 +34,13 @@
 
 ---
 
-## 🏗️ Architecture Topology
-
-```mermaid
-flowchart TD
-    subgraph SRE["Autonomous SRE and Telemetry"]
-        O["OpenTelemetry Span Waterfall"] --> J["Tier-1 Jev Telemetry Guard"]
-        J -->|"Suppressed (Healthy Sub-15ms)"| S["HTTP 200 / Suppressed 74% Token Burn"]
-        J -->|"Anomaly Breached"| G["Tier-2 Gemini 1.5 Pro Multimodal RCA"]
-        G --> F[("Cloud Firestore and Vector Index")]
-    end
-
-    subgraph RAG["Citation-Gated Retrieval"]
-        Q["User Query / PDF Ingest"] --> H["BM25 + pgvector Hybrid Search"]
-        H --> RRF["Reciprocal Rank Fusion"]
-        RRF --> RK["Cross-Encoder Reranker"]
-        RK --> CG{"Citation Gate and ACL Filter"}
-        CG -->|"Valid Evidence"| ANS["Cited Answer (Grounded S1, S2)"]
-        CG -->|"Uncertain / No Evidence"| NO["Explicit no_answer State"]
-    end
-
-    subgraph AGENT["Agentic MCP and Media"]
-        AG["Claude / Gemini Agent"] --> MCP["FastMCP Video Protocol"]
-        MCP --> CH["Checkpoint Cache and Pipeline Guard"]
-        CH --> ENG["Kling AI / ElevenLabs / Hailuo / Veo"]
-        ENG --> OUT["Autonomous Vertical Video Reel"]
-    end
-```
-
----
-
 ## 🚀 Flagship Systems & Live Builds
+
+### 0. [Tomato AI Platform](https://github.com/yashh-stack/tomato-ai-platform) — India AI Open LLM Gateway & Guardrails
+* **Competition:** Official submission for **India AI Open**.
+* **Verification:** Deterministic EN/HI Verhoeff PII redaction, 384-dim ONNX `fastembed` semantic cache (`14.76 ms` warm), Redis Lua atomic `micro_inr` billing, Refund-Resolution Agent, and FastMCP control plane.
+* **Live Deployment:** [Control Plane](https://web-five-ruddy-46.vercel.app) · [Gateway Health](https://tomato-gateway-261859968043.asia-south1.run.app/health?deep=true) · [Codebase](https://github.com/yashh-stack/tomato-ai-platform)
+* **Stack:** `FastAPI` · `Next.js 15` · `pgvector (HNSW)` · `Redis Lua` · `fastembed ONNX` · `FastMCP` · `Cloud Run`
 
 ### 1. [TraceOps Autonomous Reliability Engines](https://github.com/yashh-stack/traceops-ai) — SRE & Deterministic Agent Circuit-Breaker
 * **Competition:** Official submission for **Google DeepMind x Cloud Startup Buildathon India 2026** & **Google Cloud AI Builder Cup 2026**.
@@ -113,7 +89,7 @@ flowchart TD
 | **[DocuMind AI Copilot](https://github.com/yashh-stack/documind-ai-copilot)** | Document Q&A with PyPDF2 parsing, FAISS vector persistence, OpenRouter inference, and SSE streaming. | `FastAPI` · `FAISS` · `SSE` |
 | **[AI Trip Planner](https://github.com/yashh-stack/ai-trip-planner-backend)** | GenAI travel orchestration with Gemini, RAG-grounded itinerary synthesis, and async worker queues. | `Gemini` · `TypeScript` · `React` · `Docker` |
 | **[ATS Autopsy & Impact Sniper v2.0](https://ai.studio/apps/974e1727-cc7b-478d-8876-431b5a31e552)** | Deterministic career intelligence workspace with real-time heuristic XYZ bullet auditing, dual-mode screener audits, and proof-of-work pitch synthesis. | `React 19` · `TypeScript` · `Vite` · `Playwright` |
-| **[Document Clustering & Topic Modeling](https://document-clustering-topic-modeling-fckmphgfctfun5zxdxuor3.streamlit.app/)** | Unsupervised NLP pipeline with TF-IDF, KMeans, LDA, and silhouette/Davies-Bouldin evaluation. | `scikit-learn` · `Streamlit` · `NLTK` |
+| **[Document Clustering & Topic Modeling](https://document-clustering-topic-modeling-599823169215.asia-south1.run.app/)** | Unsupervised NLP pipeline with TF-IDF, KMeans, LDA, and silhouette/Davies-Bouldin evaluation. | `scikit-learn` · `Streamlit` · `NLTK` |
 | **[Creator RAG](https://github.com/yashh-stack/creator-rag-system)** | Multi-platform video analytics chatbot comparing YouTube/Instagram content with LangGraph state machines. | `LangGraph` · `FastAPI` · `ChromaDB` |
 | **[Fraud Detection Model](https://github.com/yashh-stack/fraud-detection-model)** | Imbalanced classification scaffold with synthetic generation, threshold-aware PR-AUC evaluation, and tests. | `scikit-learn` · `FastAPI` · `Pytest` |
 
