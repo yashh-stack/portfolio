@@ -36,46 +36,48 @@
 
 ## 🚀 Flagship Systems & Live Builds
 
-### 0. [Tomato AI Platform](https://github.com/yashh-stack/tomato-ai-platform) — India AI Open LLM Gateway & Guardrails
+### 1. [Tomato AI Platform](https://github.com/yashh-stack/tomato-ai-platform) — India AI Open LLM Gateway & Guardrails
 * **Competition:** Official submission for **India AI Open**.
 * **Verification:** Deterministic EN/HI Verhoeff PII redaction, 384-dim ONNX `fastembed` semantic cache (`14.76 ms` warm), Redis Lua atomic `micro_inr` billing, Refund-Resolution Agent, and FastMCP control plane.
 * **Live Deployment:** [Control Plane](https://web-five-ruddy-46.vercel.app) · [Gateway Health](https://tomato-gateway-261859968043.asia-south1.run.app/health?deep=true) · [Codebase](https://github.com/yashh-stack/tomato-ai-platform)
 * **Stack:** `FastAPI` · `Next.js 15` · `pgvector (HNSW)` · `Redis Lua` · `fastembed ONNX` · `FastMCP` · `Cloud Run`
 
-### 1. [TraceOps Autonomous Reliability Engines](https://github.com/yashh-stack/traceops-ai) — SRE & Deterministic Agent Circuit-Breaker
+### 2. [TraceOps Autonomous Reliability Engines](https://github.com/yashh-stack/traceops-ai) — SRE & Deterministic Agent Circuit-Breaker
 * **Competition:** Official submission for **Google DeepMind x Cloud Startup Buildathon India 2026** & **Google Cloud AI Builder Cup 2026**.
 * **Architecture:** Dual-engine autonomous reliability platform. A deterministic sub-15ms Tier-1 Jev Telemetry Guard on Cloud Run intercepts high-throughput OpenTelemetry spans and suppresses 74% of healthy traces, preventing LLM context saturation. Anomalies escalate to Tier-2 Gemini 1.5 Pro for multimodal root-cause analysis, vector runbook correlation, and executable remediation.
 * **Live Deployment:** [traceops-ai-engine-5l2wymqnga-el.a.run.app](https://traceops-ai-engine-5l2wymqnga-el.a.run.app) · [SRE API Docs](https://traceops-sre-engine-5l2wymqnga-uc.a.run.app/docs)
 * **Stack:** `FastAPI` · `Gemini 1.5 Pro` · `OpenTelemetry Cloud Trace` · `Cloud Firestore` · `FastMCP` · `Google Cloud Run`
 
-### 2. [CaseOps Escalation System](https://github.com/yashh-stack/caseops-escalation-system) — Statutory Evidence & Escalation Vault
+### 3. [CaseOps Escalation System](https://github.com/yashh-stack/caseops-escalation-system) — Statutory Evidence & Escalation Vault
 * **Target Problem:** India's 1.1M annual financial cyber fraud reporting crisis and portal session timeouts.
 * **Architecture:** Evidence vault and statutory escalation platform featuring SHA-256 tamper-evident chronological evidence chains, MeitY DPDP Act 2023 PII redactors (Aadhaar, PAN, Card, UPI), 30-day RBI Ombudsman statutory SLA trackers, and session-proof grievance dossier builders.
+* **Live Deployment:** [caseops-escalation-system-5l2wymqnga-el.a.run.app](https://caseops-escalation-system-5l2wymqnga-el.a.run.app/)
 * **Verification:** 22/22 unit and cryptographic integrity tests passing.
 * **Stack:** `TypeScript 5.7` · `PostgreSQL / Supabase RLS` · `Node.js` · `Vite` · `Apache 2.0`
 
-### 2. [RedRob Ranker](https://github.com/yashh-stack/redrob-ranker) — Deterministic Candidate Discovery
+### 4. [RedRob Ranker](https://github.com/yashh-stack/redrob-ranker) — Deterministic Candidate Discovery
 * **Honor:** **Solo Finalist for India Runs 2026 Track 1** (Redrob AI × Hack2Skill).
 * **Architecture:** Offline deterministic ranking pipeline combining structured attribute extraction, sparse BM25 indexing, dense vector similarity, cross-encoder neural reranking, prompt-injection trap guards, and explainable feature breakdowns.
+* **Live Deployment:** [redrob-ranker-delta.vercel.app](https://redrob-ranker-delta.vercel.app)
 * **Stack:** `Python` · `BM25` · `Sentence-Transformers` · `Cross-Encoder` · `FastAPI`
 
-### 3. [Video MCP](https://github.com/yashh-stack/video-mcp) — Production-Grade AI Video Generation Server
+### 5. [Video MCP](https://github.com/yashh-stack/video-mcp) — Production-Grade AI Video Generation Server
 * **Distribution:** Published on **[PyPI (`video-mcp`)](https://pypi.org/project/video-mcp/)**.
 * **Architecture:** Native Model Context Protocol (MCP) server enabling Claude Desktop and Gemini CLI agents to create, voice, caption, and composite complete short-form reels in a single prompt. Implements durable checkpoint caching, rate-limit backoffs, and multi-provider failover.
 * **Stack:** `Python` · `FastMCP` · `PyPI` · `Kling AI` · `ElevenLabs` · `Hailuo` · `Google Veo`
 
-### 4. [TraceRAG Platform](https://trace-rag-system-yashsh101s-projects.vercel.app) — Citation-Gated RAG
+### 6. [TraceRAG Platform](https://trace-rag-system-yashsh101s-projects.vercel.app) — Citation-Gated RAG
 * **Live Deployment:** [trace-rag-system.vercel.app](https://trace-rag-system-yashsh101s-projects.vercel.app) · [Codebase](https://github.com/yashh-stack/trace-rag)
 * **Architecture:** Production enterprise RAG platform with reciprocal rank fusion (BM25 + pgvector), document-level ACL access control, durable background ingestion pipelines, golden-QA eval gates, and inspection consoles.
 * **Stack:** `FastAPI` · `Next.js App Router` · `PostgreSQL / pgvector` · `BM25` · `Evaluation Harness`
 
-### 5. [AeroBaori OS](https://huggingface.co/spaces/Yashsh101/baori-parasol) — Urban Microclimate Controller
+### 7. [AeroBaori OS](https://huggingface.co/spaces/Yashsh101/baori-parasol) — Urban Microclimate Controller
 * **Recognition:** **DTU SEVA First 2026 Stage 2 National Prototype** (`REG-004-OP`) & **Google Fund My Crazy 2.0 Top 50**.
 * **Architecture:** Autonomous zero-drill evaporative microclimate canopy engineered for street vendors in North Indian heritage bazaars. Pairs Rajasthani stepwell (*baori*) passive thermodynamics with intermittent solar-buffered actuation ($\le 9.0\text{W}$ effective draw), yielding $\Delta T_{\text{sensible}} = 4.5^\circ\text{C}$ and full capital payback in 11 days.
 * **Multi-Platform:** [Hugging Face Space](https://huggingface.co/spaces/Yashsh101/baori-parasol) · [GitLab Repository](https://gitlab.com/Yashsh101/baori-parasol)
 * **Stack:** `Gemini Vision` · `Gradio ZeroGPU` · `FreeCAD / IS 875 Bylaws` · `IoT / Edge Telemetry`
 
-### 6. [Customer Inquiry Classifier](https://customer-inquiry-classifier.vercel.app/) — Calibrated Support NLP
+### 8. [Customer Inquiry Classifier](https://customer-inquiry-classifier.vercel.app/) — Calibrated Support NLP
 * **Live Deployment:** [customer-inquiry-classifier.vercel.app](https://customer-inquiry-classifier.vercel.app/) · [Codebase](https://github.com/yashh-stack/customer-inquiry-classifier)
 * **Architecture:** Deployed classification service using calibrated support vector machines with probability thresholds, automated queue routing, batch prediction, and human-in-the-loop review routing for ambiguous tickets.
 * **Stack:** `scikit-learn` · `CalibratedClassifierCV` · `FastAPI` · `Vercel Serverless`
