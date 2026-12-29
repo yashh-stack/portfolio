@@ -391,7 +391,7 @@ def audit_html_drift(repo_root: str) -> List[str]:
         "India Runs 2026",
         "Google Fund My Crazy 2.0",
         "Google Gen AI Exchange",
-        "4 years (48 months)"
+        "4 years"
     ]
     for token in required_tokens:
         if token not in html:

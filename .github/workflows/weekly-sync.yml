@@ -1,0 +1,36 @@
+name: Weekly Cloud Portfolio & Endpoint Sync
+
+on:
+  schedule:
+    - cron: "30 4 * * 0" # Every Sunday 10:00 AM IST (04:30 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe live endpoints & validate portfolio schema
+        run: |
+          python scripts/sync_portfolio.py --validate-only
+          python -c "
+          import urllib.request
+          urls = [
+            'https://yashsharma01.vercel.app',
+            'https://traceops-ai-engine-5l2wymqnga-el.a.run.app/health',
+            'https://caseops-escalation-system-5l2wymqnga-el.a.run.app/',
+            'https://trace-rag-system-yashsh101s-projects.vercel.app/api/v1/health/ready',
+            'https://redrob-ranker-delta.vercel.app',
+            'https://pypi.org/project/video-mcp/'
+          ]
+          for u in urls:
+              with urllib.request.urlopen(u, timeout=15) as r:
+                  assert r.getcode() == 200, f'{u} returned {r.getcode()}'
+                  print('200 OK:', u)
+          "
