@@ -11,9 +11,9 @@ AI/ML & Distributed Systems Engineer · Deterministic AI Runtimes | Handshake AI
 
 ## 2. LinkedIn About Bio
 ```text
-I am an AI/ML & Distributed Systems Engineer (Handshake AI Fellow, Founder at TraceOps AI, MCA in CS AI/ML from PMTC / RTU — 7.7 CGPA, BCA from Singhania University).
+I am an AI/ML Systems Engineer who built TraceOps AI and AeroBaori OS (Handshake AI Fellow, MCA in CS AI/ML from PMTC / RTU, BCA from Singhania University).
 
-Before engineering AI runtimes, I spent 4 years (48 months) in high-velocity customer experience and SLA operations across TaskUs (Gurugram — DoorDash, Chime, Yeti SLA escalations & root-cause defect reports), Concentrix (Gurugram — Amazon NA support & troubleshooting), Teleperformance, and Urban Company (Gurugram — interaction telemetry & structured engineering escalations). That operational discipline drives how I build AI systems: from failure modes backwards, with bounded latency and deterministic fallbacks.
+Before engineering AI runtimes, I spent 4 years in high-velocity customer experience and SLA operations across TaskUs (India — DoorDash, Chime, Yeti SLA escalations & root-cause defect reports), Concentrix (India — Amazon NA support & troubleshooting), Teleperformance, and Urban Company (India — interaction telemetry & structured engineering escalations). That operational discipline drives how I build AI systems: from failure modes backwards, with bounded latency and deterministic fallbacks.
 
 Verified Production Benchmarks:
 • TraceOps AI: 0.0267 ms Tier-1 exact loop interception (97.3% faster than 1 ms target); 4.73 ms p95 / 2.77 ms p50 Tier-2 pgvector centroid drift (32.14x faster than 152 ms GPU SLM baseline; 68.4% under <15 ms SLO); 0 ms Tier-3 async OTLP overhead on Google Cloud Run (asia-south1), Apache 2.0, 9/9 tests passing.
@@ -29,7 +29,7 @@ GitHub: https://github.com/yashh-stack
 
 ## 3. 50-Word Bio (Recruiter / Press / Bio Copy)
 ```text
-Yash Sharma is an AI/ML & Distributed Systems Engineer (Handshake AI Fellow, Founder at TraceOps AI, MCA 7.7 CGPA). Backed by 4 years (48 months) in SLA escalations and RCA ops, he builds <15ms runtime circuit-breakers (0.0267 ms Tier-1, 4.73 ms p95 Tier-2), citation-gated RAG, and CPU ranking engines.
+Yash Sharma is an AI/ML Systems Engineer who built TraceOps AI and AeroBaori OS (Handshake AI Fellow). Backed by 6+ years of operational rigor and systems engineering, he builds <15ms runtime circuit-breakers (0.0267 ms Tier-1, 4.73 ms p95 Tier-2), citation-gated RAG, and CPU ranking engines.
 ```
 
 ## 4. GitHub Profile `README.md` Snippet (`yashh-stack/yashh-stack`)

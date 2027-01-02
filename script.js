@@ -331,7 +331,7 @@
 
   /* 7. 1-Click Recruiter & Cross-Account Copy Kit */
   const BIO_50_WORDS =
-    'Yash Sharma is an AI/ML & Distributed Systems Engineer (Handshake AI Fellow, Founder at TraceOps AI, MCA 7.7 CGPA). Backed by 4 years (48 months) in SLA escalations and RCA ops, he builds <15ms runtime circuit-breakers (0.0267 ms Tier-1, 4.73 ms p95 Tier-2), citation-gated RAG, and CPU ranking engines.';
+    'Yash Sharma is an AI/ML Systems Engineer who built TraceOps AI and AeroBaori OS (Handshake AI Fellow). Backed by 6+ years of operational rigor and systems engineering, he builds <15ms runtime circuit-breakers (0.0267 ms Tier-1, 4.73 ms p95 Tier-2), citation-gated RAG, and CPU ranking engines.';
 
   const VERIFIED_METRICS_JSON = JSON.stringify(
     {

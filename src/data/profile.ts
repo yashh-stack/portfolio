@@ -76,17 +76,16 @@ export const PROFILE: CanonicalProfile = {
     portfolio: 'https://yashsharma01.vercel.app',
     github: 'https://github.com/yashh-stack',
     linkedin: 'https://www.linkedin.com/in/yash-sharma-ai',
-    email: 'syash2297@gmail.com',
     pypi: ['video-mcp', 'traceops-ai'],
     bio50Words:
-      'Yash Sharma is an AI/ML & Distributed Systems Engineer (Handshake AI Fellow, Founder at TraceOps AI, MCA 7.7 CGPA). Backed by 4 years (48 months) in SLA escalations and RCA ops, he builds <15ms runtime circuit-breakers (0.0267 ms Tier-1, 4.73 ms p95 Tier-2), citation-gated RAG, and CPU ranking engines.',
+      'Yash Sharma is an AI/ML Systems Engineer who built TraceOps AI and AeroBaori OS (Handshake AI Fellow). Backed by 6+ years of operational rigor and systems engineering, he builds <15ms runtime circuit-breakers (0.0267 ms Tier-1, 4.73 ms p95 Tier-2), citation-gated RAG, and CPU ranking engines.',
   },
   education: [
     {
       degree: 'MCA in Computer Science (AI/ML)',
       institution: 'Poddar Management & Technical Campus (PMTC), Rajasthan Technical University (RTU)',
       period: 'Aug 2024 – Aug 2026',
-      status: 'Completed · 7.7 CGPA',
+      status: 'Completed',
     },
     {
       degree: 'BCA in Computer Science',
