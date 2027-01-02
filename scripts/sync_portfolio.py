@@ -100,8 +100,8 @@ CANONICAL_EXPERIENCES = [
         "company": "TaskUs · Concentrix · Teleperformance · Urban Company",
         "role": "Customer Experience & SLA Operations (4 Years Total)",
         "period": "Feb 2020 – Sep 2023",
-        "location": "Gurugram / India",
-        "summary": "TaskUs Teammate, Customer Operations (Feb 2022 – Sep 2023, Gurugram: SLA escalations and root-cause defect reports for DoorDash, Chime, Yeti); Concentrix Customer Service Representative (Apr 2021 – Feb 2022, Gurugram: Amazon North America support & root-cause troubleshooting); Teleperformance Customer Support Operations; Urban Company Customer Experience Specialist (Feb 2020 – Jul 2020, Gurugram: user interaction telemetry analysis & structured engineering escalation feedback).",
+        "location": "India",
+        "summary": "TaskUs Teammate, Customer Operations (Feb 2022 – Sep 2023, India: SLA escalations and root-cause defect reports for DoorDash, Chime, Yeti); Concentrix Customer Service Representative (Apr 2021 – Feb 2022, India: Amazon North America support & root-cause troubleshooting); Teleperformance Customer Support Operations; Urban Company Customer Experience Specialist (Feb 2020 – Jul 2020, India: user interaction telemetry analysis & structured engineering escalation feedback).",
         "tags": ["4 Years", "SLA Escalations", "Root-Cause Analysis", "Defect Reporting"]
     }
 ]
@@ -332,15 +332,14 @@ def generate_portfolio_payload() -> PortfolioData:
         generated_at=datetime.now(timezone.utc).isoformat(),
         profile={
             "name": "Yash Sharma",
-            "title": "AI/ML & Distributed Systems Engineer · Deterministic AI Runtimes",
+            "title": "AI/ML Systems Engineer · Built TraceOps AI & AeroBaori OS",
             "tagline": "Deterministic Systems. Sub-15ms AI Runtimes.",
             "url": "https://yashsharma01.vercel.app",
             "github": "https://github.com/yashh-stack",
             "linkedin": "https://www.linkedin.com/in/yash-sharma-ai",
-            "email": "syash2297@gmail.com",
             "location": "India",
             "work_mode": "Remote · India",
-            "education": "MCA in CS (AI/ML) · Poddar Management & Technical Campus, RTU (Aug 2024 – Aug 2026, 7.7 CGPA) · BCA in CS · Singhania University (Sep 2020 – May 2023)"
+            "education": "MCA in CS (AI/ML) · Poddar Management & Technical Campus, RTU (Aug 2024 – Aug 2026) · BCA in CS · Singhania University (Sep 2020 – May 2023)"
         },
         flagships=[ProjectItem(**p) for p in CANONICAL_FLAGSHIPS],
         lab_projects=[ProjectItem(**p) for p in CANONICAL_LAB],
@@ -365,14 +364,14 @@ def audit_html_drift(repo_root: str) -> List[str]:
         html = f.read()
 
     if "35 months" in html.lower():
-        errors.append("Stale '35 months' found in index.html; must be '4 years (48 months)'")
+        errors.append("Stale '35 months' found in index.html; must be '4 years'")
     for fname in ("index.html", os.path.join("src", "data", "portfolio.generated.json"), "SYNC_PACKET.md"):
         fpath = os.path.join(repo_root, fname)
         if os.path.exists(fpath):
             with open(fpath, "r", encoding="utf-8") as f:
                 content = f.read()
-            if re.search(r"\b(alwar|rajasthan)\b", content, re.IGNORECASE):
-                errors.append(f"Privacy drift: 'Alwar' or 'Rajasthan' found in {fname}")
+            if re.search(r"\b(alwar|rajasthan|jaipur|gurugram|cgpa|94615)\b|syash2297@gmail\.com", content, re.IGNORECASE):
+                errors.append(f"Privacy drift (city/CGPA/phone/email) found in {fname}")
     stale_gh = re.findall(r"https?://github\.com/Yashsh101/[a-zA-Z0-9_\-]+", html)
     if stale_gh:
         errors.append(f"Stale github.com/Yashsh101 links found: {stale_gh}")

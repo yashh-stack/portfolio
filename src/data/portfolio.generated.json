@@ -1,17 +1,16 @@
 {
-  "generated_at": "2026-12-13T20:03:30.181805+00:00",
-  "content_hash": "54586e47891b4d0ab9d8c23fccdba7e9747dbccca6d6a2099d0bbaf7fa7cd8a4",
+  "generated_at": "2027-01-02T13:37:52.951118+00:00",
+  "content_hash": "ab2e29a7e043a28a428c14c83e42c5340794d9b70fa1ad2a904fac151f1e8d05",
   "profile": {
     "name": "Yash Sharma",
-    "title": "AI/ML & Distributed Systems Engineer \u00b7 Deterministic AI Runtimes",
+    "title": "AI/ML Systems Engineer \u00b7 Built TraceOps AI & AeroBaori OS",
     "tagline": "Deterministic Systems. Sub-15ms AI Runtimes.",
     "url": "https://yashsharma01.vercel.app",
     "github": "https://github.com/yashh-stack",
     "linkedin": "https://www.linkedin.com/in/yash-sharma-ai",
-    "email": "syash2297@gmail.com",
     "location": "India",
     "work_mode": "Remote \u00b7 India",
-    "education": "MCA in CS (AI/ML) \u00b7 Poddar Management & Technical Campus, RTU (Aug 2024 \u2013 Aug 2026, 7.7 CGPA) \u00b7 BCA in CS \u00b7 Singhania University (Sep 2020 \u2013 May 2023)"
+    "education": "MCA in CS (AI/ML) \u00b7 Poddar Management & Technical Campus, RTU (Aug 2024 \u2013 Aug 2026) \u00b7 BCA in CS \u00b7 Singhania University (Sep 2020 \u2013 May 2023)"
   },
   "flagships": [
     {
@@ -378,12 +377,12 @@
     },
     {
       "company": "TaskUs \u00b7 Concentrix \u00b7 Teleperformance \u00b7 Urban Company",
-      "role": "Customer Experience & SLA Operations (4 Years / 48 Months Total)",
+      "role": "Customer Experience & SLA Operations (4 Years Total)",
       "period": "Feb 2020 \u2013 Sep 2023",
-      "location": "Gurugram / India",
-      "summary": "TaskUs Teammate, Customer Operations (Feb 2022 \u2013 Sep 2023, Gurugram: SLA escalations and root-cause defect reports for DoorDash, Chime, Yeti); Concentrix Customer Service Representative (Apr 2021 \u2013 Feb 2022, Gurugram: Amazon North America support & root-cause troubleshooting); Teleperformance Customer Support Operations; Urban Company Customer Experience Specialist (Feb 2020 \u2013 Jul 2020, Gurugram: user interaction telemetry analysis & structured engineering escalation feedback).",
+      "location": "India",
+      "summary": "TaskUs Teammate, Customer Operations (Feb 2022 \u2013 Sep 2023, India: SLA escalations and root-cause defect reports for DoorDash, Chime, Yeti); Concentrix Customer Service Representative (Apr 2021 \u2013 Feb 2022, India: Amazon North America support & root-cause troubleshooting); Teleperformance Customer Support Operations; Urban Company Customer Experience Specialist (Feb 2020 \u2013 Jul 2020, India: user interaction telemetry analysis & structured engineering escalation feedback).",
       "tags": [
-        "4 Years (48 Months)",
+        "4 Years",
         "SLA Escalations",
         "Root-Cause Analysis",
         "Defect Reporting"

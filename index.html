@@ -136,7 +136,7 @@
           <p class="eyebrow"><span class="eyebrow-line"></span>01 / Flagship Systems (01–06)</p>
           <h2>Deterministic Systems.<br><em>Verifiable Benchmarks.</em></h2>
         </div>
-        <p class="section-summary">Six flagship production builds and five laboratory architectures across runtime circuit-breakers, hybrid retrieval, calibrated NLP, and published MCP tooling.</p>
+        <p class="section-summary">Six flagship production builds and six laboratory architectures across runtime circuit-breakers, hybrid retrieval, calibrated NLP, and published MCP tooling.</p>
       </div>
 
       <div class="filter-bar" role="tablist" aria-label="Filter systems by domain">
@@ -157,7 +157,7 @@
               <span>Flagship · Runtime Circuit-Breaker (&lt;15ms SLO)</span>
             </div>
             <div class="case-links">
-              <a href="https://traceops-ai-engine-5l2wymqnga-el.a.run.app" target="_blank" rel="noopener noreferrer" class="case-link">Live ↗</a>
+              <a href="https://www.traceopsai.tech" target="_blank" rel="noopener noreferrer" class="case-link">Live ↗</a>
               <a href="https://github.com/yashh-stack/traceops-ai" target="_blank" rel="noopener noreferrer" class="case-link">Code ↗</a>
             </div>
           </div>
@@ -187,7 +187,7 @@
               <li><strong>Failure Mode:</strong> Multi-agent workflows enter infinite tool-call loops and burn token budgets before ~152 ms GPU guardrails react.</li>
               <li><strong>Architectural Bet:</strong> Synchronous 3-tier CPU circuit-breaker enforcing SHADOW → ENFORCE transitions, USD/token caps, cached pgvector centroid drift, and async OTLP telemetry.</li>
               <li><strong>Verified Benchmark:</strong> 0.0267 ms Tier-1 exact loop interception (97.3% faster than 1 ms target); 4.73 ms p95 / 2.77 ms p50 Tier-2 drift (32.14x faster than 152 ms GPU SLM; 68.4% under &lt;15 ms SLO); 0 ms Tier-3 overhead; 9/9 tests passing.</li>
-              <li><strong>Live Proof:</strong> Cloud Run (asia-south1), Apache 2.0, PyPI (traceops-ai) &amp; GitHub.</li>
+              <li><strong>Live Proof:</strong> Live portal (www.traceopsai.tech), Apache 2.0 &amp; GitHub repository.</li>
             </ul>
             <div class="case-stats">
               <span><b>0.0267 ms</b> Tier-1</span>
@@ -235,7 +235,7 @@
             <ul class="narrative-4part">
               <li><strong>Failure Mode:</strong> Urban heat-island shelters overheat without passive evaporative convection or deterministic wet-bulb safety cutoffs.</li>
               <li><strong>Architectural Bet:</strong> Passive Rajasthani Baori convective downdraft canopy + Stull wet-bulb ESP32/SHT31 microclimate control loop.</li>
-              <li><strong>Verified Benchmark:</strong> -16.0°C modeled T_mrt reduction and 11-day capital payback; DTU SEVA First 2026 Stage 2 National Prototype (REG-004-OP) &amp; Google Fund My Crazy 2.0 Top 50.</li>
+              <li><strong>Verified Benchmark:</strong> -16.0°C modeled T_mrt reduction and 11-day capital payback; Google Fund My Crazy 2.0 Top 50 Shortlisted &amp; DTU SEVA First 2026 Active Participant (REG-004-OP).</li>
               <li><strong>Live Proof:</strong> Hugging Face Spaces simulator &amp; GitLab (Yashsh101/baori-parasol).</li>
             </ul>
             <div class="case-stats">
@@ -250,25 +250,63 @@
         </article>
 
         <article class="case-card blueprint-frame" data-category="sre genai retrieval">
-          <div class="case-head">
-            <div class="case-meta"><span class="case-index">03</span><span>India AI Open</span></div>
+          <div class="case-meta">
+            <div class="case-meta-left">
+              <span class="case-index">03</span>
+              <span>Flagship · India AI Open Gateway</span>
+            </div>
             <div class="case-links">
-            <a class="case-link" href="https://web-five-ruddy-46.vercel.app" target="_blank" rel="noopener noreferrer">Control Plane ↗</a>
-            <a class="case-link" href="https://tomato-gateway-261859968043.asia-south1.run.app/health?deep=true" target="_blank" rel="noopener noreferrer">API ↗</a>
-            <a class="case-link" href="https://github.com/yashh-stack/tomato-ai-platform" target="_blank" rel="noopener noreferrer">Code ↗</a>
+              <a class="case-link" href="https://web-five-ruddy-46.vercel.app" target="_blank" rel="noopener noreferrer">Control Plane ↗</a>
+              <a class="case-link" href="https://tomato-gateway-261859968043.asia-south1.run.app/health?deep=true" target="_blank" rel="noopener noreferrer">API ↗</a>
+              <a class="case-link" href="https://github.com/yashh-stack/tomato-ai-platform" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
           </div>
+          <div class="case-body">
+            <h3>Tomato AI Platform</h3>
+            <ul class="narrative-4part">
+              <li><strong>Failure Mode:</strong> Unbounded LLM gateway calls leak EN/HI PII and incur duplicate embedding latency and runaway spend.</li>
+              <li><strong>Architectural Bet:</strong> Deterministic gateway with 384-dim ONNX semantic cache, EN/HI Verhoeff PII redaction, Redis Lua integer micro_inr billing, and FastMCP control plane.</li>
+              <li><strong>Verified Benchmark:</strong> 14.76 ms warm Hindi ONNX semantic cache latency; deep gateway health check live (redis_mode: enforcing).</li>
+              <li><strong>Live Proof:</strong> Vercel Control Plane, Cloud Run Gateway API &amp; GitHub repository.</li>
+            </ul>
+            <div class="case-stats">
+              <span><b>14.76 ms</b> ONNX cache</span>
+              <span><b>384-dim</b> multilingual</span>
+              <span><b>EN/HI</b> Verhoeff PII</span>
+            </div>
+            <div class="tags">
+              <span>FastAPI</span><span>Next.js 15</span><span>pgvector</span><span>Redis Lua</span><span>FastMCP</span>
+            </div>
           </div>
-          <h3>Tomato AI Platform</h3>
-          <p>Deterministic LLM gateway with 384-dim ONNX semantic cache (14.76 ms Hindi warm), EN/HI Verhoeff PII guardrails, Redis Lua micro_inr billing, and FastMCP server.</p>
         </article>
 
         <article class="case-card blueprint-frame" data-category="sre">
-          <div class="case-head">
-            <div class="case-meta"><span class="case-index">04</span><span>Statutory SLA Engine</span></div>
-            <div class="case-links"><a class="case-link" href="https://caseops-escalation-system-5l2wymqnga-el.a.run.app/" target="_blank" rel="noopener noreferrer">Live ↗</a> <a class="case-link" href="https://github.com/yashh-stack/caseops-escalation-system" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
+          <div class="case-meta">
+            <div class="case-meta-left">
+              <span class="case-index">04</span>
+              <span>Flagship · Statutory SLA Engine</span>
+            </div>
+            <div class="case-links">
+              <a class="case-link" href="https://github.com/yashh-stack/caseops-escalation-system" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
           </div>
-          <h3>CaseOps Statutory Escalation</h3>
-          <p>DPDP PII redactor, SHA-256 tamper-evident evidence vault, 30-day RBI Ombudsman SLA engine, and zero-500 fallback (10/10 Vitest, 7/7 Pytest).</p>
+          <div class="case-body">
+            <h3>CaseOps Statutory Escalation</h3>
+            <ul class="narrative-4part">
+              <li><strong>Failure Mode:</strong> Digital financial fraud evidence gets tampered with, PII leaks into filings, and 30-day RBI Ombudsman SLAs slip.</li>
+              <li><strong>Architectural Bet:</strong> Client-side SHA-256 tamper-evident evidence vault, DPDP Act 2023 PII redactor, Supabase RLS, and zero-500 offline SAMPLE_SCENARIO fallback.</li>
+              <li><strong>Verified Benchmark:</strong> 10/10 Vitest frontend tests and 7/7 Pytest security boundary tests passing; 0 Supabase RLS errors.</li>
+              <li><strong>Live Proof:</strong> GitHub repository &amp; verified Supabase RLS backend (Cloud Run paused — billing disabled).</li>
+            </ul>
+            <div class="case-stats">
+              <span><b>SHA-256</b> chain</span>
+              <span><b>10/10</b> Vitest</span>
+              <span><b>7/7</b> Pytest</span>
+            </div>
+            <div class="tags">
+              <span>TypeScript</span><span>React</span><span>FastAPI</span><span>Supabase RLS</span><span>DPDP 2023</span>
+            </div>
+          </div>
         </article>
 
         <article class="case-card blueprint-frame" data-category="retrieval">
@@ -278,7 +316,7 @@
               <span>Flagship · Citation-Gated Hybrid RAG</span>
             </div>
             <div class="case-links">
-              <a href="https://frontend-theta-weld-99.vercel.app" target="_blank" rel="noopener noreferrer" class="case-link">Live ↗</a>
+              <a href="https://trace-rag-system-yashsh101s-projects.vercel.app" target="_blank" rel="noopener noreferrer" class="case-link">Live ↗</a>
               <a href="https://github.com/yashh-stack/trace-rag" target="_blank" rel="noopener noreferrer" class="case-link">Code ↗</a>
             </div>
           </div>
@@ -356,7 +394,7 @@
               <li><strong>Failure Mode:</strong> Ranking 100,000 JSONL candidate profiles breaches 300s SLAs and OOMs CPU workers under naive neural scoring.</li>
               <li><strong>Architectural Bet:</strong> Multi-stage CPU pipeline pairing BM25 sparse retrieval, dense embeddings, and cross-encoder reranking behind FastAPI.</li>
               <li><strong>Verified Benchmark:</strong> Ranked 100,000 JSONL profiles in 71.8s vs. 300s SLA (4.1x speedup) within a 1.85 GB RSS memory ceiling; Solo Finalist, India Runs 2026.</li>
-              <li><strong>Live Proof:</strong> Cloud Run API (/docs) &amp; GitHub repository.</li>
+              <li><strong>Live Proof:</strong> Vercel (redrob-ranker-delta.vercel.app) &amp; GitHub repository.</li>
             </ul>
             <div class="case-stats">
               <span><b>71.8s</b> vs 300s SLA</span>
@@ -370,9 +408,9 @@
         </article>
       </div>
 
-      <!-- Lab & Experiments (07-11) -->
+      <!-- Lab & Experiments (07-12) -->
       <div class="lab-header">
-        <h3>02 / Laboratory &amp; Experiments (07–11)</h3>
+        <h3>02 / Laboratory &amp; Experiments (07–12)</h3>
         <span>Production utilities &amp; deterministic tooling</span>
       </div>
       <div class="lab-grid">
@@ -387,28 +425,26 @@
         </article>
 
         <article class="lab-card" data-category="ml">
-          <div class="case-meta"><span class="case-index">08</span><span>Production System</span></div>
+          <div class="case-meta"><span class="case-index">08</span><span>Calibrated NLP</span></div>
           <h4>Production 7-Class NLP Engine</h4>
-          <p>Calibrated confidence scoring with human-review routing and CWE-502 hardened skops.io serialization.</p>
+          <p>Calibrated confidence scoring with human-review routing and CWE-502 hardened skops.io serialization (93%+ Macro F1, &lt;15 ms p95, 18/18 CI tests).</p>
           <div class="lab-links">
-              <a href="https://customer-inquiry-classifier-599823169215.asia-south1.run.app" target="_blank" rel="noopener noreferrer">Cloud Run ↗</a>
-              <a href="https://github.com/yashh-stack/customer-inquiry-classifier" target="_blank" rel="noopener noreferrer">Code ↗</a>
-            </div>
+            <a href="https://github.com/yashh-stack/customer-inquiry-classifier" target="_blank" rel="noopener noreferrer">Code ↗</a>
+          </div>
         </article>
 
         <article class="lab-card" data-category="sre genai">
           <div class="case-meta"><span class="case-index">09</span><span>Execution Kernel</span></div>
           <h4>y-stack Operating System</h4>
-          <p>Single-entry deterministic skill router enforcing &lt;15 ms invariants, HITL APPROVE gates, and citation-gated grounding.</p>
+          <p>Single-entry deterministic skill router enforcing &lt;15 ms invariants, HITL APPROVE gates, and citation-gated grounding (web-scraper v3.0, 3/3 pytest).</p>
           <div class="lab-links"><a href="https://github.com/yashh-stack/y-stack" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
         </article>
 
         <article class="lab-card" data-category="sre genai">
           <div class="case-meta"><span class="case-index">10</span><span>Builder Cup '26</span></div>
           <h4>TraceOps SRE Engine</h4>
-          <p>Sub-15 ms Tier-1 telemetry filter gating Tier-2 Gemini RCA with Cloud Trace propagation (8.01 ms p95 on Cloud Run, -74% token burn).</p>
+          <p>Sub-15 ms Tier-1 telemetry filter gating Tier-2 Gemini RCA with Cloud Trace propagation (8.01 ms p95, -74% token burn).</p>
           <div class="lab-links">
-            <a href="https://traceops-sre-engine-5l2wymqnga-uc.a.run.app/" target="_blank" rel="noopener noreferrer">Live ↗</a>
             <a href="https://github.com/yashh-stack/traceops-sre-engine" target="_blank" rel="noopener noreferrer">Code ↗</a>
           </div>
         </article>
@@ -417,7 +453,7 @@
           <div class="case-meta"><span class="case-index">11</span><span>Zero-Pickle RAG</span></div>
           <h4>DocuMind AI Copilot</h4>
           <p>HyDE + BM25 + FAISS + cross-encoder reranking with SSE streaming and zero-pickle chunk persistence.</p>
-          <div class="lab-links"><a href="https://documind-ai-copilot-5l2wymqnga-el.a.run.app/docs" target="_blank" rel="noopener noreferrer">Live API ↗</a> <a href="https://github.com/yashh-stack/documind-ai-copilot" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
+          <div class="lab-links"><a href="https://github.com/yashh-stack/documind-ai-copilot" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
         </article>
 
         <article class="lab-card" data-category="ml">
@@ -425,7 +461,6 @@
           <h4>Doc Clustering &amp; Topic Modeling</h4>
           <p>LDA + K-Means pipeline serialized with zero-pickle skops/npz artifacts and silhouette cluster quality scoring.</p>
           <div class="lab-links">
-            <a href="https://document-clustering-topic-modeling-599823169215.asia-south1.run.app/" target="_blank" rel="noopener noreferrer">Live ↗</a>
             <a href="https://github.com/yashh-stack/document-clustering-topic-modeling" target="_blank" rel="noopener noreferrer">Code ↗</a>
           </div>
         </article>
@@ -593,14 +628,14 @@
       </div>
     </section>
 
-    <!-- All 7 Verified Competitions & Honors -->
+    <!-- All 8 Verified Competitions & Honors -->
     <section class="recognition shell section-pad reveal-section" id="recognition">
       <div class="section-intro">
         <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span>06 / Competitions &amp; Honors (7/7)</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span>06 / Competitions &amp; Honors (8/8)</p>
           <h2>Proof of momentum.</h2>
         </div>
-        <p class="section-summary">All seven verified national hackathons, buildathons, and open-source distribution milestones.</p>
+        <p class="section-summary">All eight verified national hackathons, buildathons, and open-source distribution milestones.</p>
       </div>
       <div class="recognition-grid">
         <article class="recognition-card featured">
