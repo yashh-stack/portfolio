@@ -126,9 +126,9 @@ export const PROFILE: CanonicalProfile = {
       company: 'TaskUs · Concentrix · Teleperformance · Urban Company',
       role: 'Customer Experience & SLA Operations (4 Years / 48 Months Total)',
       period: 'Feb 2020 – Sep 2023',
-      location: 'Gurugram / India',
+      location: 'India',
       summary:
-        'TaskUs Teammate, Customer Operations (Feb 2022 – Sep 2023, Gurugram: SLA escalations and root-cause defect reports for DoorDash, Chime, Yeti); Concentrix Customer Service Representative (Apr 2021 – Feb 2022, Gurugram: Amazon North America support & root-cause troubleshooting); Teleperformance Customer Support Operations; Urban Company Customer Experience Specialist (Feb 2020 – Jul 2020, Gurugram: user interaction telemetry analysis & structured engineering escalation feedback).',
+        'TaskUs Teammate, Customer Operations (Feb 2022 – Sep 2023, India: SLA escalations and root-cause defect reports for DoorDash, Chime, Yeti); Concentrix Customer Service Representative (Apr 2021 – Feb 2022, India: Amazon North America support & root-cause troubleshooting); Teleperformance Customer Support Operations; Urban Company Customer Experience Specialist (Feb 2020 – Jul 2020, India: user interaction telemetry analysis & structured engineering escalation feedback).',
       tags: ['4 Years (48 Months)', 'SLA Escalations', 'Root-Cause Analysis', 'Defect Reporting'],
     },
   ],

@@ -382,7 +382,7 @@ def audit_html_drift(repo_root: str) -> List[str]:
         "4.73 ms",
         "71.8s",
         "-16.0°C",
-        "7.7 CGPA",
+        "RTU",
         "India",
         "Google Startup Buildathon",
         "Google Cloud AI Builder Cup 2026",
