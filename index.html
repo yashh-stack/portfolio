@@ -200,61 +200,10 @@
           </div>
         </article>
 
-        <!-- 02: RedRob Ranker -->
-        <article class="case-card blueprint-frame" data-category="retrieval ml">
-          <div class="case-meta">
-            <div class="case-meta-left">
-              <span class="case-index">02</span>
-              <span>Flagship · CPU Ranker · Solo Finalist</span>
-            </div>
-            <div class="case-links">
-              <a href="https://redrob-ranker-delta.vercel.app" target="_blank" rel="noopener noreferrer" class="case-link">Live API ↗</a>
-              <a href="https://github.com/yashh-stack/redrob-ranker" target="_blank" rel="noopener noreferrer" class="case-link">Code ↗</a>
-            </div>
-          </div>
-          <div class="arch-diagram" aria-label="RedRob Ranker CPU pipeline flow">
-            <svg viewBox="0 0 420 68" role="img" aria-label="100k JSONL to BM25, Dense Embeddings, Cross-Encoder in 71.8s">
-              <rect class="svg-box" x="4" y="14" width="84" height="40"/>
-              <text class="svg-text" x="46" y="32" text-anchor="middle">100k JSONL</text>
-              <text class="svg-text-muted" x="46" y="45" text-anchor="middle">1.85 GB RSS</text>
-              <line class="svg-pulse" x1="88" y1="34" x2="108" y2="34"/>
-              <rect class="svg-box" x="108" y="14" width="90" height="40"/>
-              <text class="svg-text" x="153" y="32" text-anchor="middle">BM25 Sparse</text>
-              <text class="svg-text-muted" x="153" y="45" text-anchor="middle">Stage 1</text>
-              <line class="svg-pulse" x1="198" y1="34" x2="218" y2="34"/>
-              <rect class="svg-box" x="218" y="14" width="92" height="40"/>
-              <text class="svg-text" x="264" y="32" text-anchor="middle">Dense + CE</text>
-              <text class="svg-text-muted" x="264" y="45" text-anchor="middle">Reranker</text>
-              <line class="svg-pulse" x1="310" y1="34" x2="330" y2="34"/>
-              <rect class="svg-box-accent" x="330" y="14" width="86" height="40"/>
-              <text class="svg-text-accent" x="373" y="32" text-anchor="middle">71.8s CPU</text>
-              <text class="svg-text-muted" x="373" y="45" text-anchor="middle">4.1x vs 300s</text>
-            </svg>
-          </div>
-          <div class="case-body">
-            <h3>RedRob Ranker</h3>
-            <ul class="narrative-4part">
-              <li><strong>Failure Mode:</strong> Ranking 100,000 JSONL candidate profiles breaches 300s SLAs and OOMs CPU workers under naive neural scoring.</li>
-              <li><strong>Architectural Bet:</strong> Multi-stage CPU pipeline pairing BM25 sparse retrieval, dense embeddings, and cross-encoder reranking behind FastAPI.</li>
-              <li><strong>Verified Benchmark:</strong> Ranked 100,000 JSONL profiles in 71.8s vs. 300s SLA (4.1x speedup) within a 1.85 GB RSS memory ceiling; Solo Finalist, India Runs 2026.</li>
-              <li><strong>Live Proof:</strong> Cloud Run API (/docs) &amp; GitHub repository.</li>
-            </ul>
-            <div class="case-stats">
-              <span><b>71.8s</b> vs 300s SLA</span>
-              <span><b>1.85 GB</b> RSS</span>
-              <span><b>4.1x</b> speedup</span>
-            </div>
-            <div class="tags">
-              <span>Python 3.12</span><span>BM25</span><span>Dense Embeddings</span><span>Cross-Encoder</span><span>Cloud Run</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 03: AeroBaori OS -->
         <article class="case-card blueprint-frame" data-category="sre">
           <div class="case-meta">
             <div class="case-meta-left">
-              <span class="case-index">03</span>
+              <span class="case-index">02</span>
               <span>Flagship · Microclimate OS · REG-004-OP</span>
             </div>
             <div class="case-links">
@@ -300,11 +249,32 @@
           </div>
         </article>
 
-        <!-- 04: TraceRAG Platform -->
+        <article class="case-card blueprint-frame" data-category="sre genai retrieval">
+          <div class="case-head">
+            <div class="case-meta"><span class="case-index">03</span><span>India AI Open</span></div>
+            <div class="case-links">
+            <a class="case-link" href="https://web-five-ruddy-46.vercel.app" target="_blank" rel="noopener noreferrer">Control Plane ↗</a>
+            <a class="case-link" href="https://tomato-gateway-261859968043.asia-south1.run.app/health?deep=true" target="_blank" rel="noopener noreferrer">API ↗</a>
+            <a class="case-link" href="https://github.com/yashh-stack/tomato-ai-platform" target="_blank" rel="noopener noreferrer">Code ↗</a>
+          </div>
+          </div>
+          <h3>Tomato AI Platform</h3>
+          <p>Deterministic LLM gateway with 384-dim ONNX semantic cache (14.76 ms Hindi warm), EN/HI Verhoeff PII guardrails, Redis Lua micro_inr billing, and FastMCP server.</p>
+        </article>
+
+        <article class="case-card blueprint-frame" data-category="sre">
+          <div class="case-head">
+            <div class="case-meta"><span class="case-index">04</span><span>Statutory SLA Engine</span></div>
+            <div class="case-links"><a class="case-link" href="https://caseops-escalation-system-5l2wymqnga-el.a.run.app/" target="_blank" rel="noopener noreferrer">Live ↗</a> <a class="case-link" href="https://github.com/yashh-stack/caseops-escalation-system" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
+          </div>
+          <h3>CaseOps Statutory Escalation</h3>
+          <p>DPDP PII redactor, SHA-256 tamper-evident evidence vault, 30-day RBI Ombudsman SLA engine, and zero-500 fallback (10/10 Vitest, 7/7 Pytest).</p>
+        </article>
+
         <article class="case-card blueprint-frame" data-category="retrieval">
           <div class="case-meta">
             <div class="case-meta-left">
-              <span class="case-index">04</span>
+              <span class="case-index">05</span>
               <span>Flagship · Citation-Gated Hybrid RAG</span>
             </div>
             <div class="case-links">
@@ -350,99 +320,51 @@
           </div>
         </article>
 
-        <!-- 05: Production 7-Class NLP Engine -->
-        <article class="case-card blueprint-frame" data-category="ml">
-          <div class="case-meta">
-            <div class="case-meta-left">
-              <span class="case-index">05</span>
-              <span>Flagship · 7-Class Calibrated NLP</span>
-            </div>
-            <div class="case-links">
-              <a href="https://customer-inquiry-classifier-599823169215.asia-south1.run.app" target="_blank" rel="noopener noreferrer" class="case-link">Cloud Run ↗</a>
-              <a href="https://github.com/yashh-stack/customer-inquiry-classifier" target="_blank" rel="noopener noreferrer" class="case-link">Code ↗</a>
-            </div>
-          </div>
-          <div class="arch-diagram" aria-label="7-class NLP confidence calibration flow">
-            <svg viewBox="0 0 420 68" role="img" aria-label="Inquiry Text to skops.io Model, Calibrated Confidence, Auto-Route or Human Review">
-              <rect class="svg-box" x="4" y="14" width="90" height="40"/>
-              <text class="svg-text" x="49" y="32" text-anchor="middle">TF-IDF + SVC</text>
-              <text class="svg-text-muted" x="49" y="45" text-anchor="middle">skops.io safe</text>
-              <line class="svg-pulse" x1="94" y1="34" x2="114" y2="34"/>
-              <rect class="svg-box" x="114" y="14" width="102" height="40"/>
-              <text class="svg-text" x="165" y="32" text-anchor="middle">Calibration</text>
-              <text class="svg-text-muted" x="165" y="45" text-anchor="middle">Confidence Gate</text>
-              <line class="svg-pulse" x1="216" y1="34" x2="236" y2="34"/>
-              <rect class="svg-box-accent" x="236" y="14" width="90" height="40"/>
-              <text class="svg-text-accent" x="281" y="32" text-anchor="middle">93%+ F1</text>
-              <text class="svg-text-muted" x="281" y="45" text-anchor="middle">&lt;15 ms p95</text>
-              <line class="svg-pulse" x1="326" y1="34" x2="344" y2="34"/>
-              <rect class="svg-box" x="344" y="14" width="72" height="40"/>
-              <text class="svg-text" x="380" y="32" text-anchor="middle">HITL</text>
-              <text class="svg-text-muted" x="380" y="45" text-anchor="middle">18/18 tests</text>
-            </svg>
-          </div>
-          <div class="case-body">
-            <h3>Production 7-Class NLP Engine</h3>
-            <ul class="narrative-4part">
-              <li><strong>Failure Mode:</strong> Uncalibrated classifiers misroute ambiguous tickets while pickle artifacts expose CWE-502 deserialization RCE.</li>
-              <li><strong>Architectural Bet:</strong> Calibrated confidence scoring with human-review routing and CWE-502 hardened skops.io serialization.</li>
-              <li><strong>Verified Benchmark:</strong> 93%+ Macro F1 (0.938) at &lt;15 ms p95 latency with 18/18 CI tests passing.</li>
-              <li><strong>Live Proof:</strong> Cloud Run endpoint, Vercel UI &amp; GitHub repository.</li>
-            </ul>
-            <div class="case-stats">
-              <span><b>93%+</b> Macro F1 (0.938)</span>
-              <span><b>&lt;15 ms</b> p95</span>
-              <span><b>18/18</b> CI tests</span>
-            </div>
-            <div class="tags">
-              <span>scikit-learn</span><span>skops.io</span><span>FastAPI</span><span>Calibrated SVC</span><span>Cloud Run</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 06: Video MCP -->
-        <article class="case-card blueprint-frame" data-category="genai">
+        <article class="case-card blueprint-frame" data-category="retrieval ml">
           <div class="case-meta">
             <div class="case-meta-left">
               <span class="case-index">06</span>
-              <span>Flagship · PyPI Published Agent Protocol</span>
+              <span>Flagship · CPU Ranker · Solo Finalist</span>
             </div>
             <div class="case-links">
-              <a href="https://pypi.org/project/video-mcp/" target="_blank" rel="noopener noreferrer" class="case-link">PyPI ↗</a>
-              <a href="https://github.com/yashh-stack/video-mcp" target="_blank" rel="noopener noreferrer" class="case-link">Code ↗</a>
+              <a href="https://redrob-ranker-delta.vercel.app" target="_blank" rel="noopener noreferrer" class="case-link">Live API ↗</a>
+              <a href="https://github.com/yashh-stack/redrob-ranker" target="_blank" rel="noopener noreferrer" class="case-link">Code ↗</a>
             </div>
           </div>
-          <div class="arch-diagram" aria-label="Video MCP loopback-isolated provider bridge">
-            <svg viewBox="0 0 420 68" role="img" aria-label="Claude or Gemini to FastMCP 127.0.0.1 to Kling, ElevenLabs, Hailuo, Veo">
-              <rect class="svg-box" x="4" y="14" width="96" height="40"/>
-              <text class="svg-text" x="52" y="32" text-anchor="middle">Claude / Gemini</text>
-              <text class="svg-text-muted" x="52" y="45" text-anchor="middle">MCP Client</text>
-              <line class="svg-pulse" x1="100" y1="34" x2="120" y2="34"/>
-              <rect class="svg-box-accent" x="120" y="14" width="110" height="40"/>
-              <text class="svg-text-accent" x="175" y="32" text-anchor="middle">FastMCP Server</text>
-              <text class="svg-text-muted" x="175" y="45" text-anchor="middle">127.0.0.1 Only</text>
-              <line class="svg-pulse" x1="230" y1="34" x2="250" y2="34"/>
-              <rect class="svg-box" x="250" y="14" width="166" height="40"/>
-              <text class="svg-text" x="333" y="32" text-anchor="middle">Kling · Veo · Hailuo</text>
-              <text class="svg-text-muted" x="333" y="45" text-anchor="middle">ElevenLabs · 9:16 Render</text>
+          <div class="arch-diagram" aria-label="RedRob Ranker CPU pipeline flow">
+            <svg viewBox="0 0 420 68" role="img" aria-label="100k JSONL to BM25, Dense Embeddings, Cross-Encoder in 71.8s">
+              <rect class="svg-box" x="4" y="14" width="84" height="40"/>
+              <text class="svg-text" x="46" y="32" text-anchor="middle">100k JSONL</text>
+              <text class="svg-text-muted" x="46" y="45" text-anchor="middle">1.85 GB RSS</text>
+              <line class="svg-pulse" x1="88" y1="34" x2="108" y2="34"/>
+              <rect class="svg-box" x="108" y="14" width="90" height="40"/>
+              <text class="svg-text" x="153" y="32" text-anchor="middle">BM25 Sparse</text>
+              <text class="svg-text-muted" x="153" y="45" text-anchor="middle">Stage 1</text>
+              <line class="svg-pulse" x1="198" y1="34" x2="218" y2="34"/>
+              <rect class="svg-box" x="218" y="14" width="92" height="40"/>
+              <text class="svg-text" x="264" y="32" text-anchor="middle">Dense + CE</text>
+              <text class="svg-text-muted" x="264" y="45" text-anchor="middle">Reranker</text>
+              <line class="svg-pulse" x1="310" y1="34" x2="330" y2="34"/>
+              <rect class="svg-box-accent" x="330" y="14" width="86" height="40"/>
+              <text class="svg-text-accent" x="373" y="32" text-anchor="middle">71.8s CPU</text>
+              <text class="svg-text-muted" x="373" y="45" text-anchor="middle">4.1x vs 300s</text>
             </svg>
           </div>
-          <button class="cli-pill" type="button" data-copy-cli="pip install video-mcp"><span class="cli-pill-prefix">$</span> pip install video-mcp</button>
           <div class="case-body">
-            <h3>Video MCP</h3>
+            <h3>RedRob Ranker</h3>
             <ul class="narrative-4part">
-              <li><strong>Failure Mode:</strong> Agentic video pipelines break across fragmented provider APIs and unsafe open-interface local bindings.</li>
-              <li><strong>Architectural Bet:</strong> FastMCP server bridging Claude and Gemini to Kling AI, ElevenLabs, Hailuo, and Google Veo with 127.0.0.1 loopback isolation.</li>
-              <li><strong>Verified Benchmark:</strong> Published on PyPI (<code>pip install video-mcp</code>) unifying 4 multimodal media providers.</li>
-              <li><strong>Live Proof:</strong> PyPI package registry &amp; GitHub repository.</li>
+              <li><strong>Failure Mode:</strong> Ranking 100,000 JSONL candidate profiles breaches 300s SLAs and OOMs CPU workers under naive neural scoring.</li>
+              <li><strong>Architectural Bet:</strong> Multi-stage CPU pipeline pairing BM25 sparse retrieval, dense embeddings, and cross-encoder reranking behind FastAPI.</li>
+              <li><strong>Verified Benchmark:</strong> Ranked 100,000 JSONL profiles in 71.8s vs. 300s SLA (4.1x speedup) within a 1.85 GB RSS memory ceiling; Solo Finalist, India Runs 2026.</li>
+              <li><strong>Live Proof:</strong> Cloud Run API (/docs) &amp; GitHub repository.</li>
             </ul>
             <div class="case-stats">
-              <span><b>PyPI</b> video-mcp</span>
-              <span><b>4</b> providers</span>
-              <span><b>127.0.0.1</b> isolated</span>
+              <span><b>71.8s</b> vs 300s SLA</span>
+              <span><b>1.85 GB</b> RSS</span>
+              <span><b>4.1x</b> speedup</span>
             </div>
             <div class="tags">
-              <span>Python</span><span>FastMCP</span><span>Claude / Gemini</span><span>Google Veo</span><span>ElevenLabs</span>
+              <span>Python 3.12</span><span>BM25</span><span>Dense Embeddings</span><span>Cross-Encoder</span><span>Cloud Run</span>
             </div>
           </div>
         </article>
@@ -454,29 +376,31 @@
         <span>Production utilities &amp; deterministic tooling</span>
       </div>
       <div class="lab-grid">
-        <article class="lab-card" data-category="sre genai retrieval">
-          <div class="case-meta"><span class="case-index">07</span><span>India AI Open</span></div>
-          <h4>Tomato AI Platform</h4>
-          <p>Deterministic LLM gateway with 384-dim ONNX semantic cache (14.76 ms Hindi warm), EN/HI Verhoeff PII guardrails, Redis Lua micro_inr billing, and FastMCP server.</p>
+        <article class="lab-card" data-category="genai">
+          <div class="case-meta"><span class="case-index">07</span><span>Production System</span></div>
+          <h4>Video MCP</h4>
+          <p>FastMCP server bridging Claude and Gemini to Kling AI, ElevenLabs, Hailuo, and Google Veo with 127.0.0.1 loopback isolation.</p>
           <div class="lab-links">
-            <a href="https://web-five-ruddy-46.vercel.app" target="_blank" rel="noopener noreferrer">Control Plane ↗</a>
-            <a href="https://tomato-gateway-261859968043.asia-south1.run.app/health?deep=true" target="_blank" rel="noopener noreferrer">API ↗</a>
-            <a href="https://github.com/yashh-stack/tomato-ai-platform" target="_blank" rel="noopener noreferrer">Code ↗</a>
-          </div>
+              <a href="https://pypi.org/project/video-mcp/" target="_blank" rel="noopener noreferrer">PyPI ↗</a>
+              <a href="https://github.com/yashh-stack/video-mcp" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
+        </article>
+
+        <article class="lab-card" data-category="ml">
+          <div class="case-meta"><span class="case-index">08</span><span>Production System</span></div>
+          <h4>Production 7-Class NLP Engine</h4>
+          <p>Calibrated confidence scoring with human-review routing and CWE-502 hardened skops.io serialization.</p>
+          <div class="lab-links">
+              <a href="https://customer-inquiry-classifier-599823169215.asia-south1.run.app" target="_blank" rel="noopener noreferrer">Cloud Run ↗</a>
+              <a href="https://github.com/yashh-stack/customer-inquiry-classifier" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
         </article>
 
         <article class="lab-card" data-category="sre genai">
-          <div class="case-meta"><span class="case-index">08</span><span>Execution Kernel</span></div>
+          <div class="case-meta"><span class="case-index">09</span><span>Execution Kernel</span></div>
           <h4>y-stack Operating System</h4>
           <p>Single-entry deterministic skill router enforcing &lt;15 ms invariants, HITL APPROVE gates, and citation-gated grounding.</p>
           <div class="lab-links"><a href="https://github.com/yashh-stack/y-stack" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
-        </article>
-
-        <article class="lab-card" data-category="sre">
-          <div class="case-meta"><span class="case-index">09</span><span>Statutory SLA Engine</span></div>
-          <h4>CaseOps Statutory Escalation</h4>
-          <p>DPDP PII redactor, SHA-256 tamper-evident evidence vault, 30-day RBI Ombudsman SLA engine, and zero-500 fallback (10/10 Vitest, 7/7 Pytest).</p>
-          <div class="lab-links"><a href="https://caseops-escalation-system-5l2wymqnga-el.a.run.app/" target="_blank" rel="noopener noreferrer">Live ↗</a> <a href="https://github.com/yashh-stack/caseops-escalation-system" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
         </article>
 
         <article class="lab-card" data-category="sre genai">
